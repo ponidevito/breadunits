@@ -34,28 +34,35 @@
   function num(v) { return parseFloat(String(v == null ? "" : v).replace(",", ".")); }
 
   /* ---------------- i18n ---------------- */
+  function hasI18n() {
+    return Boolean(I18N && (I18N[state.lang] || I18N[DEFAULT_LANG]));
+  }
+
   function applyI18n() {
     document.documentElement.lang = state.lang;
 
-    $all("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
-    $all("[data-i18n-html]").forEach(function (el) { el.innerHTML = t(el.getAttribute("data-i18n-html")); });
-    $all("[data-i18n-attr]").forEach(function (el) {
-      el.getAttribute("data-i18n-attr").split(",").forEach(function (pair) {
-        var p = pair.split(":");
-        if (p.length === 2) el.setAttribute(p[0].trim(), t(p[1].trim()));
+    if (hasI18n()) {
+      $all("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+      $all("[data-i18n-html]").forEach(function (el) { el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+      $all("[data-i18n-attr]").forEach(function (el) {
+        el.getAttribute("data-i18n-attr").split(",").forEach(function (pair) {
+          var p = pair.split(":");
+          if (p.length === 2) el.setAttribute(p[0].trim(), t(p[1].trim()));
+        });
       });
-    });
+    }
 
     updateLangSwitch();
 
-    // Pages without the calculator (legal / static pages) keep their own
-    // static SEO <title> and meta description in the document head.
-    if (!$("#calculator")) return;
+    if ($("#calculator")) {
+      setMeta('meta[property="og:locale"]', "content", { uk: "uk_UA", en: "en_US", es: "es_ES" }[state.lang]);
+      rebuildFoodOptions();
+    }
 
-    setMeta('meta[property="og:locale"]', "content", { uk: "uk_UA", en: "en_US", es: "es_ES" }[state.lang]);
-
-    rebuildFoodOptions();
-    rebuildTable();
+    if ($("#food-tbody")) {
+      updateTableNorm();
+      rebuildTable();
+    }
   }
   function setMeta(sel, attr, val) { var el = $(sel); if (el && val) el.setAttribute(attr, val); }
 
@@ -143,7 +150,16 @@
   var SEO_SLUGS = {
     "tablytsia-khlibnykh-odynyts": { en: "bread-unit-table", es: "tabla-unidades-de-pan" },
     "bread-unit-table": { uk: "tablytsia-khlibnykh-odynyts", es: "tabla-unidades-de-pan" },
-    "tabla-unidades-de-pan": { uk: "tablytsia-khlibnykh-odynyts", en: "bread-unit-table" }
+    "tabla-unidades-de-pan": { uk: "tablytsia-khlibnykh-odynyts", en: "bread-unit-table" },
+    "yak-rakhuvaty-khlibni-odynytsi": { en: "how-to-calculate-bread-units", es: "como-calcular-unidades-de-pan" },
+    "how-to-calculate-bread-units": { uk: "yak-rakhuvaty-khlibni-odynytsi", es: "como-calcular-unidades-de-pan" },
+    "como-calcular-unidades-de-pan": { uk: "yak-rakhuvaty-khlibni-odynytsi", en: "how-to-calculate-bread-units" },
+    "skilky-khlibnykh-odynyts-v-den": { en: "daily-bread-units", es: "cuantas-unidades-de-pan-al-dia" },
+    "daily-bread-units": { uk: "skilky-khlibnykh-odynyts-v-den", es: "cuantas-unidades-de-pan-al-dia" },
+    "cuantas-unidades-de-pan-al-dia": { uk: "skilky-khlibnykh-odynyts-v-den", en: "daily-bread-units" },
+    "khlibni-odynytsi": { en: "bread-units-guide", es: "unidades-de-pan" },
+    "bread-units-guide": { uk: "khlibni-odynytsi", es: "unidades-de-pan" },
+    "unidades-de-pan": { uk: "khlibni-odynytsi", en: "bread-units-guide" }
   };
   function urlForLang(lang) {
     var path = window.location.pathname.replace(/index\.html$/, "").replace(/\/+$/, "");
@@ -381,6 +397,41 @@
     return active ? active.getAttribute("data-gi") : "all";
   }
 
+  function updateTableNorm() {
+    var tbody = $("#food-tbody");
+    if (!tbody || !FOODS.length) return;
+
+    var carbsUnit = t("calc.carbs.suffix");
+    var weightParts = t("calc.weight.suffix").split("/");
+    var liquidUnit = (weightParts[1] || weightParts[0] || carbsUnit).trim();
+    var pieceTpl = t("table.piece");
+
+    $all("tr[data-food]", tbody).forEach(function (row) {
+      var food = getFood(row.getAttribute("data-food"));
+      if (!food || !food.carbs) return;
+
+      var amountCell = $("[data-amount-cell]", row) || row.children[1];
+      if (amountCell) {
+        var unit = food.liquid ? liquidUnit : carbsUnit;
+        amountCell.textContent = fmt((100 * state.norm) / food.carbs) + " " + unit;
+      }
+
+      if (food.piece) {
+        var pieceEl = $(".food-table__piece", row);
+        if (pieceEl) {
+          pieceEl.textContent = pieceTpl
+            .replace("{bu}", fmt((food.piece * food.carbs) / 100 / state.norm))
+            .replace("{g}", String(food.piece));
+        }
+      }
+    });
+
+    var lead = $('#food-table [data-i18n^="table.lead"]');
+    if (lead && lead.textContent) {
+      lead.textContent = lead.textContent.replace(/\b(?:10|12)(\s*(?:г|g)\b)/, state.norm + "$1");
+    }
+  }
+
   function rebuildTable() {
     var tbody = $("#food-tbody");
     if (!tbody) return;
@@ -428,16 +479,28 @@
   }
 
   function buildTableFilters() {
+    var tbody = $("#food-tbody");
+    if (!tbody) return;
+
+    var presentCats = {};
+    var presentGi = {};
+    $all("tr[data-food]", tbody).forEach(function (row) {
+      var cat = row.getAttribute("data-cat");
+      var gi = row.getAttribute("data-gi");
+      if (cat) presentCats[cat] = true;
+      if (gi) presentGi[gi] = true;
+    });
+
+    var visibleCats = CATS.filter(function (c) { return presentCats[c]; });
     buildFilterChips(".table-filter", "data-cat",
       [{ key: "all", label: t("table.filter.all") }].concat(
-        CATS.map(function (c) { return { key: c, label: t("cat." + c) }; })));
+        visibleCats.map(function (c) { return { key: c, label: t("cat." + c) }; })));
 
-    buildFilterChips(".table-gi-filter", "data-gi", [
-      { key: "all", label: t("table.gi.all") },
-      { key: "low", label: t("gi.low") },
-      { key: "mid", label: t("gi.mid") },
-      { key: "high", label: t("gi.high") }
-    ]);
+    var giEntries = [{ key: "all", label: t("table.gi.all") }];
+    ["low", "mid", "high"].forEach(function (band) {
+      if (presentGi[band]) giEntries.push({ key: band, label: t("gi." + band) });
+    });
+    buildFilterChips(".table-gi-filter", "data-gi", giEntries);
   }
 
   function useFoodInCalculator(id) {
@@ -645,14 +708,15 @@
     var themeBtn = $("#theme-toggle");
     if (themeBtn) themeBtn.addEventListener("click", function () {
       setTheme(state.theme === "dark" ? "light" : "dark");
-      rebuildTable();
     });
 
     initLangSwitch();
 
     $all("[data-set-norm]").forEach(function (btn) {
       var n = parseInt(btn.getAttribute("data-set-norm"), 10) === 10 ? 10 : 12;
-      if (n === state.norm) { btn.classList.add("is-active"); btn.setAttribute("aria-pressed", "true"); }
+      var isInitial = n === state.norm;
+      btn.classList.toggle("is-active", isInitial);
+      btn.setAttribute("aria-pressed", isInitial ? "true" : "false");
       btn.addEventListener("click", function () {
         state.norm = n;
         store("buc-norm", String(n));
@@ -661,7 +725,7 @@
           b.classList.toggle("is-active", active);
           b.setAttribute("aria-pressed", active ? "true" : "false");
         });
-        rebuildTable();
+        updateTableNorm();
         recalcIfActive();
       });
     });

@@ -1,0 +1,54 @@
+<section id="guides" class="container guides-section" aria-labelledby="guides-title">
+  <div class="section-head" data-reveal>
+    <h2 id="guides-title" data-i18n="guides.h2">Корисні статті про хлібні одиниці</h2>
+    <p data-i18n="guides.lead">Практичні посібники для щоденного підрахунку вуглеводів — без зайвої теорії.</p>
+  </div>
+
+  <ol class="guides-grid" data-reveal>
+    <li>
+      @@if (root === '/en') {
+      <a href="/en/how-to-calculate-bread-units/">
+      }
+      @@if (root === '/es') {
+      <a href="/es/como-calcular-unidades-de-pan/">
+      }
+      @@if (root !== '/en' && root !== '/es') {
+      <a href="/yak-rakhuvaty-khlibni-odynytsi/">
+      }
+        <span class="guides-grid__num" aria-hidden="true">01</span>
+        <h3 data-i18n="guides.g1.title">Як рахувати хлібні одиниці</h3>
+        <p data-i18n="guides.g1.desc">Формула 12 г і 10 г, розрахунок за етикеткою, побутові мірки та типові помилки.</p>
+      </a>
+    </li>
+    <li>
+      @@if (root === '/en') {
+      <a href="/en/daily-bread-units/">
+      }
+      @@if (root === '/es') {
+      <a href="/es/cuantas-unidades-de-pan-al-dia/">
+      }
+      @@if (root !== '/en' && root !== '/es') {
+      <a href="/skilky-khlibnykh-odynyts-v-den/">
+      }
+        <span class="guides-grid__num" aria-hidden="true">02</span>
+        <h3 data-i18n="guides.g2.title">Скільки хлібних одиниць можна їсти в день</h3>
+        <p data-i18n="guides.g2.desc">Орієнтовні добові норми, розподіл по прийомах їжі та приклад денного меню.</p>
+      </a>
+    </li>
+    <li>
+      @@if (root === '/en') {
+      <a href="/en/bread-units-guide/">
+      }
+      @@if (root === '/es') {
+      <a href="/es/unidades-de-pan/">
+      }
+      @@if (root !== '/en' && root !== '/es') {
+      <a href="/khlibni-odynytsi/">
+      }
+        <span class="guides-grid__num" aria-hidden="true">03</span>
+        <h3 data-i18n="guides.g3.title">Хлібні одиниці (ХО): повний гід</h3>
+        <p data-i18n="guides.g3.desc">Що таке 1 ХО, чим вона відрізняється від калорій і ГІ та з чого почати підрахунок.</p>
+      </a>
+    </li>
+  </ol>
+</section>

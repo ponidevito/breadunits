@@ -26,6 +26,26 @@
         </ul>
       </div>
       <div>
+        <h3 data-i18n="guides.footer">Гайди</h3>
+        <ul>
+          @@if (root === '/en') {
+          <li><a href="/en/how-to-calculate-bread-units/" data-i18n="guides.g1.title">Як рахувати хлібні одиниці</a></li>
+          <li><a href="/en/daily-bread-units/" data-i18n="guides.g2.title">Скільки хлібних одиниць можна їсти в день</a></li>
+          <li><a href="/en/bread-units-guide/" data-i18n="guides.g3.title">Хлібні одиниці (ХО): повний гід</a></li>
+          }
+          @@if (root === '/es') {
+          <li><a href="/es/como-calcular-unidades-de-pan/" data-i18n="guides.g1.title">Як рахувати хлібні одиниці</a></li>
+          <li><a href="/es/cuantas-unidades-de-pan-al-dia/" data-i18n="guides.g2.title">Скільки хлібних одиниць можна їсти в день</a></li>
+          <li><a href="/es/unidades-de-pan/" data-i18n="guides.g3.title">Хлібні одиниці (ХО): повний гід</a></li>
+          }
+          @@if (root !== '/en' && root !== '/es') {
+          <li><a href="/yak-rakhuvaty-khlibni-odynytsi/" data-i18n="guides.g1.title">Як рахувати хлібні одиниці</a></li>
+          <li><a href="/skilky-khlibnykh-odynyts-v-den/" data-i18n="guides.g2.title">Скільки хлібних одиниць можна їсти в день</a></li>
+          <li><a href="/khlibni-odynytsi/" data-i18n="guides.g3.title">Хлібні одиниці (ХО): повний гід</a></li>
+          }
+        </ul>
+      </div>
+      <div>
         <h3 data-i18n="footer.resources">Ресурси</h3>
         <ul>
           <li><a href="@@root/about/" data-i18n="footer.about">Про сайт</a></li>

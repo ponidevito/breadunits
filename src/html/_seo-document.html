@@ -62,10 +62,8 @@
   @@if (htmlLang === 'uk') {
   <link rel="preload" href="/fonts/inter-cyrillic-var.woff2" as="font" type="font/woff2" crossorigin>
   }
-  <!-- Critical CSS inlined by build; remaining CSS loads non-blocking -->
+  <!-- Full CSS inlined at build time (zero render-blocking requests) -->
   <style>/* __CRITICAL_CSS__ */</style>
-  <link rel="preload" href="/css/style.min.css?v=10" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=10"></noscript>
 
   <script>
     (function () {
@@ -172,7 +170,7 @@
 
   @@include('_app-banner.html')
 
-  <script src="/js/scripts.min.js?v=10" defer></script>
+  <script src="/js/scripts.min.js?v=__SCRIPTS_HASH__" defer></script>
 </body>
 
 </html>

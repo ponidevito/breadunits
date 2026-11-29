@@ -5,6 +5,7 @@ const path = require("path");
 const vm = require("vm");
 const { localizeHtml } = require("./localize-html");
 const PRODUCTS = require("./product-config");
+const ARTICLES = require("./articles-data");
 const PRODUCT_COPY = Object.assign(
   {},
   require("./product-copy-1"),
@@ -347,7 +348,7 @@ function buildRows(lang, t, ids, homeUrl) {
     return [
       `        <tr id="food-${esc(food.id)}" data-food="${esc(food.id)}" data-cat="${esc(food.cat)}" data-gi="${band || "na"}">`,
       `          <td class="food-table__product" data-label="${esc(t("table.col.product"))}" data-cat-label="${cat}">${nameHtml}${pieceLine}</td>`,
-      `          <td data-label="${esc(t("table.col.amount"))}">${amount} ${esc(unit)}</td>`,
+      `          <td data-label="${esc(t("table.col.amount"))}" data-amount-cell>${amount} ${esc(unit)}</td>`,
       `          <td data-label="${esc(carbsLabel)}">${esc(carbsValue)}</td>`,
       `          <td data-label="${esc(t("table.col.gi"))}">${giCell}</td>`,
       `          <td class="food-table__action">${action}</td>`,
@@ -770,7 +771,291 @@ function writeProductPages() {
   write(path.join(srcDir, "js", "product-slugs.js"), `window.BUC_PRODUCT_SLUGS = ${JSON.stringify(slugs, null, 2)};\n`);
 }
 
+const ARTICLE_UI = {
+  uk: {
+    home: "Головна",
+    breadcrumbLabel: "Навігаційний ланцюжок",
+    skipLabel: "До статті",
+    quickAnswer: "Коротка відповідь",
+    tocTitle: "Зміст статті",
+    authorName: "Олег Кравчук",
+    authorMeta: "Автор і редактор медичного контенту · BreadUnits",
+    updatedLabel: "Оновлено: 29 листопада 2026",
+    ctaCalc: "Відкрити калькулятор ХО",
+    ctaTable: "Повна таблиця ХО",
+    faqTitle: "Часті запитання",
+    moreGuidesTitle: "Інші корисні гайди",
+    relatedProductsTitle: "Продукти зі статті",
+    disclaimerTitle: "Медичне застереження",
+    disclaimerText: "Матеріал має інформаційно-освітній характер, підготовлений на основі особистого досвіду та відкритих джерел і не замінює консультацію ендокринолога.",
+    disclaimerLink: "Повний текст застереження",
+  },
+  en: {
+    home: "Home",
+    breadcrumbLabel: "Breadcrumb",
+    skipLabel: "Skip to article",
+    quickAnswer: "Quick answer",
+    tocTitle: "On this page",
+    authorName: "Oleg Kravchuk",
+    authorMeta: "Author and medical content editor · BreadUnits",
+    updatedLabel: "Updated: November 29, 2026",
+    ctaCalc: "Open BU calculator",
+    ctaTable: "Full BU table",
+    faqTitle: "Frequently asked questions",
+    moreGuidesTitle: "More practical guides",
+    relatedProductsTitle: "Foods mentioned in this guide",
+    disclaimerTitle: "Medical disclaimer",
+    disclaimerText: "This guide is for informational and educational purposes, written from lived experience and public sources, and does not replace advice from your endocrinologist.",
+    disclaimerLink: "Full medical disclaimer",
+  },
+  es: {
+    home: "Inicio",
+    breadcrumbLabel: "Ruta de navegación",
+    skipLabel: "Ir al artículo",
+    quickAnswer: "Respuesta rápida",
+    tocTitle: "Contenido del artículo",
+    authorName: "Oleg Kravchuk",
+    authorMeta: "Autor y editor de contenido médico · BreadUnits",
+    updatedLabel: "Actualizado: 29 de noviembre de 2026",
+    ctaCalc: "Abrir calculadora de UP",
+    ctaTable: "Tabla completa de UP",
+    faqTitle: "Preguntas frecuentes",
+    moreGuidesTitle: "Otras guías prácticas",
+    relatedProductsTitle: "Alimentos citados en esta guía",
+    disclaimerTitle: "Aviso médico",
+    disclaimerText: "Este contenido es informativo y educativo, elaborado desde la experiencia personal y fuentes públicas, y no sustituye la consulta con un endocrinólogo.",
+    disclaimerLink: "Aviso médico completo",
+  },
+};
+
+function articleUrl(lang, article) {
+  const prefix = lang === "uk" ? "" : `${lang}/`;
+  return `https://breadunits.top/${prefix}${article.slug[lang]}/`;
+}
+
+function articlePagePath(lang, slug) {
+  if (lang === "uk") return path.join(srcDir, slug, "index.html");
+  return path.join(srcDir, lang, slug, "index.html");
+}
+
+function articleSitemapPath(lang, article) {
+  const prefix = lang === "uk" ? "" : `${lang}/`;
+  return `/${prefix}${article.slug[lang]}/`;
+}
+
+function renderArticleBody(lang, article) {
+  const ui = ARTICLE_UI[lang];
+  const data = article[lang];
+  const config = PAGES[lang];
+  const q = (value) => esc(value);
+  const canonical = articleUrl(lang, article);
+
+  const tocHtml = data.sections
+    .map((sec) => `      <li><a href="#${q(sec.id)}">${q(sec.heading)}</a></li>`)
+    .join("\n");
+
+  const sectionsHtml = data.sections
+    .map((sec) => [
+      `<section class="container article-section" id="${q(sec.id)}" aria-labelledby="heading-${q(sec.id)}">`,
+      '  <div class="section-head">',
+      `    <h2 id="heading-${q(sec.id)}">${q(sec.heading)}</h2>`,
+      "  </div>",
+      '  <div class="article-body prose">',
+      sec.html.trim(),
+      "  </div>",
+      "</section>",
+    ].join("\n"))
+    .join("\n\n");
+
+  const faqHtml = data.faq
+    .map((item) => [
+      "        <details>",
+      `          <summary>${q(item.q)}</summary>`,
+      `          <p>${q(item.a)}</p>`,
+      "        </details>",
+    ].join("\n"))
+    .join("\n");
+
+  const otherGuidesHtml = ARTICLES.filter((item) => item.id !== article.id)
+    .map((item) => `        <li><a href="${q(articleUrl(lang, item))}"><span>${q(item[lang].h1)}</span><span aria-hidden="true">&#8594;</span></a></li>`)
+    .join("\n");
+
+  const relatedProductsHtml = (article.relatedProducts || [])
+    .filter((id) => PRODUCT_BY_ID[id] && FOOD_BY_ID[id])
+    .map((id) => `        <li><a href="${q(productUrl(lang, id))}"><span>${q(FOOD_BY_ID[id].name[lang])}</span><span aria-hidden="true">&#8594;</span></a></li>`)
+    .join("\n");
+
+  const articleLd = jsonLd({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: data.h1,
+    description: data.metaDescription,
+    inLanguage: lang,
+    datePublished: article.datePublished,
+    dateModified: article.dateModified,
+    mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+    image: "https://breadunits.top/img/breadunits-banner.png",
+    author: {
+      "@type": "Person",
+      name: ui.authorName,
+      url: `https://breadunits.top${config.root}/about/`,
+      sameAs: [
+        "https://diabet-info.top/",
+        "https://www.linkedin.com/in/oleh-kravchuk/",
+        "https://t.me/Ponidevito",
+      ],
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "BreadUnits",
+      url: "https://breadunits.top/",
+      logo: { "@type": "ImageObject", url: "https://breadunits.top/favicon-512.png" },
+    },
+  });
+
+  const breadcrumbLd = jsonLd({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: ui.home, item: config.homeUrl },
+      { "@type": "ListItem", position: 2, name: data.h1, item: canonical },
+    ],
+  });
+
+  const faqLd = jsonLd({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: data.faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  });
+
+  return [
+    '<section class="container article-hero" aria-labelledby="article-title">',
+    `  <ul class="breadcrumbs breadcrumbs__print-hide" aria-label="${q(ui.breadcrumbLabel)}">`,
+    `    <li><a href="${config.homeUrl}">${q(ui.home)}</a></li>`,
+    '    <li class="breadcrumbs__sep" aria-hidden="true">/</li>',
+    `    <li aria-current="page">${q(data.h1)}</li>`,
+    "  </ul>",
+    `  <span class="eyebrow">${q(data.eyebrow)}</span>`,
+    `  <h1 id="article-title">${q(data.h1)}</h1>`,
+    `  <p class="article-hero__lead">${q(data.lead)}</p>`,
+    '  <div class="article-byline">',
+    `    <a class="article-byline__author" href="${config.root}/about/"><img src="/img/avatar.jpg" alt="${q(ui.authorName)}" width="32" height="32"><span>${q(ui.authorName)}</span></a>`,
+    `    <span>${q(ui.authorMeta)}</span>`,
+    `    <span>${q(ui.updatedLabel)}</span>`,
+    `    <span>${q(data.readTime)}</span>`,
+    "  </div>",
+    "</section>",
+    "",
+    '<section class="container" aria-label="' + q(ui.quickAnswer) + '">',
+    '  <div class="article-answer">',
+    `    <p class="article-answer__label">${q(ui.quickAnswer)}</p>`,
+    `    <p>${q(data.quickAnswer)}</p>`,
+    "  </div>",
+    '  <nav class="article-toc" aria-label="' + q(ui.tocTitle) + '">',
+    `    <p class="article-toc__title">${q(ui.tocTitle)}</p>`,
+    "    <ol>",
+    tocHtml,
+    "    </ol>",
+    "  </nav>",
+    "</section>",
+    "",
+    sectionsHtml,
+    "",
+    '<section class="container">',
+    '  <div class="article-cta">',
+    '    <div class="article-cta__text">',
+    `      <h2>${q(data.ctaTitle)}</h2>`,
+    `      <p>${q(data.ctaText)}</p>`,
+    "    </div>",
+    '    <div class="article-cta__actions">',
+    `      <a class="btn" href="${config.homeUrl}#calculator">${q(ui.ctaCalc)}</a>`,
+    `      <a class="btn btn--ghost" href="${TABLE_URLS[lang]}">${q(ui.ctaTable)}</a>`,
+    "    </div>",
+    "  </div>",
+    "</section>",
+    "",
+    '<section class="faq-container container product-faq" aria-labelledby="article-faq-title">',
+    '  <div class="faq-layout">',
+    '    <div class="section-head">',
+    `      <h2 id="article-faq-title">${q(ui.faqTitle)}</h2>`,
+    "    </div>",
+    '    <div class="faq">',
+    faqHtml,
+    "    </div>",
+    "  </div>",
+    "</section>",
+    "",
+    '<section class="container product-related" aria-labelledby="article-more-title">',
+    '  <div class="section-head">',
+    `    <h2 id="article-more-title">${q(ui.moreGuidesTitle)}</h2>`,
+    "  </div>",
+    '  <ol class="product-related__list">',
+    otherGuidesHtml,
+    "  </ol>",
+    `  <h3 class="product-related__subhead">${q(ui.relatedProductsTitle)}</h3>`,
+    '  <ol class="product-related__list">',
+    relatedProductsHtml,
+    "  </ol>",
+    "</section>",
+    "",
+    '<section class="container product-disclaimer">',
+    '  <div class="disclaimer">',
+    `    <h2>${q(ui.disclaimerTitle)}</h2>`,
+    `    <p>${q(ui.disclaimerText)} <a href="${config.root}/disclaimer/">${q(ui.disclaimerLink)}</a></p>`,
+    "  </div>",
+    "</section>",
+    "",
+    '  <script type="application/ld+json">',
+    `  ${articleLd}`,
+    "  </script>",
+    '  <script type="application/ld+json">',
+    `  ${breadcrumbLd}`,
+    "  </script>",
+    '  <script type="application/ld+json">',
+    `  ${faqLd}`,
+    "  </script>",
+  ].join("\n");
+}
+
+function writeArticlePages() {
+  ARTICLES.forEach((article) => {
+    ["uk", "en", "es"].forEach((lang) => {
+      const config = PAGES[lang];
+      const ui = ARTICLE_UI[lang];
+      const data = article[lang];
+      const pagePath = articlePagePath(lang, article.slug[lang]);
+      const includePath = path
+        .relative(path.dirname(pagePath), path.join(htmlDir, "_article-document.html"))
+        .split(path.sep)
+        .join("/");
+
+      write(path.join(htmlDir, `_article-${article.id}-${lang}.html`), renderArticleBody(lang, article) + "\n");
+
+      const params = [
+        `"htmlLang":"${config.htmlLang}"`,
+        `"ogLocale":"${config.ogLocale}"`,
+        `"root":"${config.root}"`,
+        `"canonical":${JSON.stringify(articleUrl(lang, article))}`,
+        `"metaTitle":${JSON.stringify(data.metaTitle)}`,
+        `"metaDescription":${JSON.stringify(data.metaDescription)}`,
+        `"altUk":${JSON.stringify(articleUrl("uk", article))}`,
+        `"altEn":${JSON.stringify(articleUrl("en", article))}`,
+        `"altEs":${JSON.stringify(articleUrl("es", article))}`,
+        `"skipLabel":${JSON.stringify(ui.skipLabel)}`,
+        `"bodyPartial":${JSON.stringify(`_article-${article.id}-${lang}.html`)}`,
+      ].join(",");
+
+      write(pagePath, `@@include('${includePath}',{${params}})\n`);
+    });
+  });
+}
+
 function write(file, content) {
+  if (fs.existsSync(file) && fs.readFileSync(file, "utf8") === content) return;
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, content, "utf8");
 }
@@ -792,6 +1077,12 @@ function generateSitemap() {
       changefreq: "monthly",
       priority: ["0.8", "0.8", "0.8"],
     },
+    ...ARTICLES.map((article) => ({
+      urls: ["uk", "en", "es"].map((lang) => articleSitemapPath(lang, article)),
+      lastmod: article.dateModified,
+      changefreq: "monthly",
+      priority: ["0.8", "0.8", "0.8"],
+    })),
     ...PRODUCTS.map((product) => ({
       urls: ["uk", "en", "es"].map((lang) => productSitemapPath(lang, product)),
       lastmod: PRODUCT_LAST_MOD,
@@ -855,8 +1146,9 @@ function main() {
   });
 
   writeProductPages();
+  writeArticlePages();
   generateSitemap();
-  process.stdout.write(`[seo] generated 3 table pages, 90 product pages, 93 partials and sitemap.xml (${FOODS.length} foods)\n`);
+  process.stdout.write(`[seo] generated 3 table pages, 90 product pages, ${ARTICLES.length * 3} article pages and sitemap.xml (${FOODS.length} foods)\n`);
 }
 
 main();

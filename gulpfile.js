@@ -23,7 +23,7 @@ const path = {
       `!${sourceFolder}/**/google*.html`,      // GSC verification is copied verbatim by `misc`
     ],
     css: `${sourceFolder}/scss/style.scss`,
-    js: `${sourceFolder}/js/scripts.js`,
+    js: [`${sourceFolder}/js/scripts.js`, `${sourceFolder}/js/lite.js`],
     img: `${sourceFolder}/img/**/*.{png,jpg,jpeg,ico,svg,webp,gif}`,
     fonts: `${sourceFolder}/fonts/**/*.{woff,woff2,ttf,eot,svg}`,
     // static files copied to the site root: favicon, robots.txt, sitemap.xml, manifest,
@@ -57,11 +57,12 @@ const plumber = require("gulp-plumber");
 const notify = require("gulp-notify");
 const { Transform } = require("stream");
 const { execFileSync } = require("child_process");
+const crypto = require("crypto");
 const fs = require("fs");
 const nodePath = require("path");
 const { createLocalizeStream } = require("./tools/localize-html");
 
-// ─── helper ─────────────────────────────────────────────────
+// ─── helper ───────────────────────────────────────────────────────────────────
 const onError = (taskName) =>
   plumber({
     errorHandler: notify.onError({
@@ -70,6 +71,14 @@ const onError = (taskName) =>
       sound: false,
     }),
   });
+
+function fileHash(filePath) {
+  try {
+    return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex").slice(0, 8);
+  } catch (e) {
+    return "dev";
+  }
+}
 
 // ─── Browser Sync ─────────────────────────────────────────────────────────────
 function browserSync() {
@@ -90,18 +99,33 @@ function generateSeo() {
 // index.html -> build/index.html (Ukrainian, default)
 // en.html    -> build/en/index.html   (clean URL /en/)
 // es.html    -> build/es/index.html   (clean URL /es/)
-function inlineCriticalCss() {
+function inlineAssets() {
   let critical = "";
-  try { critical = fs.readFileSync(nodePath.join(__dirname, projectFolder, "css", "style.min.css"), "utf8"); } catch (e) { return new Transform({ objectMode: true, transform(f, _, cb) { cb(null, f); } }); }
+  try {
+    critical = fs
+      .readFileSync(nodePath.join(__dirname, projectFolder, "css", "style.min.css"), "utf8")
+      .replace(/\s*\/\*#\s*sourceMappingURL=[\s\S]*?\*\//g, "");
+  } catch (e) {
+    critical = "";
+  }
+  const scriptsHash = fileHash(nodePath.join(__dirname, projectFolder, "js", "scripts.min.js"));
+  const liteHash = fileHash(nodePath.join(__dirname, projectFolder, "js", "lite.min.js"));
+
   return new Transform({
     objectMode: true,
     transform(file, _, cb) {
       if (file.isBuffer() && /\.html$/.test(file.path)) {
         let htmlStr = file.contents.toString("utf8");
-        if (htmlStr.includes("/* __CRITICAL_CSS__ */")) {
+        if (critical && htmlStr.includes("/* __CRITICAL_CSS__ */")) {
           htmlStr = htmlStr.replace("/* __CRITICAL_CSS__ */", () => critical);
-          file.contents = Buffer.from(htmlStr, "utf8");
         }
+        if (htmlStr.includes("__SCRIPTS_HASH__")) {
+          htmlStr = htmlStr.split("__SCRIPTS_HASH__").join(scriptsHash);
+        }
+        if (htmlStr.includes("__LITE_HASH__")) {
+          htmlStr = htmlStr.split("__LITE_HASH__").join(liteHash);
+        }
+        file.contents = Buffer.from(htmlStr, "utf8");
       }
       cb(null, file);
     },
@@ -121,12 +145,12 @@ function html() {
         }
       }),
     )
-    .pipe(inlineCriticalCss())
+    .pipe(inlineAssets())
     .pipe(dest(path.build.html))
     .pipe(browsersync.stream());
 }
 
-// ─── CSS$7 ──────────────────────────────────────────────────────────────────────
+// ─── CSS ──────────────────────────────────────────────────────────────────────
 function css() {
   return src(path.src.css)
     .pipe(onError("css"))
@@ -165,7 +189,7 @@ function js() {
     .pipe(browsersync.stream());
 }
 
-// ─── Images  ────────────────────────────────────────
+// ─── Images ───────────────────────────────────────────────────────────────────
 function images() {
   return src(path.src.img, { encoding: false })
     .pipe(onError("images"))
@@ -173,7 +197,7 @@ function images() {
     .pipe(browsersync.stream());
 }
 
-// ─── Images ────────────────────────────────────────────────
+// ─── Images (prod) ────────────────────────────────────────────────────────────
 function imgOptimize() {
   return src(path.src.img, { encoding: false })
     .pipe(onError("imgOptimize"))
@@ -218,8 +242,8 @@ function clean() {
 // ─── Watch ───────────────────────────────────────────────────────────────────
 function watchFiles() {
   watch(path.watch.html, html);
-  watch(path.watch.css, css);
-  watch(path.watch.js, js);
+  watch(path.watch.css, series(css, html));
+  watch(path.watch.js, series(js, html));
   watch(path.watch.img, images);
   watch(path.watch.fonts, fonts);
   watch(path.watch.misc, misc);
@@ -228,20 +252,21 @@ function watchFiles() {
     `${sourceFolder}/js/i18n.js`,
     `${sourceFolder}/html/_food-table.html`,
     `${sourceFolder}/html/_product-document.html`,
+    `${sourceFolder}/html/_article-document.html`,
     "tools/generate-seo.js",
+    "tools/articles-data.js",
     "tools/product-config.js",
     "tools/product-copy-*.js",
   ], series(generateSeo, js, html));
 }
 
 // ─── Експорт задач ───────────────────────────────────────────────────────────
-
-const build = series(clean, generateSeo, css, parallel(html, js, images, fonts, misc));
-const buildProd = series(clean, generateSeo, css, parallel(html, js, imgOptimize, fonts, misc));
+const build = series(clean, generateSeo, parallel(css, js), parallel(html, images, fonts, misc));
+const buildProd = series(clean, generateSeo, parallel(css, js), parallel(html, imgOptimize, fonts, misc));
 const dev = parallel(build, watchFiles, browserSync);
 
 exports.generateSeo = generateSeo;
-exports.html = series(generateSeo, html);
+exports.html = series(generateSeo, parallel(css, js), html);
 exports.css = css;
 exports.js = js;
 exports.images = images;
