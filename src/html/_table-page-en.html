@@ -33,7 +33,14 @@
         data-i18n-attr="placeholder:table.search,aria-label:table.search.label" placeholder="Search food…"
         aria-label="Search food in the table">
     </div>
-    <div class="table-filter" role="group" aria-label="Categories"></div>
+    <div class="table-norm">
+      <span class="table-norm__label" data-i18n="calc.norm">1 BU equals</span>
+      <div class="table-norm__group" role="group" data-i18n-attr="aria-label:calc.norm.aria" aria-label="1 BU = grams of carbohydrates">
+        <button type="button" class="chip" data-set-norm="10" aria-pressed="false" data-i18n="calc.norm.10">10 g</button>
+        <button type="button" class="chip is-active" data-set-norm="12" aria-pressed="true" data-i18n="calc.norm.12">12 g</button>
+      </div>
+    </div>
+    <div class="table-filter" role="group" data-i18n-attr="aria-label:table.filter.label" aria-label="Filter by category"></div>
     <div class="table-gi-filter" role="group" data-i18n-attr="aria-label:table.gi.label"
       aria-label="Filter by glycemic index"></div>
   </div>
@@ -1232,6 +1239,36 @@
 
 <section class="container table-disclaimer">
   <p><span data-i18n="tablePage.disclaimer">The table provides approximate reference values and does not replace individual medical advice.</span> <a href="/en/disclaimer/" data-i18n="tablePage.disclaimerLink">Medical disclaimer</a></p>
+</section>
+
+<section class="container guides-section" aria-labelledby="table-guides-title">
+  <div class="section-head" data-reveal>
+    <h2 id="table-guides-title" data-i18n="guides.h2">Practical bread-unit guides</h2>
+    <p data-i18n="guides.lead">Step-by-step guides for everyday carb counting — clear formulas, meal splits and examples.</p>
+  </div>
+  <ol class="guides-grid" data-reveal>
+    <li>
+      <a href="https://breadunits.top/en/how-to-calculate-bread-units/">
+        <span class="guides-grid__num" aria-hidden="true">01</span>
+        <h3>How to calculate bread units</h3>
+        <p>The 12 g and 10 g formula, nutrition label examples, household measures and common mistakes.</p>
+      </a>
+    </li>
+    <li>
+      <a href="https://breadunits.top/en/daily-bread-units/">
+        <span class="guides-grid__num" aria-hidden="true">02</span>
+        <h3>How many bread units per day</h3>
+        <p>Typical daily guidelines by activity level, meal distribution and a sample day menu.</p>
+      </a>
+    </li>
+    <li>
+      <a href="https://breadunits.top/en/bread-units-guide/">
+        <span class="guides-grid__num" aria-hidden="true">03</span>
+        <h3>Bread units (BU): beginner’s guide</h3>
+        <p>What 1 BU (unit of bread) means, how it differs from calories and GI, and how to start.</p>
+      </a>
+    </li>
+  </ol>
 </section>
 
 <section class="faq-container container" aria-labelledby="table-faq-title">

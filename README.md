@@ -57,11 +57,33 @@ npm run build
 
 ```
 breadunits/
-├── src/            # Вихідний код (HTML-частини, SCSS, JS, зображення)
-├── gulpfile.js     # Конфігурація Gulp-збірки
-├── netlify.toml    # Конфігурація деплою на Netlify
+├── src/                    # Вихідний код та згенеровані SEO-сторінки
+│   ├── html/               # HTML-шаблони й паршіали (частина генерується автоматично)
+│   ├── scss/               # Стилі (компілюються у build/css/style.min.css)
+│   ├── js/                 # foods.js, i18n.js (джерело), main.js, scripts.js, lite.js
+│   ├── img/                # Локалізовані інфографіки та скриншоти (.webp)
+│   └── fonts/              # Локальні варіативні шрифти Inter (.woff2)
+├── tools/                  # Node.js-генератор SEO-сторінок і локалізації
+│   ├── generate-seo.js     # Генерація таблиць, 90 продуктових сторінок, 9 гайдів, sitemap.xml та i18n-runtime.js
+│   ├── localize-html.js    # Build-time локалізація HTML-атрибутів і мета-тегів
+│   ├── product-config.js   # Конфіг 30 продуктових SEO-сторінок (слаги uk/en/es)
+│   ├── product-copy-*.js   # Унікальні тексти й FAQ для продуктових сторінок
+│   └── articles-data.js    # Дані 3 локалізованих гайдів
+├── gulpfile.js             # Конфігурація Gulp-збірки
+├── netlify.toml            # Конфігурація деплою та кешування на Netlify
 └── package.json
 ```
+
+### ⚠️ Ручні vs згенеровані файли
+
+Під час `npm run dev` або `npm run build` скрипт `tools/generate-seo.js` автоматично створює та оновлює всередині `src/`:
+- `src/html/_food-table-{uk,en,es}.html`, `src/html/_table-page-{uk,en,es}.html`
+- `src/html/_product-*-{uk,en,es}.html` та сторінки у `src/produkty/`, `src/en/foods/`, `src/es/alimentos/`
+- `src/html/_article-*-{uk,en,es}.html` та сторінки гайдів (`yak-rakhuvaty-khlibni-odynytsi`, `skilky-khlibnykh-odynyts-v-den`, `khlibni-odynytsi` і їх EN/ES аналоги)
+- `src/tablytsia-khlibnykh-odynyts/`, `src/en/bread-unit-table/`, `src/es/tabla-unidades-de-pan/`
+- `src/js/product-slugs.js`, `src/js/i18n-runtime.js`, `src/sitemap.xml`
+
+Не редагуйте ці файли вручну — вносьте зміни у `src/js/foods.js`, `src/js/i18n.js`, `src/html/_food-table.html` або у файли в `tools/`.
 
 ## 🌐 Деплой
 

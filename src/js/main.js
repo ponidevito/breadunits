@@ -34,29 +34,18 @@
   function num(v) { return parseFloat(String(v == null ? "" : v).replace(",", ".")); }
 
   /* ---------------- i18n ---------------- */
-  function hasI18n() {
-    return Boolean(I18N && (I18N[state.lang] || I18N[DEFAULT_LANG]));
-  }
-
   function applyI18n() {
     document.documentElement.lang = state.lang;
-
-    if (hasI18n()) {
-      $all("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
-      $all("[data-i18n-html]").forEach(function (el) { el.innerHTML = t(el.getAttribute("data-i18n-html")); });
-      $all("[data-i18n-attr]").forEach(function (el) {
-        el.getAttribute("data-i18n-attr").split(",").forEach(function (pair) {
-          var p = pair.split(":");
-          if (p.length === 2) el.setAttribute(p[0].trim(), t(p[1].trim()));
-        });
-      });
-    }
 
     updateLangSwitch();
 
     if ($("#calculator")) {
-      setMeta('meta[property="og:locale"]', "content", { uk: "uk_UA", en: "en_US", es: "es_ES" }[state.lang]);
       rebuildFoodOptions();
+      var resCard = $("#calc-result");
+      var resVal = $("#calc-result-value");
+      if (resCard && resVal && resCard.classList.contains("is-empty")) {
+        resVal.textContent = fmt(0);
+      }
     }
 
     if ($("#food-tbody")) {
@@ -64,7 +53,6 @@
       rebuildTable();
     }
   }
-  function setMeta(sel, attr, val) { var el = $(sel); if (el && val) el.setAttribute(attr, val); }
 
   /* ---------------- language switch (custom listbox) ---------------- */
   function langCode(lang) { return lang === "uk" ? "UA" : lang.toUpperCase(); }
@@ -246,16 +234,18 @@
   function animateResult(target) {
     var el = $("#calc-result-value");
     if (!el) return;
-    if (animId) cancelAnimationFrame(animId);
+    if (animId) { cancelAnimationFrame(animId); animId = null; }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = fmt(target); return; }
     var start = performance.now();
-    var from = parseFloat(String(el.textContent).replace(",", ".")) || 0;
+    var parsed = parseFloat(String(el.textContent).replace(",", "."));
+    var from = isFinite(parsed) ? parsed : 0;
     var dur = 450;
     function step(now) {
       var p = Math.min(1, (now - start) / dur);
       var e = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmt(from + (target - from) * e);
+      el.textContent = p < 1 ? fmt(from + (target - from) * e) : fmt(target);
       if (p < 1) animId = requestAnimationFrame(step);
+      else animId = null;
     }
     animId = requestAnimationFrame(step);
   }
@@ -358,14 +348,16 @@
   }
 
   function resetCalc() {
+    if (animId) { cancelAnimationFrame(animId); animId = null; }
     ["#calc-food", "#calc-carbs", "#calc-weight"].forEach(function (s) { var el = $(s); if (el) el.value = ""; });
     showError("");
     var card = $("#calc-result");
-    if (card) { card.classList.add("is-empty"); card.classList.remove("is-active"); }
-    var val = $("#calc-result-value"); if (val) val.textContent = "0.0";
+    if (card) { card.classList.add("is-empty"); card.classList.remove("is-active", "pop"); }
+    var val = $("#calc-result-value"); if (val) val.textContent = fmt(0);
     var f = $("#calc-formula"); if (f) f.hidden = true;
     var gi = $("#calc-gi"); if (gi) gi.hidden = true;
-    var food = $("#calc-food"); if (food) food.focus();
+    var focusEl = state.mode === "manual" ? $("#calc-carbs") : $("#calc-food");
+    if (focusEl) focusEl.focus();
   }
 
   /* ---------------- food table ---------------- */
@@ -426,10 +418,11 @@
       }
     });
 
-    var lead = $('#food-table [data-i18n^="table.lead"]');
-    if (lead && lead.textContent) {
-      lead.textContent = lead.textContent.replace(/\b(?:10|12)(\s*(?:г|g)\b)/, state.norm + "$1");
-    }
+    $all('#food-table [data-i18n^="table.lead"], .table-hero [data-i18n="tablePage.lead"]').forEach(function (lead) {
+      if (lead && lead.textContent) {
+        lead.textContent = lead.textContent.replace(/\b(?:10|12)(\s*(?:г|g)(?![а-яіїєґa-z]))/i, state.norm + "$1");
+      }
+    });
   }
 
   function rebuildTable() {
@@ -510,6 +503,7 @@
     var carbs = $("#calc-carbs"); if (carbs) carbs.value = food.carbs;
     var weight = $("#calc-weight");
     if (weight && !num(weight.value)) weight.value = food.piece || 100;
+    setMode("food");
     calculate();
     var calc = document.getElementById("calculator");
     if (calc) calc.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -721,7 +715,8 @@
         state.norm = n;
         store("buc-norm", String(n));
         $all("[data-set-norm]").forEach(function (b) {
-          var active = b === btn;
+          var bn = parseInt(b.getAttribute("data-set-norm"), 10) === 10 ? 10 : 12;
+          var active = bn === n;
           b.classList.toggle("is-active", active);
           b.setAttribute("aria-pressed", active ? "true" : "false");
         });
@@ -763,6 +758,7 @@
     if (carbsEl) carbsEl.addEventListener("input", function () {
       var n = num(carbsEl.value);
       if (!isNaN(n) && n > 100) carbsEl.value = "100";
+      showError("");
       recalcIfActive();
     });
 
@@ -771,6 +767,7 @@
     if (weightEl) weightEl.addEventListener("input", function () {
       var trimmed = weightEl.value.replace(/\D/g, "").slice(0, 4);
       if (weightEl.value !== trimmed) weightEl.value = trimmed;
+      showError("");
       recalcIfActive();
     });
 

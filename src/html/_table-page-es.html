@@ -33,7 +33,14 @@
         data-i18n-attr="placeholder:table.search,aria-label:table.search.label" placeholder="Buscar alimento…"
         aria-label="Buscar alimento en la tabla">
     </div>
-    <div class="table-filter" role="group" aria-label="Categories"></div>
+    <div class="table-norm">
+      <span class="table-norm__label" data-i18n="calc.norm">1 UP equivale a</span>
+      <div class="table-norm__group" role="group" data-i18n-attr="aria-label:calc.norm.aria" aria-label="1 UP = gramos de carbohidratos">
+        <button type="button" class="chip" data-set-norm="10" aria-pressed="false" data-i18n="calc.norm.10">10 g</button>
+        <button type="button" class="chip is-active" data-set-norm="12" aria-pressed="true" data-i18n="calc.norm.12">12 g</button>
+      </div>
+    </div>
+    <div class="table-filter" role="group" data-i18n-attr="aria-label:table.filter.label" aria-label="Filtrar por categoría"></div>
     <div class="table-gi-filter" role="group" data-i18n-attr="aria-label:table.gi.label"
       aria-label="Filtrar por índice glucémico"></div>
   </div>
@@ -1232,6 +1239,36 @@
 
 <section class="container table-disclaimer">
   <p><span data-i18n="tablePage.disclaimer">Los valores de la tabla son de referencia aproximada y no sustituyen el consejo médico individual.</span> <a href="/es/disclaimer/" data-i18n="tablePage.disclaimerLink">Aviso médico</a></p>
+</section>
+
+<section class="container guides-section" aria-labelledby="table-guides-title">
+  <div class="section-head" data-reveal>
+    <h2 id="table-guides-title" data-i18n="guides.h2">Guías prácticas sobre unidades de pan</h2>
+    <p data-i18n="guides.lead">Artículos claros para contar carbohidratos a diario: fórmula, raciones y ejemplos reales.</p>
+  </div>
+  <ol class="guides-grid" data-reveal>
+    <li>
+      <a href="https://breadunits.top/es/como-calcular-unidades-de-pan/">
+        <span class="guides-grid__num" aria-hidden="true">01</span>
+        <h3>Cómo calcular las unidades de pan</h3>
+        <p>Fórmula de 12 g y 10 g, lectura de etiquetas, medidas caseras y errores habituales.</p>
+      </a>
+    </li>
+    <li>
+      <a href="https://breadunits.top/es/cuantas-unidades-de-pan-al-dia/">
+        <span class="guides-grid__num" aria-hidden="true">02</span>
+        <h3>Cuántas unidades de pan se pueden comer al día</h3>
+        <p>Rangos orientativos diarios, reparto por comidas y ejemplo de menú de un día.</p>
+      </a>
+    </li>
+    <li>
+      <a href="https://breadunits.top/es/unidades-de-pan/">
+        <span class="guides-grid__num" aria-hidden="true">03</span>
+        <h3>Unidades de pan (UP): guía básica</h3>
+        <p>Qué es 1 UP, en qué se diferencia de las calorías y el IG y cómo empezar.</p>
+      </a>
+    </li>
+  </ol>
 </section>
 
 <section class="faq-container container" aria-labelledby="table-faq-title">

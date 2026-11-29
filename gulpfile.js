@@ -99,15 +99,8 @@ function generateSeo() {
 // index.html -> build/index.html (Ukrainian, default)
 // en.html    -> build/en/index.html   (clean URL /en/)
 // es.html    -> build/es/index.html   (clean URL /es/)
-function inlineAssets() {
-  let critical = "";
-  try {
-    critical = fs
-      .readFileSync(nodePath.join(__dirname, projectFolder, "css", "style.min.css"), "utf8")
-      .replace(/\s*\/\*#\s*sourceMappingURL=[\s\S]*?\*\//g, "");
-  } catch (e) {
-    critical = "";
-  }
+function injectAssetHashes() {
+  const cssHash = fileHash(nodePath.join(__dirname, projectFolder, "css", "style.min.css"));
   const scriptsHash = fileHash(nodePath.join(__dirname, projectFolder, "js", "scripts.min.js"));
   const liteHash = fileHash(nodePath.join(__dirname, projectFolder, "js", "lite.min.js"));
 
@@ -116,8 +109,8 @@ function inlineAssets() {
     transform(file, _, cb) {
       if (file.isBuffer() && /\.html$/.test(file.path)) {
         let htmlStr = file.contents.toString("utf8");
-        if (critical && htmlStr.includes("/* __CRITICAL_CSS__ */")) {
-          htmlStr = htmlStr.replace("/* __CRITICAL_CSS__ */", () => critical);
+        if (htmlStr.includes("__CSS_HASH__")) {
+          htmlStr = htmlStr.split("__CSS_HASH__").join(cssHash);
         }
         if (htmlStr.includes("__SCRIPTS_HASH__")) {
           htmlStr = htmlStr.split("__SCRIPTS_HASH__").join(scriptsHash);
@@ -145,7 +138,7 @@ function html() {
         }
       }),
     )
-    .pipe(inlineAssets())
+    .pipe(injectAssetHashes())
     .pipe(dest(path.build.html))
     .pipe(browsersync.stream());
 }

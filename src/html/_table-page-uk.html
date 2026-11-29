@@ -33,7 +33,14 @@
         data-i18n-attr="placeholder:table.search,aria-label:table.search.label" placeholder="Пошук продукту…"
         aria-label="Пошук продукту в таблиці">
     </div>
-    <div class="table-filter" role="group" aria-label="Categories"></div>
+    <div class="table-norm">
+      <span class="table-norm__label" data-i18n="calc.norm">1 ХО дорівнює</span>
+      <div class="table-norm__group" role="group" data-i18n-attr="aria-label:calc.norm.aria" aria-label="1 ХО = грами вуглеводів">
+        <button type="button" class="chip" data-set-norm="10" aria-pressed="false" data-i18n="calc.norm.10">10 г</button>
+        <button type="button" class="chip is-active" data-set-norm="12" aria-pressed="true" data-i18n="calc.norm.12">12 г</button>
+      </div>
+    </div>
+    <div class="table-filter" role="group" data-i18n-attr="aria-label:table.filter.label" aria-label="Фільтр за категорією"></div>
     <div class="table-gi-filter" role="group" data-i18n-attr="aria-label:table.gi.label"
       aria-label="Фільтр за глікемічним індексом"></div>
   </div>
@@ -1232,6 +1239,36 @@
 
 <section class="container table-disclaimer">
   <p><span data-i18n="tablePage.disclaimer">Дані таблиці є довідковими та наближеними й не замінюють індивідуальну консультацію лікаря.</span> <a href="/disclaimer/" data-i18n="tablePage.disclaimerLink">Медичне застереження</a></p>
+</section>
+
+<section class="container guides-section" aria-labelledby="table-guides-title">
+  <div class="section-head" data-reveal>
+    <h2 id="table-guides-title" data-i18n="guides.h2">Корисні статті про хлібні одиниці</h2>
+    <p data-i18n="guides.lead">Практичні посібники для щоденного підрахунку вуглеводів — без зайвої теорії.</p>
+  </div>
+  <ol class="guides-grid" data-reveal>
+    <li>
+      <a href="https://breadunits.top/yak-rakhuvaty-khlibni-odynytsi/">
+        <span class="guides-grid__num" aria-hidden="true">01</span>
+        <h3>Як рахувати хлібні одиниці</h3>
+        <p>Формула 12 г і 10 г, розрахунок за етикеткою, побутові мірки та типові помилки.</p>
+      </a>
+    </li>
+    <li>
+      <a href="https://breadunits.top/skilky-khlibnykh-odynyts-v-den/">
+        <span class="guides-grid__num" aria-hidden="true">02</span>
+        <h3>Скільки хлібних одиниць можна їсти в день</h3>
+        <p>Орієнтовні добові норми, розподіл по прийомах їжі та приклад денного меню.</p>
+      </a>
+    </li>
+    <li>
+      <a href="https://breadunits.top/khlibni-odynytsi/">
+        <span class="guides-grid__num" aria-hidden="true">03</span>
+        <h3>Хлібні одиниці (ХО): повний гід</h3>
+        <p>Що таке 1 ХО, чим вона відрізняється від калорій і ГІ та з чого почати підрахунок.</p>
+      </a>
+    </li>
+  </ol>
 </section>
 
 <section class="faq-container container" aria-labelledby="table-faq-title">
