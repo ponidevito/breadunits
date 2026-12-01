@@ -1126,34 +1126,100 @@
   /* ---------------- bottom "get the app" bar ---------------- */
   var APP_BANNER_KEY = "buc-app-banner";
   var APP_BANNER_DELAY = 3200;
+  var APP_BANNER_SCROLL_MIN = 480;
 
   function initAppBanner() {
     var bar = $("#app-banner");
     if (!bar || read(APP_BANNER_KEY) === "closed") return;
+    // Keep legal pages clean for visitors and AdSense/GDPR compliance.
+    if ($(".legal-page")) return;
+
+    var dismissed = false;
+    var delayPassed = false;
+    var bodyObserver = null;
+    var anchorObserver = null;
 
     function syncPadding() {
       document.body.style.paddingBottom = bar.classList.contains("is-open") ? bar.offsetHeight + "px" : "";
     }
 
+    // Avoid overlapping Google AdSense anchor ads or Google CMP consent dialogs.
+    function hasAdOrConsentOverlay() {
+      return Boolean(
+        document.querySelector('ins.adsbygoogle[data-anchor-status="displayed"]') ||
+        document.querySelector(".fc-consent-root")
+      );
+    }
+
+    function hideTemporarily() {
+      if (!bar.classList.contains("is-open")) return;
+      bar.classList.remove("is-open");
+      bar.hidden = true;
+      syncPadding();
+    }
+
+    function maybeOpen() {
+      if (dismissed || !delayPassed) return;
+      if (hasAdOrConsentOverlay()) {
+        hideTemporarily();
+        return;
+      }
+      if (window.scrollY < APP_BANNER_SCROLL_MIN) return;
+      if (bar.classList.contains("is-open")) return;
+
+      bar.hidden = false;
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          if (dismissed || hasAdOrConsentOverlay()) {
+            bar.hidden = true;
+            return;
+          }
+          bar.classList.add("is-open");
+          syncPadding();
+        });
+      });
+    }
+
     function close() {
+      dismissed = true;
       store(APP_BANNER_KEY, "closed");
       bar.classList.remove("is-open");
       syncPadding();
+      if (bodyObserver) {
+        bodyObserver.disconnect();
+        bodyObserver = null;
+      }
+      if (anchorObserver) {
+        anchorObserver.disconnect();
+        anchorObserver = null;
+      }
+      window.removeEventListener("scroll", maybeOpen);
       var done = function () { bar.hidden = true; };
       bar.addEventListener("transitionend", done, { once: true });
       setTimeout(done, 700);
     }
 
     setTimeout(function () {
-      bar.hidden = false;
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          bar.classList.add("is-open");
-          syncPadding();
-        });
-      });
+      delayPassed = true;
+      maybeOpen();
     }, APP_BANNER_DELAY);
 
+    if ("MutationObserver" in window) {
+      var onOverlayMutation = function () {
+        if (hasAdOrConsentOverlay()) hideTemporarily();
+      };
+      bodyObserver = new MutationObserver(onOverlayMutation);
+      bodyObserver.observe(document.body, { childList: true, subtree: false });
+
+      anchorObserver = new MutationObserver(onOverlayMutation);
+      anchorObserver.observe(document.body, {
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["data-anchor-status"]
+      });
+    }
+
+    window.addEventListener("scroll", maybeOpen, { passive: true });
     $("#app-banner-close").addEventListener("click", close);
     $("#app-banner-link").addEventListener("click", close);
     window.addEventListener("resize", syncPadding);
