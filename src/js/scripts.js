@@ -1,5 +1,6 @@
 // Custom Scripts - bundled by gulp (fileinclude)
 @@include('foods.js')
+@@include('calc-v2-data.js')
 @@include('i18n-runtime.js')
 @@include('product-slugs.js')
 @@include('main.js')

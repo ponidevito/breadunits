@@ -1,12 +1,15 @@
 /* Bread Units Calculator - app logic (vanilla JS, no dependencies).
-   Bundled by gulp: foods.js + i18n.js + main.js -> build/js/scripts.min.js */
+   Bundled by gulp: foods.js + calc-v2-data.js + i18n-runtime.js + product-slugs.js + main.js
+   -> build/js/scripts.min.js (calculator synced with diabetes-calculator v2.0.0) */
 (function () {
   "use strict";
 
   var LANGS = ["uk", "en", "es"];
   var DEFAULT_LANG = "uk";
   var I18N = window.BUC_I18N || {};
-  var FOODS = window.BUC_FOODS || [];
+  var BASE_FOODS = window.BUC_FOODS || [];
+  var EXTRA_FOODS = window.BUC_CALC_EXTRA_FOODS || [];
+  var CALC_PIECES = window.BUC_CALC_PIECES || {};
   var PRODUCT_SLUGS = window.BUC_PRODUCT_SLUGS || {};
   var PRODUCT_SECTIONS = {
     produkty: { en: "foods", es: "alimentos" },
@@ -18,20 +21,129 @@
   var state = {
     lang: DEFAULT_LANG,
     theme: "light",
-    norm: 12, // grams of carbohydrates per 1 XE - original calculator used 10 or 12
-    mode: "food" // "food" = pick from list, "manual" = type carbs per 100 g
+    norm: 12, // grams of carbohydrates per 1 BU: 10, 12, or 15
+    mode: "food", // "food" = searchable food combobox, "manual" = type carbs per 100 g
+    calcView: "calculator", // "calculator" | "meal"
+    favorites: [],
+    recent: [],
+    customFoods: [],
+    meal: []
   };
 
   function $(s, c) { return (c || document).querySelector(s); }
   function $all(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
-  function t(key) {
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function t(key, vars) {
     var d = I18N[state.lang] || I18N[DEFAULT_LANG] || {};
-    if (key in d) return d[key];
-    return (I18N[DEFAULT_LANG] && I18N[DEFAULT_LANG][key]) || key;
+    var str = (key in d) ? d[key] : ((I18N[DEFAULT_LANG] && I18N[DEFAULT_LANG][key]) || key);
+    if (vars) {
+      Object.keys(vars).forEach(function (k) {
+        str = str.replace(new RegExp("\\{" + k + "\\}", "g"), String(vars[k]));
+      });
+    }
+    return str;
   }
   function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function readJSON(k, fallback) {
+    try {
+      var raw = localStorage.getItem(k);
+      if (!raw) return fallback;
+      var parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : fallback;
+    } catch (e) { return fallback; }
+  }
+  function storeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function num(v) { return parseFloat(String(v == null ? "" : v).replace(",", ".")); }
+  function fmt(n) { return n.toFixed(1).replace(".", state.lang === "en" ? "." : ","); }
+  function num1(n) { return String(Math.round(n * 10) / 10).replace(".", state.lang === "en" ? "." : ","); }
+  function round1(n) { return Math.round(n * 10) / 10; }
+
+  /* ---------------- foods data helpers ---------------- */
+  function catalogFoods() {
+    return BASE_FOODS.concat(EXTRA_FOODS);
+  }
+  function allFoods() {
+    return state.customFoods.concat(BASE_FOODS, EXTRA_FOODS);
+  }
+  function getFood(id) {
+    if (!id) return null;
+    var list = allFoods();
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === id) return list[i];
+    }
+    return null;
+  }
+  function foodName(f) {
+    if (!f) return "";
+    if (typeof f.name === "string") return f.name;
+    return (f.name && (f.name[state.lang] || f.name.en || f.name.uk)) || f.id;
+  }
+  function calcPiece(f) {
+    if (!f) return null;
+    return f.piece || CALC_PIECES[f.id] || null;
+  }
+  function matchesQuery(f, q) {
+    if (!q) return true;
+    if (typeof f.name === "string") return f.name.toLowerCase().indexOf(q) > -1;
+    return LANGS.some(function (l) {
+      return (f.name && f.name[l] || "").toLowerCase().indexOf(q) > -1;
+    });
+  }
+  function isFavorite(id) {
+    return state.favorites.indexOf(id) > -1;
+  }
+  function toggleFavorite(id) {
+    if (!id) return;
+    var idx = state.favorites.indexOf(id);
+    if (idx > -1) state.favorites.splice(idx, 1);
+    else state.favorites.unshift(id);
+    storeJSON("buc-favorites", state.favorites);
+    updateCalcFavBtn();
+  }
+  function addRecent(id) {
+    if (!id) return;
+    state.recent = [id].concat(state.recent.filter(function (x) { return x !== id; })).slice(0, 6);
+    storeJSON("buc-recent", state.recent);
+  }
+
+  /* ---------------- GI & GL ---------------- */
+  // band for a numeric GI: "low" (<=55) | "mid" (56-69) | "high" (>=70) | null
+  function giBand(gi) {
+    if (gi == null || isNaN(gi)) return null;
+    if (gi <= 55) return "low";
+    if (gi <= 69) return "mid";
+    return "high";
+  }
+  // band for Glycemic Load: "low" (<=10) | "mid" (11-19) | "high" (>=20) | null
+  function glBand(gl) {
+    if (gl == null || isNaN(gl)) return null;
+    if (gl <= 10) return "low";
+    if (gl <= 19) return "mid";
+    return "high";
+  }
+  function giBadgeHtml(gi) {
+    var band = giBand(gi);
+    if (!band) return "";
+    return '<span class="calc-badge calc-badge--' + band + '">' + esc(t("calc.gi.short", { gi: gi })) + "</span>";
+  }
+
+  /* ---------------- toast ---------------- */
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = $("#app-toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 1900);
+  }
 
   /* ---------------- i18n ---------------- */
   function applyI18n() {
@@ -40,12 +152,13 @@
     updateLangSwitch();
 
     if ($("#calculator")) {
-      rebuildFoodOptions();
-      var resCard = $("#calc-result");
-      var resVal = $("#calc-result-value");
-      if (resCard && resVal && resCard.classList.contains("is-empty")) {
-        resVal.textContent = fmt(0);
-      }
+      var selectedFood = getFood(($("#calc-food-id") || {}).value);
+      var foodInput = $("#calc-food-input");
+      if (selectedFood && foodInput) foodInput.value = foodName(selectedFood);
+      renderPortionChips(state.mode === "food" ? selectedFood : null);
+      updateCalcFavBtn();
+      updateCalculation(false);
+      renderMeal();
     }
 
     if ($("#food-tbody")) {
@@ -183,63 +296,212 @@
     applyTheme();
   }
 
-  /* ---------------- food select ---------------- */
-  function foodName(f) { return (f.name && (f.name[state.lang] || f.name.en)) || f.id; }
+  /* ---------------- searchable food combobox (v2.0) ---------------- */
+  var comboboxOpen = false;
+  var comboboxActiveIdx = -1;
 
-  function rebuildFoodOptions() {
-    var select = $("#calc-food");
-    if (!select) return;
-    var current = select.value;
-    select.innerHTML = "";
+  function openCombobox() {
+    var box = $("#food-listbox");
+    var input = $("#calc-food-input");
+    if (!box || !input) return;
+    comboboxOpen = true;
+    comboboxActiveIdx = -1;
+    input.setAttribute("aria-expanded", "true");
+    renderComboboxOptions(input.value);
+    box.hidden = false;
+  }
 
-    var ph = document.createElement("option");
-    ph.value = "";
-    ph.textContent = t("calc.food.placeholder");
-    select.appendChild(ph);
+  function closeCombobox() {
+    if (!comboboxOpen) return false;
+    var box = $("#food-listbox");
+    var input = $("#calc-food-input");
+    comboboxOpen = false;
+    comboboxActiveIdx = -1;
+    if (box) box.hidden = true;
+    if (input) input.setAttribute("aria-expanded", "false");
+    return true;
+  }
 
-    CATS.forEach(function (cat) {
-      var items = FOODS.filter(function (f) { return f.cat === cat; });
-      if (!items.length) return;
-      var g = document.createElement("optgroup");
-      g.label = t("cat." + cat);
-      items.sort(function (a, b) { return foodName(a).localeCompare(foodName(b), state.lang); });
-      items.forEach(function (f) {
-        var o = document.createElement("option");
-        o.value = f.id;
-        o.textContent = foodName(f);
-        g.appendChild(o);
+  function highlightComboboxOption(nextIdx) {
+    var box = $("#food-listbox");
+    if (!box) return;
+    var opts = $all("[data-pick-food]", box);
+    if (!opts.length) { comboboxActiveIdx = -1; return; }
+    comboboxActiveIdx = ((nextIdx % opts.length) + opts.length) % opts.length;
+    opts.forEach(function (btn, idx) {
+      btn.classList.toggle("is-active-opt", idx === comboboxActiveIdx);
+    });
+    if (opts[comboboxActiveIdx] && opts[comboboxActiveIdx].scrollIntoView) {
+      opts[comboboxActiveIdx].scrollIntoView({ block: "nearest" });
+    }
+  }
+
+  function renderFoodOption(f, selectedId) {
+    var sel = f.id === selectedId ? " is-selected" : "";
+    var itemBtn =
+      '<button type="button" class="combobox__item' + sel + '" role="option" aria-selected="' + (f.id === selectedId ? "true" : "false") + '" data-pick-food="' + esc(f.id) + '">' +
+        '<span class="combobox__item-name">' + esc(foodName(f)) + "</span>" +
+        '<span class="combobox__item-meta">' +
+          "<span>" + esc(num1(f.carbs)) + " " + esc(t("calc.unit.g")) + "</span>" +
+          giBadgeHtml(f.gi) +
+        "</span>" +
+      "</button>";
+
+    if (f.custom) {
+      return (
+        '<div class="combobox__item-row">' +
+          itemBtn +
+          '<button type="button" class="combobox__edit" data-edit-custom="' + esc(f.id) + '" aria-label="' + esc(t("calc.food.editCustomAria")) + '">&#9998;</button>' +
+        "</div>"
+      );
+    }
+    return itemBtn;
+  }
+
+  function renderComboboxOptions(rawQuery) {
+    var box = $("#food-listbox");
+    if (!box) return;
+    var selectedId = ($("#calc-food-id") || {}).value;
+    var selectedFood = getFood(selectedId);
+    var q = (rawQuery || "").trim().toLowerCase();
+    if (selectedFood && q === foodName(selectedFood).toLowerCase()) q = "";
+
+    var html = "";
+    var shown = {};
+
+    function renderGroup(title, items) {
+      var filtered = items.filter(function (f) { return f && !shown[f.id]; });
+      if (!filtered.length) return;
+      html += '<div class="combobox__group">' + esc(title) + "</div>";
+      filtered.forEach(function (f) {
+        shown[f.id] = true;
+        html += renderFoodOption(f, selectedId);
       });
-      select.appendChild(g);
+    }
+
+    if (!q) {
+      var favs = state.favorites.map(getFood).filter(Boolean);
+      var recs = state.recent.map(getFood).filter(Boolean);
+      renderGroup(t("calc.food.favorites"), favs.slice(0, 6));
+      renderGroup(t("calc.food.recent"), recs.slice(0, 5));
+      if (state.customFoods.length) renderGroup(t("calc.food.custom"), state.customFoods);
+      var sortedAll = catalogFoods().slice().sort(function (a, b) {
+        return foodName(a).localeCompare(foodName(b), state.lang);
+      });
+      renderGroup(t("calc.food.all"), sortedAll);
+    } else {
+      var matches = allFoods()
+        .filter(function (f) { return matchesQuery(f, q); })
+        .sort(function (a, b) {
+          var an = foodName(a).toLowerCase();
+          var bn = foodName(b).toLowerCase();
+          var aStarts = an.indexOf(q) === 0 ? 0 : 1;
+          var bStarts = bn.indexOf(q) === 0 ? 0 : 1;
+          if (aStarts !== bStarts) return aStarts - bStarts;
+          return an.localeCompare(bn, state.lang);
+        });
+      if (!matches.length) {
+        html = '<div class="combobox__empty">' + esc(t("calc.food.empty")) + "</div>";
+      } else {
+        matches.slice(0, 50).forEach(function (f) {
+          html += renderFoodOption(f, selectedId);
+        });
+      }
+    }
+
+    box.innerHTML = html;
+  }
+
+  function selectFood(id, autoFillWeight) {
+    var f = getFood(id);
+    var idEl = $("#calc-food-id");
+    var inputEl = $("#calc-food-input");
+    var clearBtn = $("#calc-food-clear");
+    if (!f) {
+      if (idEl) idEl.value = "";
+      if (inputEl) inputEl.value = "";
+      if (clearBtn) clearBtn.hidden = true;
+      updateCalcFavBtn();
+      renderPortionChips(null);
+      updateCalculation(false);
+      return;
+    }
+
+    if (idEl) idEl.value = f.id;
+    if (inputEl) inputEl.value = foodName(f);
+    if (clearBtn) clearBtn.hidden = false;
+
+    var wEl = $("#calc-weight");
+    var piece = calcPiece(f);
+    if (wEl && (autoFillWeight || !num(wEl.value))) {
+      wEl.value = piece || (f.liquid ? 200 : 100);
+    }
+
+    addRecent(f.id);
+    updateCalcFavBtn();
+    renderPortionChips(f);
+    closeCombobox();
+    showError("");
+    updateCalculation(true);
+  }
+
+  function updateCalcFavBtn() {
+    var btn = $("#calc-fav-btn");
+    if (!btn) return;
+    var id = ($("#calc-food-id") || {}).value;
+    if (!id || state.mode !== "food") {
+      btn.hidden = true;
+      return;
+    }
+    var fav = isFavorite(id);
+    btn.hidden = false;
+    btn.classList.toggle("is-fav", fav);
+    btn.setAttribute("aria-pressed", fav ? "true" : "false");
+    btn.setAttribute("aria-label", t(fav ? "calc.fav.remove" : "calc.fav.add"));
+  }
+
+  /* ---------------- quick portion chips (v2.0) ---------------- */
+  function renderPortionChips(food) {
+    var wrap = $("#portion-chips");
+    var unitEl = $("#calc-weight-unit");
+    if (!wrap) return;
+    var isLiq = !!(food && food.liquid);
+    var u = isLiq ? t("calc.unit.ml") : t("calc.unit.g");
+    if (unitEl) unitEl.textContent = food ? u : t("calc.weight.suffix");
+
+    var chips = [];
+    var piece = calcPiece(food);
+    if (food && piece) {
+      chips.push({ w: piece, label: t("calc.piece", { w: piece, u: u }), piece: true });
+    }
+    var presets = isLiq ? [100, 200, 250, 330] : [50, 100, 150, 200];
+    presets.forEach(function (w) {
+      if (!food || piece !== w) chips.push({ w: w, label: w + " " + u, piece: false });
     });
 
-    if (current && FOODS.some(function (f) { return f.id === current; })) select.value = current;
+    wrap.innerHTML = chips.map(function (c) {
+      return '<button type="button" class="portion-chip' + (c.piece ? " portion-chip--piece" : "") + '" data-set-weight="' + c.w + '">' + esc(c.label) + "</button>";
+    }).join("");
   }
 
-  function getFood(id) {
-    return FOODS.filter(function (f) { return f.id === id; })[0] || null;
+  /* ---------------- calculation (v2.0 live) ---------------- */
+  function computeCarbs(carbsPer100, weight) {
+    return (carbsPer100 / 100) * weight;
   }
-
-  /* ---------------- calculation ----------------
-   * Original project formula, unchanged:
-   *     XE = (carbsPer100 / 100) * portionWeight / norm
-   */
-  function computeXE(carbsPer100, weight, norm) {
-    return (carbsPer100 / 100) * weight / norm;
-  }
-
-  function fmt(n) { return n.toFixed(1).replace(".", state.lang === "en" ? "." : ","); }
-  function num1(n) { return String(Math.round(n * 10) / 10).replace(".", state.lang === "en" ? "." : ","); }
 
   var animId = null;
   function animateResult(target) {
     var el = $("#calc-result-value");
     if (!el) return;
     if (animId) { cancelAnimationFrame(animId); animId = null; }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = fmt(target); return; }
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.textContent = fmt(target);
+      return;
+    }
     var start = performance.now();
     var parsed = parseFloat(String(el.textContent).replace(",", "."));
     var from = isFinite(parsed) ? parsed : 0;
-    var dur = 450;
+    var dur = 260;
     function step(now) {
       var p = Math.min(1, (now - start) / dur);
       var e = 1 - Math.pow(1 - p, 3);
@@ -257,69 +519,94 @@
     box.hidden = !msg;
   }
 
-  // carbs per 100 g for the current mode (from the food list, or typed manually)
   function currentInputs() {
     var weight = num(($("#calc-weight") || {}).value);
-    var carbs;
-    if (state.mode === "food") {
-      var f = getFood((($("#calc-food") || {}).value));
-      carbs = f ? f.carbs : NaN;
-    } else {
-      carbs = num(($("#calc-carbs") || {}).value);
-    }
-    return { carbs: carbs, weight: weight };
+    var food = state.mode === "food" ? getFood(($("#calc-food-id") || {}).value) : null;
+    var carbs = state.mode === "food" ? (food ? food.carbs : NaN) : num(($("#calc-carbs") || {}).value);
+    return { food: food, carbs: carbs, weight: weight };
   }
 
   function inputsValid(v) {
-    return !isNaN(v.carbs) && v.carbs >= 1 && v.carbs <= 100 && !isNaN(v.weight) && v.weight > 0;
+    return !isNaN(v.carbs) && v.carbs > 0 && v.carbs <= 100 && !isNaN(v.weight) && v.weight > 0;
   }
 
-  function calculate() {
-    var v = currentInputs();
+  function clearResultUI() {
+    if (animId) { cancelAnimationFrame(animId); animId = null; }
+    var card = $("#calc-result");
+    if (card) { card.classList.add("is-empty"); card.classList.remove("is-active", "pop"); }
+    var val = $("#calc-result-value"); if (val) val.textContent = fmt(0);
+    var carbsEl = $("#calc-result-carbs"); if (carbsEl) carbsEl.hidden = true;
+    var badgesEl = $("#calc-badges"); if (badgesEl) badgesEl.hidden = true;
+    var fEl = $("#calc-formula"); if (fEl) fEl.hidden = true;
+    var capEl = $("#calc-caption"); if (capEl) capEl.hidden = false;
+    var addBtn = $("#calc-add-meal"); if (addBtn) addBtn.disabled = true;
+  }
 
-    if (state.mode === "food" && !getFood((($("#calc-food") || {}).value))) {
-      showError(t("calc.error.food")); return;
+  function updateCalculation(animate) {
+    var card = $("#calc-result");
+    if (!card) return;
+    var v = currentInputs();
+    if (!inputsValid(v)) {
+      clearResultUI();
+      return;
     }
-    if (isNaN(v.carbs) || v.carbs < 1 || v.carbs > 100) { showError(t("calc.error.carbs")); return; }
-    if (isNaN(v.weight) || v.weight <= 0) { showError(t("calc.error.weight")); return; }
     showError("");
 
-    var xe = computeXE(v.carbs, v.weight, state.norm);
-    if (!isFinite(xe)) return;
+    var totalCarbs = computeCarbs(v.carbs, v.weight);
+    var bu = totalCarbs / state.norm;
+    if (!isFinite(bu)) { clearResultUI(); return; }
 
-    var card = $("#calc-result");
     card.classList.remove("is-empty");
-    card.classList.add("is-active", "pop");
-    setTimeout(function () { card.classList.remove("pop"); }, 320);
-    animateResult(xe);
-
-    var f = $("#calc-formula");
-    f.textContent = t("calc.formula")
-      .replace("{carbs}", num1(v.carbs))
-      .replace("{weight}", num1(v.weight))
-      .replace("{norm}", state.norm)
-      .replace("{result}", fmt(xe));
-    f.hidden = false;
-
-    showGiForSelectedFood();
-  }
-
-  // GI note under the result, shown only when a listed food with a GI is selected
-  function showGiForSelectedFood() {
-    var el = $("#calc-gi");
-    if (!el) return;
-    var food = state.mode === "food" ? getFood((($("#calc-food") || {}).value)) : null;
-    var band = food ? giBand(food.gi) : null;
-    if (!band) { el.hidden = true; return; }
-    el.className = "result__gi result__gi--" + band;
-    el.textContent = t("calc.gi.label") + " " + food.gi + " · " + t("gi." + band);
-    el.hidden = false;
-  }
-
-  function recalcIfActive() {
-    if ($("#calc-result") && $("#calc-result").classList.contains("is-active") && inputsValid(currentInputs())) {
-      calculate();
+    card.classList.add("is-active");
+    if (animate) {
+      card.classList.add("pop");
+      setTimeout(function () { card.classList.remove("pop"); }, 260);
+      animateResult(bu);
+    } else {
+      if (animId) { cancelAnimationFrame(animId); animId = null; }
+      var valEl = $("#calc-result-value");
+      if (valEl) valEl.textContent = fmt(bu);
     }
+
+    var carbsEl = $("#calc-result-carbs");
+    if (carbsEl) {
+      carbsEl.textContent = t("calc.result.carbs", { carbs: num1(totalCarbs) });
+      carbsEl.hidden = false;
+    }
+
+    var badgesEl = $("#calc-badges");
+    var giEl = $("#calc-gi");
+    var glEl = $("#calc-gl");
+    var gi = v.food && v.food.gi != null ? v.food.gi : null;
+    var gBand = giBand(gi);
+    if (gBand && badgesEl && giEl && glEl) {
+      var gl = (gi * totalCarbs) / 100;
+      var lBand = glBand(gl);
+      giEl.className = "calc-badge calc-badge--" + gBand;
+      giEl.textContent = t("calc.gi.short", { gi: gi }) + " · " + t("gi." + gBand);
+      glEl.className = "calc-badge calc-badge--" + lBand;
+      glEl.textContent = t("calc.gl.short", { gl: num1(gl) }) + " · " + t("gl." + lBand);
+      badgesEl.hidden = false;
+    } else if (badgesEl) {
+      badgesEl.hidden = true;
+    }
+
+    var fEl = $("#calc-formula");
+    if (fEl) {
+      fEl.textContent = t("calc.formula", {
+        carbs: num1(v.carbs),
+        weight: num1(v.weight),
+        norm: state.norm,
+        result: fmt(bu)
+      });
+      fEl.hidden = false;
+    }
+
+    var capEl = $("#calc-caption");
+    if (capEl) capEl.hidden = true;
+
+    var addBtn = $("#calc-add-meal");
+    if (addBtn) addBtn.disabled = false;
   }
 
   function setMode(mode, focus) {
@@ -336,39 +623,240 @@
       if (active && focus) b.focus();
     });
 
-    // carry the value across: fill the manual field from the selected food
     if (state.mode === "manual") {
-      var f = getFood((($("#calc-food") || {}).value));
+      var f = getFood(($("#calc-food-id") || {}).value);
       var c = $("#calc-carbs");
       if (f && c && !num(c.value)) c.value = f.carbs;
+      renderPortionChips(null);
+    } else {
+      renderPortionChips(getFood(($("#calc-food-id") || {}).value));
     }
 
+    closeCombobox();
+    updateCalcFavBtn();
     showError("");
-    recalcIfActive();
+    updateCalculation(false);
+  }
+
+  function setCalcView(view, focus) {
+    state.calcView = view === "meal" ? "meal" : "calculator";
+    var card = $("#calculator");
+    if (card) card.setAttribute("data-calc-view", state.calcView);
+
+    $all("[data-calc-panel]").forEach(function (el) {
+      el.hidden = el.getAttribute("data-calc-panel") !== state.calcView;
+    });
+    $all("[data-calc-view-tab]").forEach(function (b) {
+      var active = b.getAttribute("data-calc-view-tab") === state.calcView;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-selected", active ? "true" : "false");
+      b.tabIndex = active ? 0 : -1;
+      if (active && focus) b.focus();
+    });
+    closeCombobox();
   }
 
   function resetCalc() {
-    if (animId) { cancelAnimationFrame(animId); animId = null; }
-    ["#calc-food", "#calc-carbs", "#calc-weight"].forEach(function (s) { var el = $(s); if (el) el.value = ""; });
+    ["#calc-food-id", "#calc-food-input", "#calc-carbs", "#calc-weight"].forEach(function (s) {
+      var el = $(s); if (el) el.value = "";
+    });
+    var clearBtn = $("#calc-food-clear"); if (clearBtn) clearBtn.hidden = true;
     showError("");
-    var card = $("#calc-result");
-    if (card) { card.classList.add("is-empty"); card.classList.remove("is-active", "pop"); }
-    var val = $("#calc-result-value"); if (val) val.textContent = fmt(0);
-    var f = $("#calc-formula"); if (f) f.hidden = true;
-    var gi = $("#calc-gi"); if (gi) gi.hidden = true;
-    var focusEl = state.mode === "manual" ? $("#calc-carbs") : $("#calc-food");
+    updateCalcFavBtn();
+    renderPortionChips(null);
+    clearResultUI();
+    var focusEl = state.mode === "manual" ? $("#calc-carbs") : $("#calc-food-input");
     if (focusEl) focusEl.focus();
   }
 
-  /* ---------------- food table ---------------- */
-  // band for a numeric GI: "low" (<=55) | "mid" (56-69) | "high" (>=70) | null
-  function giBand(gi) {
-    if (gi == null || isNaN(gi)) return null;
-    if (gi <= 55) return "low";
-    if (gi <= 69) return "mid";
-    return "high";
+  /* ---------------- MEAL PLATE (v2.0) ---------------- */
+  function addCurrentToMeal() {
+    var v = currentInputs();
+    if (!inputsValid(v)) {
+      if (state.mode === "food" && !v.food) showError(t("calc.error.food"));
+      else if (isNaN(v.carbs) || v.carbs <= 0 || v.carbs > 100) showError(t("calc.error.carbs"));
+      else showError(t("calc.error.weight"));
+      return;
+    }
+
+    var item = {
+      uid: "m-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+      foodId: v.food ? v.food.id : null,
+      carbsPer100: round1(v.carbs),
+      weight: Math.round(v.weight),
+      gi: v.food && v.food.gi != null ? v.food.gi : null,
+      liquid: !!(v.food && v.food.liquid)
+    };
+    state.meal.push(item);
+    storeJSON("buc-meal", state.meal);
+    renderMeal();
+    showToast(t("calc.added"));
   }
 
+  function updateMealBadge() {
+    var badge = $("#meal-badge");
+    if (!badge) return;
+    var n = state.meal.length;
+    badge.textContent = String(n);
+    badge.hidden = n === 0;
+  }
+
+  function renderMeal() {
+    updateMealBadge();
+    var listEl = $("#meal-list");
+    var summaryEl = $("#meal-summary");
+    var emptyEl = $("#meal-empty");
+    var actionsEl = $("#meal-actions");
+    if (!listEl) return;
+
+    if (!state.meal.length) {
+      listEl.innerHTML = "";
+      if (summaryEl) summaryEl.hidden = true;
+      if (emptyEl) emptyEl.hidden = false;
+      if (actionsEl) actionsEl.hidden = true;
+      return;
+    }
+
+    if (summaryEl) summaryEl.hidden = false;
+    if (emptyEl) emptyEl.hidden = true;
+    if (actionsEl) actionsEl.hidden = false;
+
+    var totalCarbs = 0;
+    var totalWeight = 0;
+    var totalGL = 0;
+    var hasGL = false;
+    var unitBU = t("calc.result.unit");
+
+    listEl.innerHTML = state.meal.map(function (item) {
+      var f = item.foodId ? getFood(item.foodId) : null;
+      var title = f ? foodName(f) : t("meal.manualItem", { carbs: num1(item.carbsPer100) });
+      var c = computeCarbs(item.carbsPer100, item.weight);
+      var bu = c / state.norm;
+      var u = item.liquid ? t("calc.unit.ml") : t("calc.unit.g");
+      totalCarbs += c;
+      totalWeight += item.weight;
+      if (item.gi != null) {
+        totalGL += (item.gi * c) / 100;
+        hasGL = true;
+      }
+
+      return (
+        '<div class="meal-item" data-meal-uid="' + esc(item.uid) + '">' +
+          '<div class="meal-item__info">' +
+            '<div class="meal-item__name">' + esc(title) + "</div>" +
+            '<div class="meal-item__meta">' + esc(num1(c)) + " " + esc(t("calc.unit.g")) + " · " + esc(num1(item.carbsPer100)) + "%</div>" +
+          "</div>" +
+          '<div class="meal-item__controls">' +
+            '<div class="meal-item__stepper">' +
+              '<button type="button" class="meal-item__step" data-meal-step="-10" aria-label="-10">&minus;</button>' +
+              '<span class="meal-item__w">' + item.weight + " " + esc(u) + "</span>" +
+              '<button type="button" class="meal-item__step" data-meal-step="10" aria-label="+10">+</button>' +
+            "</div>" +
+            '<div class="meal-item__bu">' + esc(fmt(bu)) + "</div>" +
+            '<button type="button" class="meal-item__del" data-meal-del="' + esc(item.uid) + '" aria-label="' + esc(t("meal.remove")) + '">&times;</button>' +
+          "</div>" +
+        "</div>"
+      );
+    }).join("");
+
+    var totalBU = totalCarbs / state.norm;
+    var buEl = $("#meal-total-bu"); if (buEl) buEl.textContent = fmt(totalBU);
+    var cEl = $("#meal-total-carbs"); if (cEl) cEl.textContent = num1(totalCarbs) + " " + t("calc.unit.g");
+    var wEl = $("#meal-total-weight"); if (wEl) wEl.textContent = Math.round(totalWeight) + " " + t("calc.unit.g");
+
+    var glWrap = $("#meal-gl-wrap");
+    var glEl = $("#meal-total-gl");
+    if (glWrap && glEl) {
+      if (hasGL) {
+        var b = glBand(totalGL);
+        glEl.textContent = num1(totalGL) + " (" + t("gl." + b) + ")";
+        glWrap.hidden = false;
+      } else {
+        glWrap.hidden = true;
+      }
+    }
+    $all("#meal-summary small").forEach(function (s) { s.textContent = unitBU; });
+  }
+
+  /* ---------------- CUSTOM FOOD MODAL (v2.0) ---------------- */
+  function openCustomModal(editId) {
+    var modal = $("#custom-modal");
+    if (!modal) return;
+    closeCombobox();
+    var existing = editId ? getFood(editId) : null;
+    $("#custom-id").value = existing ? existing.id : "";
+    $("#custom-name").value = existing ? foodName(existing) : "";
+    $("#custom-carbs").value = existing ? existing.carbs : "";
+    $("#custom-piece").value = existing && existing.piece ? existing.piece : "";
+    $("#custom-liquid").checked = !!(existing && existing.liquid);
+    $("#custom-modal-title").textContent = t(existing ? "custom.title.edit" : "custom.title.add");
+    $("#custom-delete").hidden = !existing;
+    var err = $("#custom-error"); if (err) err.hidden = true;
+    modal.hidden = false;
+    setTimeout(function () {
+      var nameEl = $("#custom-name");
+      if (nameEl) nameEl.focus();
+    }, 30);
+  }
+
+  function closeCustomModal() {
+    var modal = $("#custom-modal");
+    if (!modal || modal.hidden) return false;
+    modal.hidden = true;
+    return true;
+  }
+
+  function saveCustomFood(e) {
+    e.preventDefault();
+    var errEl = $("#custom-error");
+    var name = ($("#custom-name").value || "").trim();
+    var carbs = num($("#custom-carbs").value);
+    var piece = num($("#custom-piece").value);
+    var liquid = $("#custom-liquid").checked;
+    var editId = $("#custom-id").value;
+
+    if (!name) { errEl.textContent = t("custom.error.name"); errEl.hidden = false; return; }
+    if (isNaN(carbs) || carbs <= 0 || carbs > 100) { errEl.textContent = t("custom.error.carbs"); errEl.hidden = false; return; }
+
+    var entry = {
+      id: editId || ("custom-" + Date.now()),
+      cat: "custom",
+      carbs: round1(carbs),
+      liquid: liquid,
+      custom: true,
+      name: { uk: name, en: name, es: name }
+    };
+    if (!isNaN(piece) && piece > 0) entry.piece = Math.round(piece);
+
+    if (editId) {
+      state.customFoods = state.customFoods.map(function (x) { return x.id === editId ? entry : x; });
+    } else {
+      state.customFoods.unshift(entry);
+    }
+    storeJSON("buc-custom", state.customFoods);
+    closeCustomModal();
+    setMode("food");
+    selectFood(entry.id, !editId);
+    renderMeal();
+    showToast(t("custom.saved"));
+  }
+
+  function deleteCustomFood() {
+    var editId = $("#custom-id").value;
+    if (!editId) return;
+    state.customFoods = state.customFoods.filter(function (x) { return x.id !== editId; });
+    state.favorites = state.favorites.filter(function (x) { return x !== editId; });
+    state.recent = state.recent.filter(function (x) { return x !== editId; });
+    storeJSON("buc-custom", state.customFoods);
+    storeJSON("buc-favorites", state.favorites);
+    storeJSON("buc-recent", state.recent);
+    if (($("#calc-food-id") || {}).value === editId) selectFood("", false);
+    closeCustomModal();
+    renderMeal();
+    showToast(t("custom.deleted"));
+  }
+
+  /* ---------------- food table ---------------- */
   function rowMatches(row, query, cat, giKey) {
     return (cat === "all" || row.getAttribute("data-cat") === cat) &&
       (giKey === "all" || row.getAttribute("data-gi") === giKey) &&
@@ -391,7 +879,7 @@
 
   function updateTableNorm() {
     var tbody = $("#food-tbody");
-    if (!tbody || !FOODS.length) return;
+    if (!tbody || !BASE_FOODS.length) return;
 
     var carbsUnit = t("calc.carbs.suffix");
     var weightParts = t("calc.weight.suffix").split("/");
@@ -420,7 +908,7 @@
 
     $all('#food-table [data-i18n^="table.lead"], .table-hero [data-i18n="tablePage.lead"]').forEach(function (lead) {
       if (lead && lead.textContent) {
-        lead.textContent = lead.textContent.replace(/\b(?:10|12)(\s*(?:г|g)(?![а-яіїєґa-z]))/i, state.norm + "$1");
+        lead.textContent = lead.textContent.replace(/\b(?:10|12|15)(\s*(?:г|g)(?![а-яіїєґa-z]))/i, state.norm + "$1");
       }
     });
   }
@@ -445,7 +933,6 @@
     if (emptyRow) emptyRow.hidden = matched > 0;
   }
 
-  // build a row of single-select filter chips inside `selector`
   function buildFilterChips(selector, attr, entries) {
     var wrap = $(selector);
     if (!wrap) return;
@@ -499,12 +986,9 @@
   function useFoodInCalculator(id) {
     var food = getFood(id);
     if (!food) return;
-    var select = $("#calc-food"); if (select) select.value = id;
-    var carbs = $("#calc-carbs"); if (carbs) carbs.value = food.carbs;
-    var weight = $("#calc-weight");
-    if (weight && !num(weight.value)) weight.value = food.piece || 100;
+    setCalcView("calculator");
     setMode("food");
-    calculate();
+    selectFood(id, true);
     var calc = document.getElementById("calculator");
     if (calc) calc.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -522,17 +1006,12 @@
   }
 
   function applyFoodFromUrl(shouldScroll) {
-    var select = $("#calc-food");
-    if (!select) return;
+    if (!$("#calculator")) return;
     var id = readFoodIdFromUrl();
     if (!id || !getFood(id)) return;
-    var food = getFood(id);
-    select.value = id;
-    var carbs = $("#calc-carbs"); if (carbs) carbs.value = food.carbs;
-    var weight = $("#calc-weight");
-    if (weight && !num(weight.value)) weight.value = food.piece || 100;
+    setCalcView("calculator");
     setMode("food");
-    calculate();
+    selectFood(id, true);
     if (shouldScroll) {
       var calc = document.getElementById("calculator");
       if (calc) calc.scrollIntoView({ behavior: "auto", block: "start" });
@@ -652,7 +1131,6 @@
     var bar = $("#app-banner");
     if (!bar || read(APP_BANNER_KEY) === "closed") return;
 
-    // Reserve space under the footer so the bar never covers its last line.
     function syncPadding() {
       document.body.style.paddingBottom = bar.classList.contains("is-open") ? bar.offsetHeight + "px" : "";
     }
@@ -663,12 +1141,11 @@
       syncPadding();
       var done = function () { bar.hidden = true; };
       bar.addEventListener("transitionend", done, { once: true });
-      setTimeout(done, 700); // fallback when transitions are disabled
+      setTimeout(done, 700);
     }
 
     setTimeout(function () {
       bar.hidden = false;
-      // next frame, so the slide-in transition starts from the hidden state
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
           bar.classList.add("is-open");
@@ -678,7 +1155,6 @@
     }, APP_BANNER_DELAY);
 
     $("#app-banner-close").addEventListener("click", close);
-    // Going to the store counts as "seen" — don't nag afterwards.
     $("#app-banner-link").addEventListener("click", close);
     window.addEventListener("resize", syncPadding);
   }
@@ -687,17 +1163,22 @@
   function init() {
     var savedTheme = read("buc-theme");
     if (savedTheme) state.theme = savedTheme;
-    else if (window.matchMedia("(prefers-color-scheme: dark)").matches) state.theme = "dark";
+    else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) state.theme = "dark";
     applyTheme();
 
     state.lang = detectLangFromPath();
     $all("a.brand").forEach(function (a) { a.setAttribute("href", state.lang === DEFAULT_LANG ? "/" : "/" + state.lang + "/"); });
 
     var savedNorm = parseInt(read("buc-norm"), 10);
-    if (savedNorm === 10 || savedNorm === 12) state.norm = savedNorm;
+    if (savedNorm === 10 || savedNorm === 12 || savedNorm === 15) state.norm = savedNorm;
+    if (!$("#calculator") && state.norm === 15) state.norm = 12;
 
     var savedMode = read("buc-mode");
     state.mode = savedMode === "manual" ? "manual" : "food";
+    state.favorites = readJSON("buc-favorites", []);
+    state.recent = readJSON("buc-recent", []);
+    state.customFoods = readJSON("buc-custom", []);
+    state.meal = readJSON("buc-meal", []);
 
     var themeBtn = $("#theme-toggle");
     if (themeBtn) themeBtn.addEventListener("click", function () {
@@ -706,8 +1187,10 @@
 
     initLangSwitch();
 
+    // Norm toggle (10 / 12 / 15 g in calculator; synced with table)
     $all("[data-set-norm]").forEach(function (btn) {
-      var n = parseInt(btn.getAttribute("data-set-norm"), 10) === 10 ? 10 : 12;
+      var n = parseInt(btn.getAttribute("data-set-norm"), 10);
+      if (n !== 10 && n !== 12 && n !== 15) n = 12;
       var isInitial = n === state.norm;
       btn.classList.toggle("is-active", isInitial);
       btn.setAttribute("aria-pressed", isInitial ? "true" : "false");
@@ -715,16 +1198,35 @@
         state.norm = n;
         store("buc-norm", String(n));
         $all("[data-set-norm]").forEach(function (b) {
-          var bn = parseInt(b.getAttribute("data-set-norm"), 10) === 10 ? 10 : 12;
+          var bn = parseInt(b.getAttribute("data-set-norm"), 10);
           var active = bn === n;
           b.classList.toggle("is-active", active);
           b.setAttribute("aria-pressed", active ? "true" : "false");
         });
         updateTableNorm();
-        recalcIfActive();
+        updateCalculation(true);
+        renderMeal();
       });
     });
 
+    // Calculator / Meal Plate view tabs
+    var viewTablist = $(".calc-view-tabs");
+    if (viewTablist) {
+      var viewTabs = $all("[data-calc-view-tab]", viewTablist);
+      viewTabs.forEach(function (btn) {
+        btn.addEventListener("click", function () { setCalcView(btn.getAttribute("data-calc-view-tab")); });
+        btn.addEventListener("keydown", function (e) {
+          var i = viewTabs.indexOf(btn);
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            var next = viewTabs[(i + (e.key === "ArrowRight" ? 1 : viewTabs.length - 1)) % viewTabs.length];
+            setCalcView(next.getAttribute("data-calc-view-tab"), true);
+          }
+        });
+      });
+    }
+
+    // Mode tabs (By food / Manual)
     var tablist = $(".calc-tabs");
     if (tablist) {
       var tabs = $all("[data-calc-tab]", tablist);
@@ -740,37 +1242,193 @@
         });
       });
     }
-    setMode(state.mode);
 
-    var food = $("#calc-food");
-    if (food) food.addEventListener("change", function () {
-      showError("");
-      recalcIfActive();
-    });
+    // Searchable food combobox
+    var foodInput = $("#calc-food-input");
+    var foodListbox = $("#food-listbox");
+    var foodWrap = $("#food-combobox");
+    var foodClear = $("#calc-food-clear");
 
-    var form = $("#calc-form");
-    if (form) form.addEventListener("submit", function (e) { e.preventDefault(); calculate(); });
-    var resetBtn = $("#calc-reset");
-    if (resetBtn) resetBtn.addEventListener("click", resetCalc);
+    if (foodInput) {
+      foodInput.addEventListener("focus", function () { openCombobox(); });
+      foodInput.addEventListener("click", function () { if (!comboboxOpen) openCombobox(); });
+      foodInput.addEventListener("input", function () {
+        var val = foodInput.value;
+        if (foodClear) foodClear.hidden = !val;
+        var cur = getFood(($("#calc-food-id") || {}).value);
+        if (cur && val.trim() !== foodName(cur)) {
+          $("#calc-food-id").value = "";
+          updateCalcFavBtn();
+          renderPortionChips(null);
+          updateCalculation(false);
+        }
+        openCombobox();
+      });
+      foodInput.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (closeCombobox()) e.preventDefault();
+        } else if (e.key === "ArrowDown") {
+          e.preventDefault();
+          if (!comboboxOpen) openCombobox();
+          highlightComboboxOption(comboboxActiveIdx + 1);
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          if (!comboboxOpen) openCombobox();
+          highlightComboboxOption(comboboxActiveIdx <= 0 ? -1 : comboboxActiveIdx - 1);
+        } else if (e.key === "Enter" && comboboxOpen && foodListbox) {
+          var opts = $all("[data-pick-food]", foodListbox);
+          var pick = opts[comboboxActiveIdx >= 0 ? comboboxActiveIdx : 0];
+          if (pick) {
+            e.preventDefault();
+            selectFood(pick.getAttribute("data-pick-food"), false);
+          }
+        }
+      });
+    }
+    if (foodClear) {
+      foodClear.addEventListener("click", function () {
+        selectFood("", false);
+        if (foodInput) foodInput.focus();
+      });
+    }
+    if (foodListbox) {
+      foodListbox.addEventListener("click", function (e) {
+        var editBtn = e.target.closest("[data-edit-custom]");
+        if (editBtn) {
+          openCustomModal(editBtn.getAttribute("data-edit-custom"));
+          return;
+        }
+        var btn = e.target.closest("[data-pick-food]");
+        if (btn) selectFood(btn.getAttribute("data-pick-food"), false);
+      });
+    }
+    document.addEventListener("pointerdown", function (e) {
+      if (comboboxOpen && foodWrap && !foodWrap.contains(e.target)) closeCombobox();
+    }, true);
 
-    // carbohydrates per 100 g: keep within 1-100
+    var calcFavBtn = $("#calc-fav-btn");
+    if (calcFavBtn) {
+      calcFavBtn.addEventListener("click", function () {
+        toggleFavorite(($("#calc-food-id") || {}).value);
+      });
+    }
+
+    var addCustomBtn = $("#calc-add-custom");
+    if (addCustomBtn) {
+      addCustomBtn.addEventListener("click", function () { openCustomModal(null); });
+    }
+
+    // Quick portion chips
+    var chipsWrap = $("#portion-chips");
+    if (chipsWrap) {
+      chipsWrap.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-set-weight]");
+        if (!b) return;
+        var wEl = $("#calc-weight");
+        if (wEl) {
+          wEl.value = b.getAttribute("data-set-weight");
+          updateCalculation(true);
+        }
+      });
+    }
+
+    // Live inputs: carbs (0.1-100) & weight (digits only, max 4)
     var carbsEl = $("#calc-carbs");
     if (carbsEl) carbsEl.addEventListener("input", function () {
       var n = num(carbsEl.value);
       if (!isNaN(n) && n > 100) carbsEl.value = "100";
       showError("");
-      recalcIfActive();
+      updateCalculation(false);
     });
 
-    // portion weight: digits only, at most 4
     var weightEl = $("#calc-weight");
     if (weightEl) weightEl.addEventListener("input", function () {
       var trimmed = weightEl.value.replace(/\D/g, "").slice(0, 4);
       if (weightEl.value !== trimmed) weightEl.value = trimmed;
       showError("");
-      recalcIfActive();
+      updateCalculation(false);
     });
 
+    var form = $("#calc-form");
+    if (form) form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = currentInputs();
+      if (!inputsValid(v)) {
+        if (state.mode === "food" && !v.food) showError(t("calc.error.food"));
+        else if (isNaN(v.carbs) || v.carbs <= 0 || v.carbs > 100) showError(t("calc.error.carbs"));
+        else showError(t("calc.error.weight"));
+        return;
+      }
+      updateCalculation(true);
+    });
+
+    var addMealBtn = $("#calc-add-meal");
+    if (addMealBtn) addMealBtn.addEventListener("click", addCurrentToMeal);
+
+    var resetBtn = $("#calc-reset");
+    if (resetBtn) resetBtn.addEventListener("click", resetCalc);
+
+    // Meal Plate events
+    var mealList = $("#meal-list");
+    if (mealList) {
+      mealList.addEventListener("click", function (e) {
+        var del = e.target.closest("[data-meal-del]");
+        if (del) {
+          var uid = del.getAttribute("data-meal-del");
+          state.meal = state.meal.filter(function (x) { return x.uid !== uid; });
+          storeJSON("buc-meal", state.meal);
+          renderMeal();
+          return;
+        }
+        var step = e.target.closest("[data-meal-step]");
+        if (step) {
+          var row = step.closest("[data-meal-uid]");
+          if (!row) return;
+          var targetUid = row.getAttribute("data-meal-uid");
+          var delta = parseInt(step.getAttribute("data-meal-step"), 10);
+          state.meal.forEach(function (x) {
+            if (x.uid === targetUid) x.weight = Math.max(5, Math.min(9999, x.weight + delta));
+          });
+          storeJSON("buc-meal", state.meal);
+          renderMeal();
+        }
+      });
+    }
+
+    var mealEmptyCta = $("#meal-empty-cta");
+    if (mealEmptyCta) mealEmptyCta.addEventListener("click", function () { setCalcView("calculator"); });
+    var mealAddMore = $("#meal-add-more");
+    if (mealAddMore) mealAddMore.addEventListener("click", function () { setCalcView("calculator"); });
+    var mealClear = $("#meal-clear");
+    if (mealClear) mealClear.addEventListener("click", function () {
+      state.meal = [];
+      storeJSON("buc-meal", state.meal);
+      renderMeal();
+    });
+
+    // Custom food modal events
+    var modalClose = $("#custom-modal-close");
+    if (modalClose) modalClose.addEventListener("click", closeCustomModal);
+    var modalCancel = $("#custom-cancel");
+    if (modalCancel) modalCancel.addEventListener("click", closeCustomModal);
+    var modalDelete = $("#custom-delete");
+    if (modalDelete) modalDelete.addEventListener("click", deleteCustomFood);
+    var customForm = $("#custom-food-form");
+    if (customForm) customForm.addEventListener("submit", saveCustomFood);
+    var customModal = $("#custom-modal");
+    if (customModal) {
+      customModal.addEventListener("click", function (e) {
+        if (e.target === customModal) closeCustomModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !customModal.hidden) {
+          e.preventDefault();
+          closeCustomModal();
+        }
+      });
+    }
+
+    // Food table events
     var search = $("#table-search");
     if (search) search.addEventListener("input", rebuildTable);
 
@@ -788,6 +1446,8 @@
     initReveal();
     initBackToCalc();
     initAppBanner();
+    setMode(state.mode);
+    setCalcView("calculator");
     applyI18n();
     applyFoodFromUrl(true);
     window.addEventListener("hashchange", function () { applyFoodFromUrl(true); });
