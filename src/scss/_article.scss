@@ -32,18 +32,52 @@
   color: var(--ink-faint) !important;
 }
 
-.legal-list {
-  margin: 0.9rem 0;
+.legal-list,
+.prose ul,
+.sources ul {
+  margin: 0.95rem 0;
   padding-left: 1.25rem;
   color: var(--ink-soft);
+}
+
+.sources ul {
+  margin-top: 0.8rem;
+  margin-bottom: 0;
+}
+
+.legal-list li,
+.prose ul li,
+.sources ul li {
+  position: relative;
+  line-height: 1.55;
 }
 
 .legal-list li {
   font-size: 0.96rem;
 }
 
-.legal-list li + li {
-  margin-top: 0.45rem;
+.legal-list li::before,
+.prose ul li::before,
+.sources ul li::before {
+  content: "";
+  position: absolute;
+  left: -1.15rem;
+  top: 0.65em;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--amber);
+}
+
+.legal-list li + li,
+.prose ul li + li {
+  margin-top: 0.5rem;
+}
+
+.legal-list strong,
+.prose ul strong,
+.article-body ol strong {
+  color: var(--ink);
 }
 
 .legal-card code,
@@ -242,15 +276,24 @@
   margin-top: 1rem;
 }
 
-.article-body ul,
 .article-body ol {
   margin: 1rem 0;
   padding-left: 1.35rem;
   color: var(--ink-soft);
 }
 
-.article-body li + li {
-  margin-top: 0.45rem;
+.article-body ol li {
+  line-height: 1.55;
+}
+
+.article-body ol li::marker {
+  color: var(--amber);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.article-body ol li + li {
+  margin-top: 0.5rem;
 }
 
 .article-body h3 {
