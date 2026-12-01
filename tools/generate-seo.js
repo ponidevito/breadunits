@@ -83,7 +83,11 @@ const PAGES = {
 };
 
 const PRODUCT_PATHS = { uk: "produkty", en: "foods", es: "alimentos" };
-const PRODUCT_LAST_MOD = "2026-11-26";
+const PRODUCT_LAST_MOD = "2026-12-01";
+const ARTICLE_BY_ID = ARTICLES.reduce((map, article) => {
+  map[article.id] = article;
+  return map;
+}, {});
 const PRODUCT_BY_ID = PRODUCTS.reduce((map, product) => {
   map[product.id] = product;
   return map;
@@ -135,6 +139,7 @@ const PRODUCT_UI = {
     articleTitle: (name) => `Як ${name} впливає на цукор: порції та поєднання`,
     faqTitle: "Питання про продукт",
     relatedTitle: "Схожі продукти",
+    relatedGuidesTitle: "Корисні гайди до цього продукту",
     relatedMore: "Уся таблиця ХО",
     disclaimer: "Дані на сторінці довідкові й не замінюють консультацію лікаря.",
     disclaimerLink: "Медичне застереження",
@@ -193,6 +198,7 @@ const PRODUCT_UI = {
     articleTitle: (subject, plural) => `How ${subject} ${plural ? "affect" : "affects"} blood sugar: portions and pairings`,
     faqTitle: "Questions about this food",
     relatedTitle: "Related foods",
+    relatedGuidesTitle: "Related guides for this food",
     relatedMore: "Full BU table",
     disclaimer: "The figures on this page are for reference only and do not replace medical advice.",
     disclaimerLink: "Medical disclaimer",
@@ -251,6 +257,7 @@ const PRODUCT_UI = {
     articleTitle: (subject, plural) => `Cómo ${plural ? "influyen" : "influye"} ${subject} en el azúcar: raciones y combinaciones`,
     faqTitle: "Preguntas sobre este alimento",
     relatedTitle: "Alimentos similares",
+    relatedGuidesTitle: "Guías relacionadas con este alimento",
     relatedMore: "Tabla completa de UP",
     disclaimer: "Los datos de esta página son orientativos y no sustituyen la consulta médica.",
     disclaimerLink: "Aviso médico",
@@ -410,7 +417,7 @@ function renderTablePage(lang, t) {
   const guidesItems = ARTICLES.map((article, idx) => [
     "    <li>",
     `      <a href="${esc(articleUrl(lang, article))}">`,
-    `        <span class="guides-grid__num" aria-hidden="true">0${idx + 1}</span>`,
+    `        <span class="guides-grid__num" aria-hidden="true">${String(idx + 1).padStart(2, "0")}</span>`,
     `        <h3>${q(`guides.g${idx + 1}.title`)}</h3>`,
     `        <p>${q(`guides.g${idx + 1}.desc`)}</p>`,
     "      </a>",
@@ -588,6 +595,59 @@ function validateProductCopy(lang, food, copy, faq) {
   }
 }
 
+const COMPLEX_FOOD_IDS = new Set([
+  "pizza", "big-mac", "pelmeni", "pancake", "french-fries",
+  "buckwheat-dry", "rice-dry", "oatmeal-dry", "barley-dry", "millet-dry", "pasta-dry",
+]);
+const NORM_STAPLE_IDS = new Set([
+  "white-bread", "rye-bread", "bagel", "sugar", "honey",
+  "banana", "grapes", "orange-juice", "potato-boiled", "corn-boiled",
+]);
+
+function selectGuidesForFood(food) {
+  const ids = [];
+  const add = (id) => {
+    if (ARTICLE_BY_ID[id] && !ids.includes(id)) ids.push(id);
+  };
+
+  if (typeof food.gi === "number" && food.gi >= 56) {
+    add("gi-and-gl");
+  }
+  if (COMPLEX_FOOD_IDS.has(food.id)) {
+    add("complex-dishes");
+  }
+  if (food.cat === "dairy" || (food.cat === "fruits" && food.carbs <= 12)) {
+    add("zero-bu-foods");
+    add("gi-and-gl");
+  }
+  if (NORM_STAPLE_IDS.has(food.id)) {
+    add("bu-norms");
+  }
+  if (typeof food.gi === "number" && food.gi < 56) {
+    add("gi-and-gl");
+  }
+  add("how-to-count");
+  add("daily-norm");
+  add("bu-norms");
+
+  return ids.slice(0, 3).map((id) => ARTICLE_BY_ID[id]);
+}
+
+function formatArticleDate(lang, isoDate) {
+  const parts = String(isoDate || "").split("-").map(Number);
+  if (parts.length !== 3) return isoDate;
+  const [year, month, day] = parts;
+  const months = {
+    uk: ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"],
+    en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    es: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+  };
+  const m = (months[lang] || months.en)[month - 1];
+  if (lang === "uk") return `Оновлено: ${day} ${m} ${year}`;
+  if (lang === "es") return `Actualizado: ${day} de ${m} de ${year}`;
+  return `Updated: ${m} ${day}, ${year}`;
+}
+
 function renderProductBody(lang, food, facts) {
   const { ui } = facts;
   const config = PAGES[lang];
@@ -616,6 +676,10 @@ function renderProductBody(lang, food, facts) {
     const relatedFood = FOOD_BY_ID[product.id];
     return `        <li><a href="${q(productUrl(lang, product.id))}"><span>${q(relatedFood.name[lang])}</span><span aria-hidden="true">&#8594;</span></a></li>`;
   }).join("\n");
+
+  const relatedGuidesHtml = selectGuidesForFood(food).map((article) => (
+    `        <li><a href="${q(articleUrl(lang, article))}"><span>${q(article[lang].h1)}</span><span aria-hidden="true">&#8594;</span></a></li>`
+  )).join("\n");
 
   const breadcrumbLd = jsonLd({
     "@context": "https://schema.org",
@@ -727,6 +791,10 @@ function renderProductBody(lang, food, facts) {
     "  </div>",
     '  <ol class="product-related__list">',
     relatedHtml,
+    "  </ol>",
+    `  <h3 class="product-related__subhead">${q(ui.relatedGuidesTitle)}</h3>`,
+    '  <ol class="product-related__list">',
+    relatedGuidesHtml,
     "  </ol>",
     `  <a class="btn btn--ghost" href="${TABLE_URLS[lang]}">${q(ui.relatedMore)}</a>`,
     "</section>",
@@ -978,7 +1046,7 @@ function renderArticleBody(lang, article) {
     '  <div class="article-byline">',
     `    <a class="article-byline__author" href="${config.root}/about/"><img src="/img/avatar.jpg" alt="${q(ui.authorName)}" width="32" height="32"><span>${q(ui.authorName)}</span></a>`,
     `    <span>${q(ui.authorMeta)}</span>`,
-    `    <span>${q(ui.updatedLabel)}</span>`,
+    `    <span>${q(formatArticleDate(lang, article.dateModified))}</span>`,
     `    <span>${q(data.readTime)}</span>`,
     "  </div>",
     "</section>",

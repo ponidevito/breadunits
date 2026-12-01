@@ -926,4 +926,5 @@ module.exports = [
       ctaText: "Gratuita en tu navegador y sin registro: soporta 12 g y 10 g, 167 alimentos y entrada manual desde etiquetas.",
     },
   },
+  ...require("./articles-data-2"),
 ];

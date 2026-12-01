@@ -287,7 +287,15 @@ window.BUC_I18N = {
     "guides.g2.title": "Скільки хлібних одиниць можна їсти в день",
     "guides.g2.desc": "Орієнтовні добові норми, розподіл по прийомах їжі та приклад денного меню.",
     "guides.g3.title": "Хлібні одиниці (ХО): повний гід",
-    "guides.g3.desc": "Що таке 1 ХО, чим вона відрізняється від калорій і ГІ та з чого почати підрахунок."
+    "guides.g3.desc": "Що таке 1 ХО, чим вона відрізняється від калорій і ГІ та з чого почати підрахунок.",
+    "guides.g4.title": "Глікемічний індекс і навантаження (ГІ та ГН)",
+    "guides.g4.desc": "Чому кавун має високий ГІ, але низьке ГН, шкали та 5 способів згладити підйом цукру.",
+    "guides.g5.title": "Продукти з 0 ХО: що не рахують",
+    "guides.g5.desc": "М’ясо, риба, яйця, сири й овочі без ХО, приховані вуглеводи та ефект білків і жирів.",
+    "guides.g6.title": "Як рахувати ХО у складних стравах і кафе",
+    "guides.g6.desc": "Метод каструлі на прикладі борщу, суха vs варена крупа та правила для ресторанів.",
+    "guides.g7.title": "Норма ХО: 10 г, 12 г чи 15 г вуглеводів",
+    "guides.g7.desc": "Чому стандарти BE, KE і США відрізняються, таблиця перерахунку та як не помилитись."
   },
 
   en: {
@@ -572,7 +580,15 @@ window.BUC_I18N = {
     "guides.g2.title": "How many bread units per day",
     "guides.g2.desc": "Typical daily guidelines by activity level, meal distribution and a sample day menu.",
     "guides.g3.title": "Bread units (BU): beginner’s guide",
-    "guides.g3.desc": "What 1 BU (unit of bread) means, how it differs from calories and GI, and how to start."
+    "guides.g3.desc": "What 1 BU (unit of bread) means, how it differs from calories and GI, and how to start.",
+    "guides.g4.title": "Glycemic index & glycemic load (GI & GL)",
+    "guides.g4.desc": "Why watermelon has high GI yet low GL, official ranges, and 5 ways to soften spikes.",
+    "guides.g5.title": "Zero bread unit foods (0 BU)",
+    "guides.g5.desc": "Meat, fish, eggs, cheese and non-starchy veggies, hidden carb traps, and protein/fat effects.",
+    "guides.g6.title": "Bread units in mixed meals & restaurants",
+    "guides.g6.desc": "The whole-pot recipe method, dry-to-cooked grain multipliers, and eating-out rules.",
+    "guides.g7.title": "1 BU = 10 g, 12 g, or 15 g of carbs?",
+    "guides.g7.desc": "BE vs KE vs US carb choices compared, conversion table, and avoiding 20–50% errors."
   },
 
   es: {
@@ -857,6 +873,14 @@ window.BUC_I18N = {
     "guides.g2.title": "Cuántas unidades de pan se pueden comer al día",
     "guides.g2.desc": "Rangos orientativos diarios, reparto por comidas y ejemplo de menú de un día.",
     "guides.g3.title": "Unidades de pan (UP): guía básica",
-    "guides.g3.desc": "Qué es 1 UP, en qué se diferencia de las calorías y el IG y cómo empezar."
+    "guides.g3.desc": "Qué es 1 UP, en qué se diferencia de las calorías y el IG y cómo empezar.",
+    "guides.g4.title": "Índice y carga glucémica (IG y CG)",
+    "guides.g4.desc": "Por qué la sandía tiene IG alto pero CG baja, rangos y 5 formas de moderar picos.",
+    "guides.g5.title": "Alimentos con 0 UP: qué queda libre",
+    "guides.g5.desc": "Carnes, pescados, huevos, quesos y verduras sin almidón, hidratos ocultos y grasas.",
+    "guides.g6.title": "Contar UP en platos combinados y restaurantes",
+    "guides.g6.desc": "Método de la olla completa, cereal crudo vs cocido y consejos para comer fuera.",
+    "guides.g7.title": "Normas de UP: 10 g, 12 g o 15 g de hidratos",
+    "guides.g7.desc": "Ración española, BE europea y sistema de EE. UU. comparados con tabla de conversión."
   }
 };

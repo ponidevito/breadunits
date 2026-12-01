@@ -248,6 +248,7 @@ function watchFiles() {
     `${sourceFolder}/html/_article-document.html`,
     "tools/generate-seo.js",
     "tools/articles-data.js",
+    "tools/articles-data-2.js",
     "tools/product-config.js",
     "tools/product-copy-*.js",
   ], series(generateSeo, js, html));

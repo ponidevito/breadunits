@@ -260,7 +260,19 @@
     "cuantas-unidades-de-pan-al-dia": { uk: "skilky-khlibnykh-odynyts-v-den", en: "daily-bread-units" },
     "khlibni-odynytsi": { en: "bread-units-guide", es: "unidades-de-pan" },
     "bread-units-guide": { uk: "khlibni-odynytsi", es: "unidades-de-pan" },
-    "unidades-de-pan": { uk: "khlibni-odynytsi", en: "bread-units-guide" }
+    "unidades-de-pan": { uk: "khlibni-odynytsi", en: "bread-units-guide" },
+    "hlikemichnyi-indeks-i-navantazhennia": { en: "glycemic-index-and-load", es: "indice-y-carga-glucemica" },
+    "glycemic-index-and-load": { uk: "hlikemichnyi-indeks-i-navantazhennia", es: "indice-y-carga-glucemica" },
+    "indice-y-carga-glucemica": { uk: "hlikemichnyi-indeks-i-navantazhennia", en: "glycemic-index-and-load" },
+    "produkty-z-0-kho": { en: "zero-bread-unit-foods", es: "alimentos-con-0-up" },
+    "zero-bread-unit-foods": { uk: "produkty-z-0-kho", es: "alimentos-con-0-up" },
+    "alimentos-con-0-up": { uk: "produkty-z-0-kho", en: "zero-bread-unit-foods" },
+    "yak-rakhuvaty-kho-u-skladnykh-stravakh": { en: "bread-units-in-mixed-meals", es: "unidades-de-pan-platos-combinados" },
+    "bread-units-in-mixed-meals": { uk: "yak-rakhuvaty-kho-u-skladnykh-stravakh", es: "unidades-de-pan-platos-combinados" },
+    "unidades-de-pan-platos-combinados": { uk: "yak-rakhuvaty-kho-u-skladnykh-stravakh", en: "bread-units-in-mixed-meals" },
+    "norma-kho-10-12-15-h": { en: "bread-unit-norms-10-12-15g", es: "normas-up-10-12-15-g" },
+    "bread-unit-norms-10-12-15g": { uk: "norma-kho-10-12-15-h", es: "normas-up-10-12-15-g" },
+    "normas-up-10-12-15-g": { uk: "norma-kho-10-12-15-h", en: "bread-unit-norms-10-12-15g" }
   };
   function urlForLang(lang) {
     var path = window.location.pathname.replace(/index\.html$/, "").replace(/\/+$/, "");

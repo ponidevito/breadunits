@@ -56,23 +56,27 @@
   color: var(--ink);
 }
 
-// Homepage Guides Strip
+// Homepage Guides Strip (7 guides: 3 on row 1 + 2 on row 2 + 2 on row 3, zero orphan cells)
 .guides-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
   margin: 0;
   padding: 0;
   list-style: none;
+  background: var(--line);
   border-top: 1px solid var(--line-strong);
   border-bottom: 1px solid var(--line-strong);
 }
 
 .guides-grid li {
   display: flex;
+  grid-column: span 3;
+  background: var(--paper);
 }
 
-.guides-grid li + li {
-  border-left: 1px solid var(--line);
+.guides-grid li:nth-child(-n + 3) {
+  grid-column: span 2;
 }
 
 .guides-grid a {
@@ -323,9 +327,9 @@
     grid-template-columns: 1fr;
   }
 
-  .guides-grid li + li {
-    border-left: 0;
-    border-top: 1px solid var(--line);
+  .guides-grid li,
+  .guides-grid li:nth-child(-n + 3) {
+    grid-column: auto;
   }
 }
 
