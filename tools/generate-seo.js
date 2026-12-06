@@ -1163,7 +1163,7 @@ function write(file, content) {
 
 function generateSitemap() {
   const groups = [
-    { urls: ["/", "/en/", "/es/"], lastmod: "2026-11-26", changefreq: "monthly", priority: ["1.0", "0.9", "0.9"] },
+    { urls: ["/", "/en/", "/es/"], lastmod: "2026-12-06", changefreq: "monthly", priority: ["1.0", "0.9", "0.9"] },
     { urls: ["/about/", "/en/about/", "/es/about/"], lastmod: "2026-11-22", changefreq: "yearly", priority: ["0.4", "0.4", "0.4"] },
     { urls: ["/contact/", "/en/contact/", "/es/contact/"], lastmod: "2026-11-22", changefreq: "yearly", priority: ["0.3", "0.3", "0.3"] },
     { urls: ["/privacy/", "/en/privacy/", "/es/privacy/"], lastmod: "2026-11-22", changefreq: "yearly", priority: ["0.2", "0.2", "0.2"] },
@@ -1228,6 +1228,7 @@ const RUNTIME_I18N_KEYS = [
   "calc.unit.ml",
   "calc.piece",
   "calc.added",
+  "calc.duplicate",
   "calc.result.unit",
   "calc.result.carbs",
   "calc.error.food",
@@ -1246,7 +1247,12 @@ const RUNTIME_I18N_KEYS = [
   "gl.mid",
   "gl.high",
   "meal.remove",
+  "meal.edit",
+  "meal.editWeight",
   "meal.manualItem",
+  "meal.updated",
+  "mealEdit.name.ph",
+  "mealEdit.error.weight",
   "custom.title.add",
   "custom.title.edit",
   "custom.error.name",

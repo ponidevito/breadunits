@@ -1,6 +1,6 @@
-// ---------- calculator card (synced with diabetes-calculator v2.0.0) ----------
-// Scoped design tokens so the embedded calculator, custom-food modal, and toast
-// match the v2.0.0 mobile app UI & UX in both light and dark themes without
+// ---------- calculator card (synced with diabetes-calculator v2.1.0) ----------
+// Scoped design tokens so the embedded calculator, modals, and toast
+// match the v2.1.0 mobile app UI & UX in both light and dark themes without
 // affecting the rest of the editorial site.
 .calc-card,
 .calc-modal-backdrop,
@@ -570,7 +570,8 @@
 }
 
 // ---------- quick portion chips ----------
-.calc-card .portion-chips {
+.calc-card .portion-chips,
+.calc-modal-sheet .portion-chips {
   display: flex;
   flex-wrap: nowrap;
   gap: 0.35rem;
@@ -580,11 +581,13 @@
   padding-bottom: 2px;
 }
 
-.calc-card .portion-chips::-webkit-scrollbar {
+.calc-card .portion-chips::-webkit-scrollbar,
+.calc-modal-sheet .portion-chips::-webkit-scrollbar {
   display: none;
 }
 
-.calc-card .portion-chip {
+.calc-card .portion-chip,
+.calc-modal-sheet .portion-chip {
   font: inherit;
   font-size: 0.76rem;
   font-weight: 600;
@@ -599,18 +602,21 @@
   transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease, transform 0.12s ease;
 }
 
-.calc-card .portion-chip:hover {
+.calc-card .portion-chip:hover,
+.calc-modal-sheet .portion-chip:hover {
   border-color: var(--accent);
   color: var(--text);
 }
 
-.calc-card .portion-chip--piece {
+.calc-card .portion-chip--piece,
+.calc-modal-sheet .portion-chip--piece {
   border-color: color-mix(in srgb, var(--accent) 45%, transparent);
   background: var(--accent-soft);
   color: var(--accent-strong);
 }
 
-.calc-card .portion-chip:active {
+.calc-card .portion-chip:active,
+.calc-modal-sheet .portion-chip:active {
   transform: scale(0.96);
 }
 
@@ -979,11 +985,22 @@
   font-variant-numeric: tabular-nums;
 }
 
+.calc-card .meal-hint {
+  font-size: 0.78rem;
+  color: var(--text-soft);
+  margin: -0.25rem 0 0.55rem 0.15rem;
+  line-height: 1.35;
+}
+
+.calc-card .meal-hint[hidden] {
+  display: none;
+}
+
 .calc-card .meal-list {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  max-height: 270px;
+  gap: 0.55rem;
+  max-height: 300px;
   overflow-y: auto;
   overscroll-behavior: contain;
   margin-bottom: 0.75rem;
@@ -997,38 +1014,97 @@
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 0.6rem 0.65rem;
+  padding: 0.7rem 0.8rem;
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.45rem 0.55rem;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
-.calc-card .meal-item__info {
-  flex: 1 1 130px;
-  min-width: 0;
+.calc-card .meal-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
 }
 
 .calc-card .meal-item__name {
+  flex: 1;
+  min-width: 0;
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 0.94rem;
+  line-height: 1.3;
   color: var(--text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  padding: 0.15rem 0.3rem;
+  margin: -0.15rem -0.3rem;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.calc-card .meal-item__name.is-pressing {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.calc-card .meal-item__top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.calc-card .meal-item__edit {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  font-size: 0.92rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.calc-card .meal-item__edit:hover,
+.calc-card .meal-item__edit:active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.calc-card .meal-item__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.5rem;
 }
 
 .calc-card .meal-item__meta {
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   color: var(--text-soft);
-  margin-top: 0.1rem;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
 .calc-card .meal-item__controls {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.55rem;
+  flex-shrink: 0;
   margin-left: auto;
 }
 
@@ -1043,14 +1119,14 @@
 }
 
 .calc-card .meal-item__step {
-  width: 24px;
-  height: 24px;
+  width: 30px;
+  height: 30px;
   border: 0;
   border-radius: 50%;
   background: var(--surface-2);
   color: var(--text);
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 1rem;
   line-height: 1;
   display: grid;
   place-items: center;
@@ -1063,32 +1139,50 @@
   color: var(--accent-strong);
 }
 
+.calc-card .meal-item__step:active {
+  transform: scale(0.94);
+}
+
 .calc-card .meal-item__w {
-  font-size: 0.75rem;
+  font: inherit;
+  font-size: 0.82rem;
   font-weight: 700;
-  min-width: 42px;
-  text-align: center;
+  min-width: 56px;
+  padding: 0.24rem 0.48rem;
+  border-radius: 999px;
+  border: 1px dashed color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: var(--surface-2);
   color: var(--text);
+  text-align: center;
+  cursor: pointer;
   font-variant-numeric: tabular-nums;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.calc-card .meal-item__w:hover,
+.calc-card .meal-item__w:active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
 }
 
 .calc-card .meal-item__bu {
   font-weight: 800;
-  font-size: 0.92rem;
+  font-size: 1rem;
   color: var(--accent-strong);
-  min-width: 38px;
+  min-width: 44px;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
 .calc-card .meal-item__del {
-  width: 26px;
-  height: 26px;
+  width: 32px;
+  height: 32px;
   border: 0;
   border-radius: 50%;
   background: transparent;
   color: var(--text-soft);
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   line-height: 1;
   display: grid;
   place-items: center;
@@ -1096,7 +1190,8 @@
   padding: 0;
 }
 
-.calc-card .meal-item__del:hover {
+.calc-card .meal-item__del:hover,
+.calc-card .meal-item__del:active {
   background: var(--danger-bg);
   color: var(--danger);
 }
@@ -1183,10 +1278,85 @@
 
 .calc-modal-sheet__head h3 {
   font-family: var(--font);
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: var(--text);
   margin: 0;
+}
+
+.calc-modal-sheet__summary {
+  margin: -0.35rem 0 0.75rem;
+  padding: 0.48rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 0.86rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-modal-sheet__preview {
+  margin: 0.2rem 0 0.55rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  color: var(--accent-strong);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-modal-sheet__preview[hidden] {
+  display: none;
+}
+
+.calc-modal-sheet .field input[type="text"],
+.calc-modal-sheet .field input[type="number"] {
+  font-size: 1.02rem;
+  padding: 0.7rem 0.88rem;
+}
+
+.calc-modal-sheet .input-suffix input {
+  padding-right: 3.4rem;
+}
+
+.calc-modal-sheet .input-clearable {
+  position: relative;
+}
+
+.calc-modal-sheet .input-clearable input[type="text"] {
+  padding-right: 2.5rem;
+}
+
+.calc-modal-sheet .input-clearable__btn {
+  position: absolute;
+  right: 0.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 1.25rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.calc-modal-sheet .input-clearable__btn[hidden] {
+  display: none;
+}
+
+.calc-modal-sheet .input-clearable__btn:hover,
+.calc-modal-sheet .input-clearable__btn:active {
+  background: var(--border);
+  color: var(--text);
 }
 
 .calc-modal-close {
@@ -1256,6 +1426,10 @@
   margin-top: 0.85rem;
 }
 
+.calc-modal-sheet__actions--split .btn {
+  flex: 1;
+}
+
 .calc-modal-sheet__actions #custom-delete {
   margin-right: auto;
 }
@@ -1269,13 +1443,21 @@
   z-index: 510;
   background: var(--text);
   color: var(--surface);
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   font-weight: 600;
-  padding: 0.55rem 1.05rem;
+  padding: 0.6rem 1.05rem;
   border-radius: 999px;
   box-shadow: var(--shadow-lg);
-  white-space: nowrap;
+  max-width: calc(100vw - 2rem);
+  text-align: center;
+  white-space: normal;
+  line-height: 1.3;
   pointer-events: none;
+}
+
+.calc-toast--warn {
+  background: #dc2626;
+  color: #ffffff;
 }
 
 .calc-toast[hidden] {
