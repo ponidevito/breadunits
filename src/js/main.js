@@ -2450,7 +2450,7 @@
     function trackSegmentEvent(eventName, seg) {
       try {
         window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: eventName, user_segment: seg });
+        (function () { window.dataLayer.push(arguments); })("event", eventName, { user_segment: seg });
       } catch (e) {}
     }
 
