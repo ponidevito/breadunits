@@ -96,7 +96,6 @@ breadunits/
 ## 🤝 Пов'язані проєкти
 
 - [diabet-info](https://github.com/ponidevito/diabet-info) — довідкова інформація про діабет і харчування ([diabet-info.top](https://diabet-info.top/))
-- [insulin-tracker](https://github.com/ponidevito/insulin-tracker) — Telegram-бот для обліку ін'єкцій інсуліну
 
 ## 📄 Ліцензія
 

@@ -5,7 +5,7 @@
     <li aria-current="page">BU table</li>
   </ul>
   <div class="section-head">
-    <h1 id="page-title" data-i18n="tablePage.h1">Bread Unit Table: 167 Foods</h1>
+    <h1 id="page-title" data-i18n="tablePage.h1">Bread Unit Table: 190 Foods</h1>
     <p data-i18n="tablePage.lead">Complete reference: grams (or ml for drinks) per 1 unit of bread (12 g carbs), carbohydrates per 100 g (per 100 ml for drinks) and glycemic index. Use search and filters or print the table.</p>
     <div class="table-hero__actions">
       <button class="btn print-button" id="table-print" type="button" data-i18n="tablePage.print">Print table</button>
@@ -17,7 +17,7 @@
 <section id="food-table" class="container" data-table-full aria-labelledby="table-title">
   <div class="section-head" data-reveal>
     <h2 id="table-title" data-i18n="table.h2">Bread Units Food Table</h2>
-    <p data-i18n="table.lead">All 167 foods: grams (or ml for drinks) per 1 bread unit (unit of bread = 12 g carbs), carbs per 100 g (per 100 ml for drinks) and GI.</p>
+    <p data-i18n="table.lead">All 190 foods &amp; dishes: grams (or ml for drinks) per 1 bread unit (unit of bread = 12 g carbs), carbs per 100 g (per 100 ml for drinks) and GI.</p>
     <p class="table-note" data-i18n="table.note">The values in the table are approximate reference figures and can vary with the variety and preparation of the food.</p>
     <p class="table-note" data-i18n="table.gi.note">The “GI” column is an approximate glycemic index: low ≤ 55, medium 56–69, high ≥ 70. “no data” means the database has no reliable value for this food.</p>
   </div>
@@ -38,6 +38,7 @@
       <div class="table-norm__group" role="group" data-i18n-attr="aria-label:calc.norm.aria" aria-label="1 BU = grams of carbohydrates">
         <button type="button" class="chip" data-set-norm="10" aria-pressed="false" data-i18n="calc.norm.10">10 g</button>
         <button type="button" class="chip is-active" data-set-norm="12" aria-pressed="true" data-i18n="calc.norm.12">12 g</button>
+        <button type="button" class="chip" data-set-norm="15" aria-pressed="false" data-i18n="calc.norm.15">15 g</button>
       </div>
     </div>
     <div class="table-filter" role="group" data-i18n-attr="aria-label:table.filter.label" aria-label="Filter by category"></div>
@@ -63,6 +64,13 @@
           <td data-label="Carbs / 100 g">49 g</td>
           <td data-label="GI"><span class="gi-badge gi-badge--high" title="75 · high" aria-label="75 · high">75</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=white-bread">Use in calculator</a></td>
+        </tr>
+        <tr id="food-wholegrain-bread" data-food="wholegrain-bread" data-cat="bakery" data-gi="low">
+          <td class="food-table__product" data-label="Product" data-cat-label="Bread &amp; Bakery">Whole-grain bread<span class="food-table__piece"> — 1 pc ≈ 1.4 BU (40 g)</span></td>
+          <td data-label="Amount for 1 BU" data-amount-cell>29.3 g</td>
+          <td data-label="Carbs / 100 g">41 g</td>
+          <td data-label="GI"><span class="gi-badge gi-badge--low" title="51 · low" aria-label="51 · low">51</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=wholegrain-bread">Use in calculator</a></td>
         </tr>
         <tr id="food-rye-bread" data-food="rye-bread" data-cat="bakery" data-gi="mid">
           <td class="food-table__product" data-label="Product" data-cat-label="Bread &amp; Bakery"><a class="food-table__link" href="https://breadunits.top/en/foods/rye-bread/">Rye bread</a></td>
@@ -127,6 +135,13 @@
           <td data-label="GI"><span class="gi-badge gi-badge--mid" title="68 · medium" aria-label="68 · medium">68</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=lavash">Use in calculator</a></td>
         </tr>
+        <tr id="food-tortilla" data-food="tortilla" data-cat="bakery" data-gi="low">
+          <td class="food-table__product" data-label="Product" data-cat-label="Bread &amp; Bakery">Wheat tortilla<span class="food-table__piece"> — 1 pc ≈ 2.4 BU (60 g)</span></td>
+          <td data-label="Amount for 1 BU" data-amount-cell>25.0 g</td>
+          <td data-label="Carbs / 100 g">48 g</td>
+          <td data-label="GI"><span class="gi-badge gi-badge--low" title="55 · low" aria-label="55 · low">55</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=tortilla">Use in calculator</a></td>
+        </tr>
         <tr id="food-wheat-flour" data-food="wheat-flour" data-cat="bakery" data-gi="high">
           <td class="food-table__product" data-label="Product" data-cat-label="Bread &amp; Bakery">Wheat flour</td>
           <td data-label="Amount for 1 BU" data-amount-cell>16.4 g</td>
@@ -175,6 +190,20 @@
           <td data-label="Carbs / 100 g">19 g</td>
           <td data-label="GI"><span class="gi-badge gi-badge--low" title="55 · low" aria-label="55 · low">55</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=dumplings-curd">Use in calculator</a></td>
+        </tr>
+        <tr id="food-dumplings-potato" data-food="dumplings-potato" data-cat="bakery" data-gi="mid">
+          <td class="food-table__product" data-label="Product" data-cat-label="Bread &amp; Bakery">Potato dumplings (varenyky)<span class="food-table__piece"> — 1 pc ≈ 0.6 BU (25 g)</span></td>
+          <td data-label="Amount for 1 BU" data-amount-cell>42.9 g</td>
+          <td data-label="Carbs / 100 g">28 g</td>
+          <td data-label="GI"><span class="gi-badge gi-badge--mid" title="65 · medium" aria-label="65 · medium">65</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=dumplings-potato">Use in calculator</a></td>
+        </tr>
+        <tr id="food-dumplings-cherry" data-food="dumplings-cherry" data-cat="bakery" data-gi="mid">
+          <td class="food-table__product" data-label="Product" data-cat-label="Bread &amp; Bakery">Cherry dumplings (varenyky)<span class="food-table__piece"> — 1 pc ≈ 0.6 BU (25 g)</span></td>
+          <td data-label="Amount for 1 BU" data-amount-cell>38.7 g</td>
+          <td data-label="Carbs / 100 g">31 g</td>
+          <td data-label="GI"><span class="gi-badge gi-badge--mid" title="60 · medium" aria-label="60 · medium">60</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=dumplings-cherry">Use in calculator</a></td>
         </tr>
         <tr id="food-pelmeni" data-food="pelmeni" data-cat="bakery" data-gi="low">
           <td class="food-table__product" data-label="Product" data-cat-label="Bread &amp; Bakery"><a class="food-table__link" href="https://breadunits.top/en/foods/pelmeni/">Pelmeni (meat dumplings)</a><span class="food-table__piece"> — 1 pc ≈ 0.2 BU (13 g)</span></td>
@@ -253,6 +282,13 @@
           <td data-label="GI"><span class="gi-badge gi-badge--low" title="50 · low" aria-label="50 · low">50</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=buckwheat-dry">Use in calculator</a></td>
         </tr>
+        <tr id="food-buckwheat-cooked" data-food="buckwheat-cooked" data-cat="cereals" data-gi="low">
+          <td class="food-table__product" data-label="Product" data-cat-label="Cereals">Buckwheat (cooked)</td>
+          <td data-label="Amount for 1 BU" data-amount-cell>60.0 g</td>
+          <td data-label="Carbs / 100 g">20 g</td>
+          <td data-label="GI"><span class="gi-badge gi-badge--low" title="50 · low" aria-label="50 · low">50</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=buckwheat-cooked">Use in calculator</a></td>
+        </tr>
         <tr id="food-rice-dry" data-food="rice-dry" data-cat="cereals" data-gi="high">
           <td class="food-table__product" data-label="Product" data-cat-label="Cereals"><a class="food-table__link" href="https://breadunits.top/en/foods/rice/">Rice (dry)</a></td>
           <td data-label="Amount for 1 BU" data-amount-cell>16.2 g</td>
@@ -274,6 +310,13 @@
           <td data-label="GI"><span class="gi-badge gi-badge--low" title="55 · low" aria-label="55 · low">55</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=oatmeal-dry">Use in calculator</a></td>
         </tr>
+        <tr id="food-oatmeal-cooked" data-food="oatmeal-cooked" data-cat="cereals" data-gi="low">
+          <td class="food-table__product" data-label="Product" data-cat-label="Cereals">Oatmeal (cooked)</td>
+          <td data-label="Amount for 1 BU" data-amount-cell>85.7 g</td>
+          <td data-label="Carbs / 100 g">14 g</td>
+          <td data-label="GI"><span class="gi-badge gi-badge--low" title="55 · low" aria-label="55 · low">55</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=oatmeal-cooked">Use in calculator</a></td>
+        </tr>
         <tr id="food-semolina-dry" data-food="semolina-dry" data-cat="cereals" data-gi="mid">
           <td class="food-table__product" data-label="Product" data-cat-label="Cereals">Semolina (dry)</td>
           <td data-label="Amount for 1 BU" data-amount-cell>17.1 g</td>
@@ -288,12 +331,40 @@
           <td data-label="GI"><span class="gi-badge gi-badge--high" title="70 · high" aria-label="70 · high">70</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=millet-dry">Use in calculator</a></td>
         </tr>
+        <tr id="food-millet-cooked" data-food="millet-cooked" data-cat="cereals" data-gi="high">
+          <td class="food-table__product" data-label="Product" data-cat-label="Cereals">Millet porridge (cooked)</td>
+          <td data-label="Amount for 1 BU" data-amount-cell>70.6 g</td>
+          <td data-label="Carbs / 100 g">17 g</td>
+          <td data-label="GI"><span class="gi-badge gi-badge--high" title="70 · high" aria-label="70 · high">70</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=millet-cooked">Use in calculator</a></td>
+        </tr>
         <tr id="food-barley-dry" data-food="barley-dry" data-cat="cereals" data-gi="low">
           <td class="food-table__product" data-label="Product" data-cat-label="Cereals"><a class="food-table__link" href="https://breadunits.top/en/foods/pearl-barley/">Pearl barley (dry)</a></td>
           <td data-label="Amount for 1 BU" data-amount-cell>17.9 g</td>
           <td data-label="Carbs / 100 g">67 g</td>
           <td data-label="GI"><span class="gi-badge gi-badge--low" title="28 · low" aria-label="28 · low">28</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=barley-dry">Use in calculator</a></td>
+        </tr>
+        <tr id="food-barley-cooked" data-food="barley-cooked" data-cat="cereals" data-gi="low">
+          <td class="food-table__product" data-label="Product" data-cat-label="Cereals">Pearl barley (cooked)</td>
+          <td data-label="Amount for 1 BU" data-amount-cell>54.5 g</td>
+          <td data-label="Carbs / 100 g">22 g</td>
+          <td data-label="GI"><span class="gi-badge gi-badge--low" title="28 · low" aria-label="28 · low">28</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=barley-cooked">Use in calculator</a></td>
+        </tr>
+        <tr id="food-bulgur-cooked" data-food="bulgur-cooked" data-cat="cereals" data-gi="low">
+          <td class="food-table__product" data-label="Product" data-cat-label="Cereals">Bulgur (cooked)</td>
+          <td data-label="Amount for 1 BU" data-amount-cell>63.2 g</td>
+          <td data-label="Carbs / 100 g">19 g</td>
+          <td data-label="GI"><span class="gi-badge gi-badge--low" title="48 · low" aria-label="48 · low">48</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=bulgur-cooked">Use in calculator</a></td>
+        </tr>
+        <tr id="food-quinoa-cooked" data-food="quinoa-cooked" data-cat="cereals" data-gi="low">
+          <td class="food-table__product" data-label="Product" data-cat-label="Cereals">Quinoa (cooked)</td>
+          <td data-label="Amount for 1 BU" data-amount-cell>57.1 g</td>
+          <td data-label="Carbs / 100 g">21 g</td>
+          <td data-label="GI"><span class="gi-badge gi-badge--low" title="53 · low" aria-label="53 · low">53</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=quinoa-cooked">Use in calculator</a></td>
         </tr>
         <tr id="food-porridge-cooked" data-food="porridge-cooked" data-cat="cereals" data-gi="mid">
           <td class="food-table__product" data-label="Product" data-cat-label="Cereals">Porridge (cooked)</td>
@@ -407,6 +478,13 @@
           <td data-label="GI"><span class="gi-badge gi-badge--mid" title="56 · medium" aria-label="56 · medium">56</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=potato-chips">Use in calculator</a></td>
         </tr>
+        <tr id="food-sweet-potato" data-food="sweet-potato" data-cat="pasta" data-gi="low">
+          <td class="food-table__product" data-label="Product" data-cat-label="Pasta &amp; Potatoes">Sweet potato (baked)<span class="food-table__piece"> — 1 pc ≈ 2.2 BU (130 g)</span></td>
+          <td data-label="Amount for 1 BU" data-amount-cell>60.0 g</td>
+          <td data-label="Carbs / 100 g">20 g</td>
+          <td data-label="GI"><span class="gi-badge gi-badge--low" title="54 · low" aria-label="54 · low">54</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=sweet-potato">Use in calculator</a></td>
+        </tr>
         <tr id="food-carrot" data-food="carrot" data-cat="veggies" data-gi="low">
           <td class="food-table__product" data-label="Product" data-cat-label="Vegetables">Carrot<span class="food-table__piece"> — 1 pc ≈ 0.4 BU (75 g)</span></td>
           <td data-label="Amount for 1 BU" data-amount-cell>171.4 g</td>
@@ -505,6 +583,13 @@
           <td data-label="GI"><span class="gi-badge gi-badge--na">no data</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=spinach">Use in calculator</a></td>
         </tr>
+        <tr id="food-broccoli" data-food="broccoli" data-cat="veggies" data-gi="na">
+          <td class="food-table__product" data-label="Product" data-cat-label="Vegetables">Broccoli</td>
+          <td data-label="Amount for 1 BU" data-amount-cell>300.0 g</td>
+          <td data-label="Carbs / 100 g">4 g</td>
+          <td data-label="GI"><span class="gi-badge gi-badge--na">no data</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=broccoli">Use in calculator</a></td>
+        </tr>
         <tr id="food-green-peas" data-food="green-peas" data-cat="legumes" data-gi="low">
           <td class="food-table__product" data-label="Product" data-cat-label="Legumes">Green peas</td>
           <td data-label="Amount for 1 BU" data-amount-cell>92.3 g</td>
@@ -546,6 +631,13 @@
           <td data-label="Carbs / 100 g">57 g</td>
           <td data-label="GI"><span class="gi-badge gi-badge--low" title="30 · low" aria-label="30 · low">30</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=chickpeas-dry">Use in calculator</a></td>
+        </tr>
+        <tr id="food-chickpeas-boiled" data-food="chickpeas-boiled" data-cat="legumes" data-gi="low">
+          <td class="food-table__product" data-label="Product" data-cat-label="Legumes">Chickpeas (boiled)</td>
+          <td data-label="Amount for 1 BU" data-amount-cell>44.4 g</td>
+          <td data-label="Carbs / 100 g">27 g</td>
+          <td data-label="GI"><span class="gi-badge gi-badge--low" title="28 · low" aria-label="28 · low">28</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=chickpeas-boiled">Use in calculator</a></td>
         </tr>
         <tr id="food-soybeans-dry" data-food="soybeans-dry" data-cat="legumes" data-gi="low">
           <td class="food-table__product" data-label="Product" data-cat-label="Legumes">Soybeans (dry)</td>
@@ -1023,6 +1115,20 @@
           <td data-label="GI"><span class="gi-badge gi-badge--mid" title="60 · medium" aria-label="60 · medium">60</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=ice-cream">Use in calculator</a></td>
         </tr>
+        <tr id="food-greek-yogurt" data-food="greek-yogurt" data-cat="dairy" data-gi="low">
+          <td class="food-table__product" data-label="Product" data-cat-label="Dairy">Greek yogurt<span class="food-table__piece"> — 1 pc ≈ 0.5 BU (150 g)</span></td>
+          <td data-label="Amount for 1 BU" data-amount-cell>300.0 g</td>
+          <td data-label="Carbs / 100 g">4 g</td>
+          <td data-label="GI"><span class="gi-badge gi-badge--low" title="30 · low" aria-label="30 · low">30</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=greek-yogurt">Use in calculator</a></td>
+        </tr>
+        <tr id="food-oat-milk" data-food="oat-milk" data-cat="dairy" data-gi="mid">
+          <td class="food-table__product" data-label="Product" data-cat-label="Dairy">Oat milk<span class="food-table__piece"> — 1 pc ≈ 1.2 BU (200 g)</span></td>
+          <td data-label="Amount for 1 BU" data-amount-cell>171.4 ml</td>
+          <td data-label="Carbs / 100 ml">7 g / 100 ml</td>
+          <td data-label="GI"><span class="gi-badge gi-badge--mid" title="60 · medium" aria-label="60 · medium">60</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=oat-milk">Use in calculator</a></td>
+        </tr>
         <tr id="food-walnuts" data-food="walnuts" data-cat="nuts" data-gi="low">
           <td class="food-table__product" data-label="Product" data-cat-label="Nuts">Walnuts</td>
           <td data-label="Amount for 1 BU" data-amount-cell>109.1 g</td>
@@ -1128,6 +1234,55 @@
           <td data-label="GI"><span class="gi-badge gi-badge--low" title="55 · low" aria-label="55 · low">55</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=cake-slice">Use in calculator</a></td>
         </tr>
+        <tr id="food-borscht" data-food="borscht" data-cat="fastfood" data-gi="low">
+          <td class="food-table__product" data-label="Product" data-cat-label="Ready meals &amp; fast food">Borscht<span class="food-table__piece"> — 1 pc ≈ 1.5 BU (300 g)</span></td>
+          <td data-label="Amount for 1 BU" data-amount-cell>200.0 g</td>
+          <td data-label="Carbs / 100 g">6 g</td>
+          <td data-label="GI"><span class="gi-badge gi-badge--low" title="45 · low" aria-label="45 · low">45</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=borscht">Use in calculator</a></td>
+        </tr>
+        <tr id="food-chicken-soup" data-food="chicken-soup" data-cat="fastfood" data-gi="low">
+          <td class="food-table__product" data-label="Product" data-cat-label="Ready meals &amp; fast food">Chicken noodle soup<span class="food-table__piece"> — 1 pc ≈ 1.3 BU (300 g)</span></td>
+          <td data-label="Amount for 1 BU" data-amount-cell>240.0 g</td>
+          <td data-label="Carbs / 100 g">5 g</td>
+          <td data-label="GI"><span class="gi-badge gi-badge--low" title="50 · low" aria-label="50 · low">50</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=chicken-soup">Use in calculator</a></td>
+        </tr>
+        <tr id="food-holubtsi" data-food="holubtsi" data-cat="fastfood" data-gi="low">
+          <td class="food-table__product" data-label="Product" data-cat-label="Ready meals &amp; fast food">Stuffed cabbage rolls (holubtsi)<span class="food-table__piece"> — 1 pc ≈ 0.9 BU (120 g)</span></td>
+          <td data-label="Amount for 1 BU" data-amount-cell>133.3 g</td>
+          <td data-label="Carbs / 100 g">9 g</td>
+          <td data-label="GI"><span class="gi-badge gi-badge--low" title="50 · low" aria-label="50 · low">50</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=holubtsi">Use in calculator</a></td>
+        </tr>
+        <tr id="food-plov" data-food="plov" data-cat="fastfood" data-gi="mid">
+          <td class="food-table__product" data-label="Product" data-cat-label="Ready meals &amp; fast food">Pilaf (plov) with meat<span class="food-table__piece"> — 1 pc ≈ 4.6 BU (250 g)</span></td>
+          <td data-label="Amount for 1 BU" data-amount-cell>54.5 g</td>
+          <td data-label="Carbs / 100 g">22 g</td>
+          <td data-label="GI"><span class="gi-badge gi-badge--mid" title="65 · medium" aria-label="65 · medium">65</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=plov">Use in calculator</a></td>
+        </tr>
+        <tr id="food-olivier-salad" data-food="olivier-salad" data-cat="fastfood" data-gi="low">
+          <td class="food-table__product" data-label="Product" data-cat-label="Ready meals &amp; fast food">Olivier potato salad<span class="food-table__piece"> — 1 pc ≈ 1.0 BU (150 g)</span></td>
+          <td data-label="Amount for 1 BU" data-amount-cell>150.0 g</td>
+          <td data-label="Carbs / 100 g">8 g</td>
+          <td data-label="GI"><span class="gi-badge gi-badge--low" title="55 · low" aria-label="55 · low">55</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=olivier-salad">Use in calculator</a></td>
+        </tr>
+        <tr id="food-shawarma" data-food="shawarma" data-cat="fastfood" data-gi="mid">
+          <td class="food-table__product" data-label="Product" data-cat-label="Ready meals &amp; fast food">Chicken shawarma wrap<span class="food-table__piece"> — 1 pc ≈ 5.3 BU (320 g)</span></td>
+          <td data-label="Amount for 1 BU" data-amount-cell>60.0 g</td>
+          <td data-label="Carbs / 100 g">20 g</td>
+          <td data-label="GI"><span class="gi-badge gi-badge--mid" title="58 · medium" aria-label="58 · medium">58</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=shawarma">Use in calculator</a></td>
+        </tr>
+        <tr id="food-sushi-rolls" data-food="sushi-rolls" data-cat="fastfood" data-gi="low">
+          <td class="food-table__product" data-label="Product" data-cat-label="Ready meals &amp; fast food">Sushi rolls<span class="food-table__piece"> — 1 pc ≈ 4.2 BU (180 g)</span></td>
+          <td data-label="Amount for 1 BU" data-amount-cell>42.9 g</td>
+          <td data-label="Carbs / 100 g">28 g</td>
+          <td data-label="GI"><span class="gi-badge gi-badge--low" title="55 · low" aria-label="55 · low">55</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=sushi-rolls">Use in calculator</a></td>
+        </tr>
         <tr id="food-sugar" data-food="sugar" data-cat="other" data-gi="mid">
           <td class="food-table__product" data-label="Product" data-cat-label="Other foods"><a class="food-table__link" href="https://breadunits.top/en/foods/sugar/">Sugar</a></td>
           <td data-label="Amount for 1 BU" data-amount-cell>12.0 g</td>
@@ -1176,6 +1331,13 @@
           <td data-label="Carbs / 100 g">55 g</td>
           <td data-label="GI"><span class="gi-badge gi-badge--low" title="45 · low" aria-label="45 · low">45</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=chocolate">Use in calculator</a></td>
+        </tr>
+        <tr id="food-dark-chocolate" data-food="dark-chocolate" data-cat="other" data-gi="low">
+          <td class="food-table__product" data-label="Product" data-cat-label="Other foods">Dark chocolate (70%+)<span class="food-table__piece"> — 1 pc ≈ 0.6 BU (20 g)</span></td>
+          <td data-label="Amount for 1 BU" data-amount-cell>34.3 g</td>
+          <td data-label="Carbs / 100 g">35 g</td>
+          <td data-label="GI"><span class="gi-badge gi-badge--low" title="25 · low" aria-label="25 · low">25</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/en/#food=dark-chocolate">Use in calculator</a></td>
         </tr>
         <tr id="food-chocolate-candy" data-food="chocolate-candy" data-cat="other" data-gi="low">
           <td class="food-table__product" data-label="Product" data-cat-label="Other foods">Chocolate candy<span class="food-table__piece"> — 1 pc ≈ 0.8 BU (15 g)</span></td>
@@ -1307,11 +1469,11 @@
     <div class="faq" data-reveal>
       <details>
         <summary data-i18n="tablePage.faq1q">How many foods are in the BU table?</summary>
-        <p data-i18n="tablePage.faq1a">167 foods in 11 categories. Each has carbs per 100 g and the grams that equal 1 BU (12 g carbs).</p>
+        <p data-i18n="tablePage.faq1a">190 foods and cooked dishes in 11 categories. Each has carbs per 100 g and the grams that equal 1 BU (10 g, 12 g, or 15 g carbs).</p>
       </details>
       <details>
         <summary data-i18n="tablePage.faq2q">Why does the GI column say “no data”?</summary>
-        <p data-i18n="tablePage.faq2a">For 12 foods a reliable glycemic index is not available in our database — we do not invent values.</p>
+        <p data-i18n="tablePage.faq2a">For 13 foods a reliable glycemic index is not available in our database — we do not invent values.</p>
       </details>
       <details>
         <summary data-i18n="tablePage.faq3q">Can I print the table?</summary>

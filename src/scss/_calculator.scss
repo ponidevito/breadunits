@@ -985,6 +985,38 @@
   font-variant-numeric: tabular-nums;
 }
 
+.calc-card .meal-gl-tip {
+  margin: 0.55rem 0 0;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+  border-radius: 10px;
+  border: 1px solid transparent;
+}
+
+.calc-card .meal-gl-tip[hidden] {
+  display: none;
+}
+
+.calc-card .meal-gl-tip[data-band="low"] {
+  color: var(--gi-low);
+  background: var(--gi-low-bg);
+  border-color: color-mix(in srgb, var(--gi-low) 28%, transparent);
+}
+
+.calc-card .meal-gl-tip[data-band="mid"] {
+  color: var(--gi-mid);
+  background: var(--gi-mid-bg);
+  border-color: color-mix(in srgb, var(--gi-mid) 28%, transparent);
+}
+
+.calc-card .meal-gl-tip[data-band="high"] {
+  color: var(--gi-high);
+  background: var(--gi-high-bg);
+  border-color: color-mix(in srgb, var(--gi-high) 28%, transparent);
+}
+
 .calc-card .meal-hint {
   font-size: 0.78rem;
   color: var(--text-soft);
@@ -1432,6 +1464,324 @@
 
 .calc-modal-sheet__actions #custom-delete {
   margin-right: auto;
+}
+
+// ---------- SAVED & SHAREABLE MEAL PLATES ----------
+.calc-card .meal-saved {
+  margin-bottom: 0.75rem;
+  padding: 0.6rem 0.7rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.calc-card .meal-saved[hidden] {
+  display: none;
+}
+
+.calc-card .meal-saved__head {
+  margin-bottom: 0.45rem;
+}
+
+.calc-card .meal-saved__label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.calc-card .meal-saved__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.calc-card .saved-plate-chip {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  max-width: 100%;
+  transition: border-color 0.15s ease;
+}
+
+.calc-card .saved-plate-chip:hover {
+  border-color: var(--accent);
+}
+
+.calc-card .saved-plate-chip__load {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 0;
+  background: transparent;
+  padding: 0.32rem 0.55rem 0.32rem 0.72rem;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  min-width: 0;
+}
+
+.calc-card .saved-plate-chip__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 150px;
+}
+
+.calc-card .saved-plate-chip__bu {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.calc-card .saved-plate-chip__del {
+  border: 0;
+  border-left: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-soft);
+  width: 26px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.calc-card .saved-plate-chip__del:hover {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.calc-card .meal-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.calc-card .meal-tools[hidden] {
+  display: none;
+}
+
+.calc-card .meal-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 38px;
+  padding: 0.45rem 0.75rem;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-strong);
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.calc-card .meal-tool-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.calc-card .meal-tool-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.calc-card .meal-tool-btn--full {
+  grid-column: 1 / -1;
+}
+
+.calc-modal-sheet .save-plate-presets {
+  margin-top: 0.5rem;
+}
+
+// ---------- RECIPE / POT METHOD INSIDE CUSTOM MODAL ----------
+.calc-modal-sheet .custom-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.2rem;
+  margin-bottom: 0.85rem;
+}
+
+.calc-modal-sheet .custom-mode-tabs[hidden] {
+  display: none;
+}
+
+.calc-modal-sheet .custom-mode-tab {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.42rem 0.65rem;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.calc-modal-sheet .custom-mode-tab.is-active {
+  background: var(--surface);
+  color: var(--accent-strong);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.calc-modal-sheet .recipe-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem;
+  margin-bottom: 0.75rem;
+}
+
+.calc-modal-sheet .recipe-box[hidden] {
+  display: none;
+}
+
+.calc-modal-sheet .recipe-box__lead {
+  font-size: 0.78rem;
+  color: var(--text-soft);
+  margin: 0 0 0.55rem;
+  line-height: 1.4;
+}
+
+.calc-modal-sheet .recipe-import-btn {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.55rem;
+  padding: 0.45rem 0.75rem;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border: 1px dashed var(--accent);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.calc-modal-sheet .recipe-import-btn[hidden] {
+  display: none;
+}
+
+.calc-modal-sheet .recipe-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 185px;
+  overflow-y: auto;
+  margin-bottom: 0.45rem;
+}
+
+.calc-modal-sheet .recipe-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.calc-modal-sheet .recipe-row__tag {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calc-modal-sheet .recipe-row__inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr 32px;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.calc-modal-sheet .recipe-row__inputs input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.42rem 0.55rem;
+  font: inherit;
+  font-size: 0.84rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.calc-modal-sheet .recipe-row__del {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.calc-modal-sheet .recipe-row__del:hover {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.calc-modal-sheet .recipe-add-row {
+  border: 0;
+  background: transparent;
+  color: var(--accent-strong);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.25rem 0;
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+}
+
+.calc-modal-sheet .recipe-final-field {
+  margin-bottom: 0.45rem;
+}
+
+.calc-modal-sheet .recipe-preview {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border-radius: 8px;
+  padding: 0.48rem 0.65rem;
+  line-height: 1.35;
+}
+
+.calc-modal-sheet .recipe-preview.is-error {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.calc-modal-sheet .recipe-preview[hidden] {
+  display: none;
 }
 
 // ---------- TOAST ----------

@@ -25,6 +25,7 @@
 window.BUC_FOODS = [
   // ---------- Bread & Bakery ----------
   { id: "white-bread",      cat: "bakery",  carbs: 49, gi: 75, name: { uk: "Білий хліб",              en: "White bread",              es: "Pan blanco" }, forms: { uk: { loc: "білому хлібі", gen: "білого хліба" }, en: { phrase: "white bread", subject: "white bread", plural: false }, es: { phrase: "pan blanco", subject: "el pan blanco", plural: false } } },
+  { id: "wholegrain-bread", cat: "bakery",  carbs: 41, gi: 51, piece: 40, name: { uk: "Цільнозерновий хліб", en: "Whole-grain bread", es: "Pan integral" } },
   { id: "rye-bread",        cat: "bakery",  carbs: 42, gi: 58, name: { uk: "Житній хліб",             en: "Rye bread",                es: "Pan de centeno" }, forms: { uk: { loc: "житньому хлібі", gen: "житнього хліба" }, en: { phrase: "rye bread", subject: "rye bread", plural: false }, es: { phrase: "pan de centeno", subject: "el pan de centeno", plural: false } } },
   { id: "borodino-bread",   cat: "bakery",  carbs: 40, gi: 65, name: { uk: "Бородінський хліб",       en: "Borodinsky bread",         es: "Pan Borodinsky" } },
   { id: "bran-bread",       cat: "bakery",  carbs: 40, gi: 55, name: { uk: "Хліб із висівками",       en: "Bran bread",               es: "Pan de salvado" } },
@@ -34,6 +35,7 @@ window.BUC_FOODS = [
   { id: "bread-sticks",     cat: "bakery",  carbs: 72, gi: 70, name: { uk: "Хлібні палички",          en: "Bread sticks",             es: "Palitos de pan" } },
   { id: "bagel",            cat: "bakery",  carbs: 56, gi: 72, piece: 50,  name: { uk: "Бублик",       en: "Bagel",                    es: "Bagel" }, forms: { uk: { loc: "бублику", gen: "бублика" }, en: { phrase: "bagel", subject: "a bagel", plural: false }, es: { phrase: "bagel", subject: "un bagel", plural: false } } },
   { id: "lavash",           cat: "bakery",  carbs: 47, gi: 68, name: { uk: "Лаваш",                   en: "Lavash flatbread",         es: "Pan de lavash" } },
+  { id: "tortilla",         cat: "bakery",  carbs: 48, gi: 55, piece: 60, name: { uk: "Тортилья пшенична", en: "Wheat tortilla", es: "Tortilla de trigo" } },
   { id: "wheat-flour",      cat: "bakery",  carbs: 73, gi: 70, name: { uk: "Борошно пшеничне",        en: "Wheat flour",              es: "Harina de trigo" } },
   { id: "breadcrumbs",      cat: "bakery",  carbs: 72, gi: 74, name: { uk: "Панірувальні сухарі",     en: "Breadcrumbs",              es: "Pan rallado" } },
   { id: "puff-pastry",      cat: "bakery",  carbs: 34, gi: 55, name: { uk: "Листкове тісто",          en: "Puff pastry (raw)",        es: "Masa de hojaldre" } },
@@ -41,6 +43,8 @@ window.BUC_FOODS = [
   { id: "pancake",          cat: "bakery",  carbs: 28, gi: 66, piece: 40,  name: { uk: "Млинець",      en: "Thin pancake",             es: "Panqueque" }, forms: { uk: { loc: "млинці", gen: "млинців" }, en: { phrase: "thin pancakes", subject: "thin pancakes", plural: true }, es: { phrase: "panqueques", subject: "los panqueques", plural: true } } },
   { id: "oladki",           cat: "bakery",  carbs: 33, gi: 62, piece: 30,  name: { uk: "Оладки",       en: "Thick pancakes (oladki)",  es: "Tortitas gruesas" } },
   { id: "dumplings-curd",   cat: "bakery",  carbs: 19, gi: 55, piece: 13,  name: { uk: "Вареники з сиром", en: "Curd dumplings",       es: "Vareniki de requesón" } },
+  { id: "dumplings-potato", cat: "bakery",  carbs: 28, gi: 65, piece: 25,  name: { uk: "Вареники з картоплею", en: "Potato dumplings (varenyky)", es: "Vareniki de patata" } },
+  { id: "dumplings-cherry", cat: "bakery",  carbs: 31, gi: 60, piece: 25,  name: { uk: "Вареники з вишнею", en: "Cherry dumplings (varenyky)", es: "Vareniki de cereza" } },
   { id: "pelmeni",          cat: "bakery",  carbs: 22, gi: 55, piece: 13,  name: { uk: "Пельмені",     en: "Pelmeni (meat dumplings)", es: "Pelmeni (empanadillas)" }, forms: { uk: { loc: "пельменях", gen: "пельменів" }, en: { phrase: "pelmeni", subject: "pelmeni", plural: true }, es: { phrase: "pelmeni", subject: "los pelmeni", plural: true } } },
   { id: "vatrushka",        cat: "bakery",  carbs: 40, gi: 60, piece: 50,  name: { uk: "Ватрушка",     en: "Vatrushka (curd bun)",     es: "Bollo de requesón" } },
   { id: "raisin-bun",       cat: "bakery",  carbs: 47, gi: 65, piece: 25,  name: { uk: "Булочка з родзинками", en: "Raisin bun",       es: "Bollo con pasas" } },
@@ -54,12 +58,18 @@ window.BUC_FOODS = [
 
   // ---------- Cereals ----------
   { id: "buckwheat-dry",    cat: "cereals", carbs: 62, gi: 50, name: { uk: "Гречка (сухою вагою)",    en: "Buckwheat (dry)",     es: "Trigo sarraceno (seco)" }, forms: { uk: { loc: "гречці", gen: "гречки" }, en: { phrase: "dry buckwheat", subject: "dry buckwheat", plural: false }, es: { phrase: "trigo sarraceno seco", subject: "el trigo sarraceno seco", plural: false } } },
+  { id: "buckwheat-cooked", cat: "cereals", carbs: 20, gi: 50, name: { uk: "Гречка відварена",        en: "Buckwheat (cooked)",  es: "Trigo sarraceno (cocido)" } },
   { id: "rice-dry",         cat: "cereals", carbs: 74, gi: 70, name: { uk: "Рис (сухою вагою)",       en: "Rice (dry)",          es: "Arroz (seco)" }, forms: { uk: { loc: "рисі", gen: "рису" }, en: { phrase: "dry rice", subject: "dry rice", plural: false }, es: { phrase: "arroz seco", subject: "el arroz seco", plural: false } } },
   { id: "rice-cooked",      cat: "cereals", carbs: 25, gi: 70, name: { uk: "Рис відварений",          en: "Rice (cooked)",       es: "Arroz (cocido)" } },
   { id: "oatmeal-dry",      cat: "cereals", carbs: 60, gi: 55, name: { uk: "Вівсянка (сухою вагою)",  en: "Oatmeal (dry)",       es: "Avena (seca)" }, forms: { uk: { loc: "вівсянці", gen: "вівсянки" }, en: { phrase: "dry oatmeal", subject: "dry oatmeal", plural: false }, es: { phrase: "avena seca", subject: "la avena seca", plural: false } } },
+  { id: "oatmeal-cooked",   cat: "cereals", carbs: 14, gi: 55, name: { uk: "Вівсяна каша (варена)",   en: "Oatmeal (cooked)",    es: "Avena (cocida)" } },
   { id: "semolina-dry",     cat: "cereals", carbs: 70, gi: 65, name: { uk: "Манка (сухою вагою)",     en: "Semolina (dry)",      es: "Sémola (seca)" } },
   { id: "millet-dry",       cat: "cereals", carbs: 66, gi: 70, name: { uk: "Пшоно (сухою вагою)",     en: "Millet (dry)",        es: "Mijo (seco)" }, forms: { uk: { loc: "пшоні", gen: "пшона" }, en: { phrase: "dry millet", subject: "dry millet", plural: false }, es: { phrase: "mijo seco", subject: "el mijo seco", plural: false } } },
+  { id: "millet-cooked",    cat: "cereals", carbs: 17, gi: 70, name: { uk: "Пшоняна каша (варена)",   en: "Millet porridge (cooked)", es: "Gachas de mijo (cocidas)" } },
   { id: "barley-dry",       cat: "cereals", carbs: 67, gi: 28, name: { uk: "Перловка (сухою вагою)",  en: "Pearl barley (dry)",  es: "Cebada perlada (seca)" }, forms: { uk: { loc: "перловці", gen: "перловки" }, en: { phrase: "dry pearl barley", subject: "dry pearl barley", plural: false }, es: { phrase: "cebada perlada seca", subject: "la cebada perlada seca", plural: false } } },
+  { id: "barley-cooked",    cat: "cereals", carbs: 22, gi: 28, name: { uk: "Перлова каша (варена)",   en: "Pearl barley (cooked)", es: "Cebada perlada (cocida)" } },
+  { id: "bulgur-cooked",    cat: "cereals", carbs: 19, gi: 48, name: { uk: "Булгур відварений",       en: "Bulgur (cooked)",     es: "Bulgur (cocido)" } },
+  { id: "quinoa-cooked",    cat: "cereals", carbs: 21, gi: 53, name: { uk: "Кіноа відварена",         en: "Quinoa (cooked)",     es: "Quinoa (cocida)" } },
   { id: "porridge-cooked",  cat: "cereals", carbs: 15, gi: 60, name: { uk: "Каша (варена)",           en: "Porridge (cooked)",   es: "Gachas (cocidas)" } },
   { id: "starch",           cat: "cereals", carbs: 85, gi: 85, name: { uk: "Крохмаль",                en: "Starch",              es: "Almidón" } },
   { id: "sprouted-grain",   cat: "cereals", carbs: 31, gi: 45, name: { uk: "Пророщене зерно",         en: "Sprouted grain",      es: "Grano germinado" } },
@@ -78,6 +88,7 @@ window.BUC_FOODS = [
   { id: "french-fries",     cat: "pasta",   carbs: 34, gi: 63, piece: 115, name: { uk: "Картопля фрі",  en: "French fries",        es: "Papas fritas" }, forms: { uk: { loc: "картоплі фрі", gen: "картоплі фрі" }, en: { phrase: "French fries", subject: "French fries", plural: true }, es: { phrase: "patatas fritas", subject: "las patatas fritas", plural: true } } },
   { id: "potato-pancakes",  cat: "pasta",   carbs: 20, gi: 75, name: { uk: "Деруни (картопляні оладки)", en: "Potato pancakes", es: "Tortitas de papa" } },
   { id: "potato-chips",     cat: "pasta",   carbs: 50, gi: 56, name: { uk: "Картопляні чіпси",        en: "Potato chips",        es: "Papas fritas de bolsa" } },
+  { id: "sweet-potato",     cat: "pasta",   carbs: 20, gi: 54, piece: 130, name: { uk: "Батат запечений", en: "Sweet potato (baked)", es: "Batata / Boniato" } },
 
   // ---------- Vegetables ----------
   { id: "carrot",           cat: "veggies", carbs: 7,  gi: 39, piece: 75,  name: { uk: "Морква",       en: "Carrot",              es: "Zanahoria" } },
@@ -94,6 +105,7 @@ window.BUC_FOODS = [
   { id: "tomato",           cat: "veggies", carbs: 3,  name: { uk: "Помідори",                en: "Tomato",              es: "Tomate" } },
   { id: "radish",           cat: "veggies", carbs: 3,  name: { uk: "Редис",                   en: "Radish",              es: "Rábano" } },
   { id: "spinach",          cat: "veggies", carbs: 2,  name: { uk: "Шпинат",                  en: "Spinach",             es: "Espinaca" } },
+  { id: "broccoli",         cat: "veggies", carbs: 4,  name: { uk: "Броколі",                 en: "Broccoli",            es: "Brócoli" } },
 
   // ---------- Legumes ----------
   { id: "green-peas",       cat: "legumes", carbs: 13, gi: 48, name: { uk: "Горошок зелений",         en: "Green peas",          es: "Guisantes verdes" } },
@@ -102,6 +114,7 @@ window.BUC_FOODS = [
   { id: "lentils-dry",      cat: "legumes", carbs: 57, gi: 30, name: { uk: "Сочевиця (сухою вагою)",  en: "Lentils (dry)",       es: "Lentejas (secas)" } },
   { id: "lentils-boiled",   cat: "legumes", carbs: 20, gi: 30, name: { uk: "Сочевиця відварена",      en: "Lentils (boiled)",    es: "Lentejas (cocidas)" } },
   { id: "chickpeas-dry",    cat: "legumes", carbs: 57, gi: 30, name: { uk: "Нут (сухою вагою)",       en: "Chickpeas (dry)",     es: "Garbanzos (secos)" } },
+  { id: "chickpeas-boiled", cat: "legumes", carbs: 27, gi: 28, name: { uk: "Нут відварений",          en: "Chickpeas (boiled)",  es: "Garbanzos (cocidos)" } },
   { id: "soybeans-dry",     cat: "legumes", carbs: 20, gi: 16, name: { uk: "Соя (сухою вагою)",       en: "Soybeans (dry)",      es: "Soja (seca)" } },
 
   // ---------- Fruits & Berries ----------
@@ -176,6 +189,8 @@ window.BUC_FOODS = [
   { id: "glazed-curd-bar",  cat: "dairy",   carbs: 30, gi: 55, piece: 40, name: { uk: "Сирок глазурований", en: "Glazed curd bar", es: "Barrita de requesón glaseada" } },
   { id: "syrnik",           cat: "dairy",   carbs: 22, gi: 50, piece: 75, name: { uk: "Сирник",         en: "Syrnik (curd fritter)", es: "Buñuelo de requesón" } },
   { id: "ice-cream",        cat: "dairy",   carbs: 23, gi: 60, name: { uk: "Морозиво",                en: "Ice cream",           es: "Helado" } },
+  { id: "greek-yogurt",     cat: "dairy",   carbs: 4,  gi: 30, piece: 150, name: { uk: "Грецький йогурт", en: "Greek yogurt", es: "Yogur griego" } },
+  { id: "oat-milk",         cat: "dairy",   carbs: 7,  gi: 60, piece: 200, liquid: true, name: { uk: "Вівсяне молоко", en: "Oat milk", es: "Bebida de avena" } },
 
   // ---------- Nuts ----------
   { id: "walnuts",          cat: "nuts",    carbs: 11, gi: 15, name: { uk: "Волоські горіхи",         en: "Walnuts",             es: "Nueces" } },
@@ -195,6 +210,13 @@ window.BUC_FOODS = [
   { id: "bean-burrito",     cat: "fastfood", carbs: 25, gi: 55, piece: 220, name: { uk: "Буріто з квасолею", en: "Bean burrito",  es: "Burrito de frijoles" } },
   { id: "cutlet",           cat: "fastfood", carbs: 10, gi: 50, piece: 90,  name: { uk: "Котлета",     en: "Cutlet (breaded)",    es: "Filete empanado" } },
   { id: "cake-slice",       cat: "fastfood", carbs: 45, gi: 55, piece: 100, name: { uk: "Торт / пиріг", en: "Cake / pie",         es: "Tarta / pastel" } },
+  { id: "borscht",          cat: "fastfood", carbs: 6,  gi: 45, piece: 300, name: { uk: "Борщ український", en: "Borscht",          es: "Borsch" } },
+  { id: "chicken-soup",     cat: "fastfood", carbs: 5,  gi: 50, piece: 300, name: { uk: "Суп курячий з локшиною", en: "Chicken noodle soup", es: "Sopa de pollo con fideos" } },
+  { id: "holubtsi",         cat: "fastfood", carbs: 9,  gi: 50, piece: 120, name: { uk: "Голубці з м'ясом і рисом", en: "Stuffed cabbage rolls (holubtsi)", es: "Rollos de col rellenos" } },
+  { id: "plov",             cat: "fastfood", carbs: 22, gi: 65, piece: 250, name: { uk: "Плов із м'ясом", en: "Pilaf (plov) with meat", es: "Plov (arroz con carne)" } },
+  { id: "olivier-salad",    cat: "fastfood", carbs: 8,  gi: 55, piece: 150, name: { uk: "Салат Олів'є", en: "Olivier potato salad",   es: "Ensaladilla rusa (Olivier)" } },
+  { id: "shawarma",         cat: "fastfood", carbs: 20, gi: 58, piece: 320, name: { uk: "Шаурма з куркою", en: "Chicken shawarma wrap", es: "Shawarma de pollo" } },
+  { id: "sushi-rolls",      cat: "fastfood", carbs: 28, gi: 55, piece: 180, name: { uk: "Суші / роли", en: "Sushi rolls",           es: "Rollos de sushi" } },
 
   // ---------- Other foods ----------
   { id: "sugar",            cat: "other",   carbs: 100, gi: 65, name: { uk: "Цукор",                  en: "Sugar",               es: "Azúcar" }, forms: { uk: { loc: "цукрі", gen: "цукру" }, en: { phrase: "sugar", subject: "sugar", plural: false }, es: { phrase: "azúcar", subject: "el azúcar", plural: false } } },
@@ -204,6 +226,7 @@ window.BUC_FOODS = [
   { id: "marmalade",        cat: "other",   carbs: 77, gi: 65, name: { uk: "Мармелад",               en: "Marmalade sweets",    es: "Gominolas de mermelada" } },
   { id: "caramel",          cat: "other",   carbs: 90, gi: 70, name: { uk: "Карамель",               en: "Caramel / hard candy", es: "Caramelo duro" } },
   { id: "chocolate",        cat: "other",   carbs: 55, gi: 45, name: { uk: "Шоколад",                 en: "Chocolate",           es: "Chocolate" } },
+  { id: "dark-chocolate",   cat: "other",   carbs: 35, gi: 25, piece: 20, name: { uk: "Чорний шоколад (70%+)", en: "Dark chocolate (70%+)", es: "Chocolate negro (70%+)" } },
   { id: "chocolate-candy",  cat: "other",   carbs: 60, gi: 50, piece: 15, name: { uk: "Шоколадна цукерка", en: "Chocolate candy", es: "Bombón de chocolate" } },
   { id: "pudding",          cat: "other",   carbs: 16, gi: 45, name: { uk: "Пудинг",                  en: "Pudding",             es: "Pudín" } },
   { id: "kissel",           cat: "other",   carbs: 13, gi: 50, liquid: true, name: { uk: "Кисіль",     en: "Kissel",              es: "Kissel" } },

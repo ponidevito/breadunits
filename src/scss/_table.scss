@@ -303,6 +303,46 @@
   transform: translateX(4px);
 }
 
+.table-popular {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.table-popular__label {
+  margin: 0 0 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.table-popular__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.table-popular__link {
+  display: inline-block;
+  padding: 0.28rem 0.68rem;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.table-popular__link:hover {
+  border-color: var(--pine);
+  color: var(--pine);
+  background: var(--pine-soft);
+  text-decoration: none;
+}
+
 .table-more[hidden],
 .food-table tr[hidden] {
   display: none;

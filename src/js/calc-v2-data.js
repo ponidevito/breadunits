@@ -59,18 +59,5 @@ window.BUC_CALC_PIECES = {
   "cola": 250
 };
 
-window.BUC_CALC_EXTRA_FOODS = [
-  { id: "wholegrain-bread", cat: "bakery",   carbs: 41, gi: 51, piece: 40,  name: { uk: "Цільнозерновий хліб",   en: "Whole-grain bread",     es: "Pan integral" } },
-  { id: "tortilla",         cat: "bakery",   carbs: 48, gi: 55, piece: 60,  name: { uk: "Тортилья пшенична",     en: "Wheat tortilla",        es: "Tortilla de trigo" } },
-  { id: "buckwheat-cooked", cat: "cereals",  carbs: 20, gi: 50,             name: { uk: "Гречка відварена",      en: "Buckwheat (cooked)",    es: "Trigo sarraceno (cocido)" } },
-  { id: "oatmeal-cooked",   cat: "cereals",  carbs: 14, gi: 55,             name: { uk: "Вівсяна каша (варена)", en: "Oatmeal (cooked)",      es: "Avena (cocida)" } },
-  { id: "quinoa-cooked",    cat: "cereals",  carbs: 21, gi: 53,             name: { uk: "Кіноа відварена",       en: "Quinoa (cooked)",       es: "Quinoa (cocida)" } },
-  { id: "sweet-potato",     cat: "pasta",    carbs: 20, gi: 54, piece: 130, name: { uk: "Батат запечений",       en: "Sweet potato (baked)",  es: "Batata / Boniato" } },
-  { id: "broccoli",         cat: "veggies",  carbs: 4,                      name: { uk: "Броколі",               en: "Broccoli",              es: "Brócoli" } },
-  { id: "chickpeas-boiled", cat: "legumes",  carbs: 27, gi: 28,             name: { uk: "Нут відварений",        en: "Chickpeas (boiled)",    es: "Garbanzos (cocidos)" } },
-  { id: "oat-milk",         cat: "dairy",    carbs: 7,  gi: 60, piece: 200, liquid: true, name: { uk: "Вівсяне молоко", en: "Oat milk", es: "Bebida de avena" } },
-  { id: "greek-yogurt",     cat: "dairy",    carbs: 4,  gi: 30, piece: 150, name: { uk: "Грецький йогурт",       en: "Greek yogurt",          es: "Yogur griego" } },
-  { id: "borscht",          cat: "fastfood", carbs: 6,  gi: 45, piece: 300, name: { uk: "Борщ український",      en: "Borscht",               es: "Borsch" } },
-  { id: "sushi-rolls",      cat: "fastfood", carbs: 28, gi: 55, piece: 180, name: { uk: "Суші / роли",           en: "Sushi rolls",           es: "Rollos de sushi" } },
-  { id: "dark-chocolate",   cat: "other",    carbs: 35, gi: 25, piece: 20,  name: { uk: "Чорний шоколад (70%+)", en: "Dark chocolate (70%+)", es: "Chocolate negro (70%+)" } }
-];
+// Extra calculator-only foods (merged into src/js/foods.js so SEO table & calculator stay 100% synced).
+window.BUC_CALC_EXTRA_FOODS = [];

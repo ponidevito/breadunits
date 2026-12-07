@@ -365,6 +365,12 @@ function buildRows(lang, t, ids, homeUrl) {
 }
 
 function renderTable(lang, t, fullPage, homeUrl) {
+  const popularLinks = PRODUCTS.map((p) => {
+    const f = FOOD_BY_ID[p.id];
+    if (!f) return "";
+    return `      <a class="table-popular__link" href="${esc(productUrl(lang, p.id))}">${esc(f.name[lang])}</a>`;
+  }).filter(Boolean).join("\n");
+
   const more = fullPage
     ? ""
     : [
@@ -375,6 +381,12 @@ function renderTable(lang, t, fullPage, homeUrl) {
         '        stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/></svg>',
         "    </a>",
         "  </div>",
+        '  <div class="table-popular" data-reveal>',
+        `    <p class="table-popular__label" data-i18n="table.popularLabel">${esc(t("table.popularLabel"))}</p>`,
+        '    <div class="table-popular__links">',
+        popularLinks,
+        "    </div>",
+        "  </div>",
       ].join("\n");
 
   const normControl = fullPage
@@ -384,6 +396,7 @@ function renderTable(lang, t, fullPage, homeUrl) {
         `      <div class="table-norm__group" role="group" data-i18n-attr="aria-label:calc.norm.aria" aria-label="${esc(t("calc.norm.aria"))}">`,
         `        <button type="button" class="chip" data-set-norm="10" aria-pressed="false" data-i18n="calc.norm.10">${esc(t("calc.norm.10"))}</button>`,
         `        <button type="button" class="chip is-active" data-set-norm="12" aria-pressed="true" data-i18n="calc.norm.12">${esc(t("calc.norm.12"))}</button>`,
+        `        <button type="button" class="chip" data-set-norm="15" aria-pressed="false" data-i18n="calc.norm.15">${esc(t("calc.norm.15"))}</button>`,
         "      </div>",
         "    </div>",
       ].join("\n")
@@ -1251,6 +1264,29 @@ const RUNTIME_I18N_KEYS = [
   "meal.editWeight",
   "meal.manualItem",
   "meal.updated",
+  "meal.saved.loaded",
+  "meal.saved.deleted",
+  "meal.saved.delAria",
+  "meal.share.title",
+  "meal.share.header",
+  "meal.share.total",
+  "meal.share.gl",
+  "meal.share.copied",
+  "meal.share.loaded",
+  "savePlate.error.name",
+  "savePlate.saved",
+  "recipe.importMeal",
+  "recipe.ingCarbs",
+  "recipe.ingWeight",
+  "recipe.ingRemove",
+  "recipe.preview",
+  "recipe.error.rows",
+  "recipe.error.finalWeight",
+  "recipe.error.overflow",
+  "meal.glTip.low",
+  "meal.glTip.mid",
+  "meal.glTip.high",
+  "scenarios.poll.thanks",
   "mealEdit.name.ph",
   "mealEdit.error.weight",
   "custom.title.add",
@@ -1290,8 +1326,8 @@ function writeRuntimeI18n() {
 }
 
 function main() {
-  if (FOODS.length !== 167) {
-    throw new Error(`Expected 167 foods, got ${FOODS.length}`);
+  if (FOODS.length < 167) {
+    throw new Error(`Expected at least 167 foods, got ${FOODS.length}`);
   }
 
   writeRuntimeI18n();

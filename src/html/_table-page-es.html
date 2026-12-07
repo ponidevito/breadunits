@@ -5,7 +5,7 @@
     <li aria-current="page">Tabla de UP</li>
   </ul>
   <div class="section-head">
-    <h1 id="page-title" data-i18n="tablePage.h1">Tabla de Unidades de Pan: 167 alimentos</h1>
+    <h1 id="page-title" data-i18n="tablePage.h1">Tabla de Unidades de Pan: 190 alimentos</h1>
     <p data-i18n="tablePage.lead">Referencia completa: gramos (o ml en bebidas) por 1 UP (12 g de carbohidratos), hidratos por 100 g (por 100 ml en bebidas) e índice glucémico. Usa la búsqueda y los filtros o imprime la tabla.</p>
     <div class="table-hero__actions">
       <button class="btn print-button" id="table-print" type="button" data-i18n="tablePage.print">Imprimir tabla</button>
@@ -17,7 +17,7 @@
 <section id="food-table" class="container" data-table-full aria-labelledby="table-title">
   <div class="section-head" data-reveal>
     <h2 id="table-title" data-i18n="table.h2">Tabla de unidades de pan</h2>
-    <p data-i18n="table.lead">Los 167 alimentos: gramos (o ml en bebidas) por 1 UP (12 g de carbohidratos), hidratos por 100 g (por 100 ml en bebidas) e IG. También se habla de raciones de hidratos de carbono o intercambios de carbohidratos.</p>
+    <p data-i18n="table.lead">Los 190 alimentos y platos: gramos (o ml en bebidas) por 1 UP (12 g de carbohidratos), hidratos por 100 g (por 100 ml en bebidas) e IG. También se habla de raciones de hidratos de carbono o intercambios de carbohidratos.</p>
     <p class="table-note" data-i18n="table.note">Los valores de la tabla son cifras de referencia aproximadas y pueden variar según la variedad y la preparación del alimento.</p>
     <p class="table-note" data-i18n="table.gi.note">La columna «IG» es un índice glucémico aproximado: bajo ≤ 55, medio 56–69, alto ≥ 70. «sin datos» significa que no hay un valor fiable en la base de datos.</p>
   </div>
@@ -38,6 +38,7 @@
       <div class="table-norm__group" role="group" data-i18n-attr="aria-label:calc.norm.aria" aria-label="1 UP = gramos de carbohidratos">
         <button type="button" class="chip" data-set-norm="10" aria-pressed="false" data-i18n="calc.norm.10">10 g</button>
         <button type="button" class="chip is-active" data-set-norm="12" aria-pressed="true" data-i18n="calc.norm.12">12 g</button>
+        <button type="button" class="chip" data-set-norm="15" aria-pressed="false" data-i18n="calc.norm.15">15 g</button>
       </div>
     </div>
     <div class="table-filter" role="group" data-i18n-attr="aria-label:table.filter.label" aria-label="Filtrar por categoría"></div>
@@ -63,6 +64,13 @@
           <td data-label="Carb. / 100 g">49 g</td>
           <td data-label="IG"><span class="gi-badge gi-badge--high" title="75 · alto" aria-label="75 · alto">75</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=white-bread">Usar en la calculadora</a></td>
+        </tr>
+        <tr id="food-wholegrain-bread" data-food="wholegrain-bread" data-cat="bakery" data-gi="low">
+          <td class="food-table__product" data-label="Producto" data-cat-label="Pan y bollería">Pan integral<span class="food-table__piece"> — 1 ud ≈ 1,4 UP (40 g)</span></td>
+          <td data-label="Cantidad por 1 UP" data-amount-cell>29,3 g</td>
+          <td data-label="Carb. / 100 g">41 g</td>
+          <td data-label="IG"><span class="gi-badge gi-badge--low" title="51 · bajo" aria-label="51 · bajo">51</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=wholegrain-bread">Usar en la calculadora</a></td>
         </tr>
         <tr id="food-rye-bread" data-food="rye-bread" data-cat="bakery" data-gi="mid">
           <td class="food-table__product" data-label="Producto" data-cat-label="Pan y bollería"><a class="food-table__link" href="https://breadunits.top/es/alimentos/pan-de-centeno/">Pan de centeno</a></td>
@@ -127,6 +135,13 @@
           <td data-label="IG"><span class="gi-badge gi-badge--mid" title="68 · medio" aria-label="68 · medio">68</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=lavash">Usar en la calculadora</a></td>
         </tr>
+        <tr id="food-tortilla" data-food="tortilla" data-cat="bakery" data-gi="low">
+          <td class="food-table__product" data-label="Producto" data-cat-label="Pan y bollería">Tortilla de trigo<span class="food-table__piece"> — 1 ud ≈ 2,4 UP (60 g)</span></td>
+          <td data-label="Cantidad por 1 UP" data-amount-cell>25,0 g</td>
+          <td data-label="Carb. / 100 g">48 g</td>
+          <td data-label="IG"><span class="gi-badge gi-badge--low" title="55 · bajo" aria-label="55 · bajo">55</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=tortilla">Usar en la calculadora</a></td>
+        </tr>
         <tr id="food-wheat-flour" data-food="wheat-flour" data-cat="bakery" data-gi="high">
           <td class="food-table__product" data-label="Producto" data-cat-label="Pan y bollería">Harina de trigo</td>
           <td data-label="Cantidad por 1 UP" data-amount-cell>16,4 g</td>
@@ -175,6 +190,20 @@
           <td data-label="Carb. / 100 g">19 g</td>
           <td data-label="IG"><span class="gi-badge gi-badge--low" title="55 · bajo" aria-label="55 · bajo">55</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=dumplings-curd">Usar en la calculadora</a></td>
+        </tr>
+        <tr id="food-dumplings-potato" data-food="dumplings-potato" data-cat="bakery" data-gi="mid">
+          <td class="food-table__product" data-label="Producto" data-cat-label="Pan y bollería">Vareniki de patata<span class="food-table__piece"> — 1 ud ≈ 0,6 UP (25 g)</span></td>
+          <td data-label="Cantidad por 1 UP" data-amount-cell>42,9 g</td>
+          <td data-label="Carb. / 100 g">28 g</td>
+          <td data-label="IG"><span class="gi-badge gi-badge--mid" title="65 · medio" aria-label="65 · medio">65</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=dumplings-potato">Usar en la calculadora</a></td>
+        </tr>
+        <tr id="food-dumplings-cherry" data-food="dumplings-cherry" data-cat="bakery" data-gi="mid">
+          <td class="food-table__product" data-label="Producto" data-cat-label="Pan y bollería">Vareniki de cereza<span class="food-table__piece"> — 1 ud ≈ 0,6 UP (25 g)</span></td>
+          <td data-label="Cantidad por 1 UP" data-amount-cell>38,7 g</td>
+          <td data-label="Carb. / 100 g">31 g</td>
+          <td data-label="IG"><span class="gi-badge gi-badge--mid" title="60 · medio" aria-label="60 · medio">60</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=dumplings-cherry">Usar en la calculadora</a></td>
         </tr>
         <tr id="food-pelmeni" data-food="pelmeni" data-cat="bakery" data-gi="low">
           <td class="food-table__product" data-label="Producto" data-cat-label="Pan y bollería"><a class="food-table__link" href="https://breadunits.top/es/alimentos/pelmeni/">Pelmeni (empanadillas)</a><span class="food-table__piece"> — 1 ud ≈ 0,2 UP (13 g)</span></td>
@@ -253,6 +282,13 @@
           <td data-label="IG"><span class="gi-badge gi-badge--low" title="50 · bajo" aria-label="50 · bajo">50</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=buckwheat-dry">Usar en la calculadora</a></td>
         </tr>
+        <tr id="food-buckwheat-cooked" data-food="buckwheat-cooked" data-cat="cereals" data-gi="low">
+          <td class="food-table__product" data-label="Producto" data-cat-label="Cereales">Trigo sarraceno (cocido)</td>
+          <td data-label="Cantidad por 1 UP" data-amount-cell>60,0 g</td>
+          <td data-label="Carb. / 100 g">20 g</td>
+          <td data-label="IG"><span class="gi-badge gi-badge--low" title="50 · bajo" aria-label="50 · bajo">50</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=buckwheat-cooked">Usar en la calculadora</a></td>
+        </tr>
         <tr id="food-rice-dry" data-food="rice-dry" data-cat="cereals" data-gi="high">
           <td class="food-table__product" data-label="Producto" data-cat-label="Cereales"><a class="food-table__link" href="https://breadunits.top/es/alimentos/arroz/">Arroz (seco)</a></td>
           <td data-label="Cantidad por 1 UP" data-amount-cell>16,2 g</td>
@@ -274,6 +310,13 @@
           <td data-label="IG"><span class="gi-badge gi-badge--low" title="55 · bajo" aria-label="55 · bajo">55</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=oatmeal-dry">Usar en la calculadora</a></td>
         </tr>
+        <tr id="food-oatmeal-cooked" data-food="oatmeal-cooked" data-cat="cereals" data-gi="low">
+          <td class="food-table__product" data-label="Producto" data-cat-label="Cereales">Avena (cocida)</td>
+          <td data-label="Cantidad por 1 UP" data-amount-cell>85,7 g</td>
+          <td data-label="Carb. / 100 g">14 g</td>
+          <td data-label="IG"><span class="gi-badge gi-badge--low" title="55 · bajo" aria-label="55 · bajo">55</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=oatmeal-cooked">Usar en la calculadora</a></td>
+        </tr>
         <tr id="food-semolina-dry" data-food="semolina-dry" data-cat="cereals" data-gi="mid">
           <td class="food-table__product" data-label="Producto" data-cat-label="Cereales">Sémola (seca)</td>
           <td data-label="Cantidad por 1 UP" data-amount-cell>17,1 g</td>
@@ -288,12 +331,40 @@
           <td data-label="IG"><span class="gi-badge gi-badge--high" title="70 · alto" aria-label="70 · alto">70</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=millet-dry">Usar en la calculadora</a></td>
         </tr>
+        <tr id="food-millet-cooked" data-food="millet-cooked" data-cat="cereals" data-gi="high">
+          <td class="food-table__product" data-label="Producto" data-cat-label="Cereales">Gachas de mijo (cocidas)</td>
+          <td data-label="Cantidad por 1 UP" data-amount-cell>70,6 g</td>
+          <td data-label="Carb. / 100 g">17 g</td>
+          <td data-label="IG"><span class="gi-badge gi-badge--high" title="70 · alto" aria-label="70 · alto">70</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=millet-cooked">Usar en la calculadora</a></td>
+        </tr>
         <tr id="food-barley-dry" data-food="barley-dry" data-cat="cereals" data-gi="low">
           <td class="food-table__product" data-label="Producto" data-cat-label="Cereales"><a class="food-table__link" href="https://breadunits.top/es/alimentos/cebada-perlada/">Cebada perlada (seca)</a></td>
           <td data-label="Cantidad por 1 UP" data-amount-cell>17,9 g</td>
           <td data-label="Carb. / 100 g">67 g</td>
           <td data-label="IG"><span class="gi-badge gi-badge--low" title="28 · bajo" aria-label="28 · bajo">28</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=barley-dry">Usar en la calculadora</a></td>
+        </tr>
+        <tr id="food-barley-cooked" data-food="barley-cooked" data-cat="cereals" data-gi="low">
+          <td class="food-table__product" data-label="Producto" data-cat-label="Cereales">Cebada perlada (cocida)</td>
+          <td data-label="Cantidad por 1 UP" data-amount-cell>54,5 g</td>
+          <td data-label="Carb. / 100 g">22 g</td>
+          <td data-label="IG"><span class="gi-badge gi-badge--low" title="28 · bajo" aria-label="28 · bajo">28</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=barley-cooked">Usar en la calculadora</a></td>
+        </tr>
+        <tr id="food-bulgur-cooked" data-food="bulgur-cooked" data-cat="cereals" data-gi="low">
+          <td class="food-table__product" data-label="Producto" data-cat-label="Cereales">Bulgur (cocido)</td>
+          <td data-label="Cantidad por 1 UP" data-amount-cell>63,2 g</td>
+          <td data-label="Carb. / 100 g">19 g</td>
+          <td data-label="IG"><span class="gi-badge gi-badge--low" title="48 · bajo" aria-label="48 · bajo">48</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=bulgur-cooked">Usar en la calculadora</a></td>
+        </tr>
+        <tr id="food-quinoa-cooked" data-food="quinoa-cooked" data-cat="cereals" data-gi="low">
+          <td class="food-table__product" data-label="Producto" data-cat-label="Cereales">Quinoa (cocida)</td>
+          <td data-label="Cantidad por 1 UP" data-amount-cell>57,1 g</td>
+          <td data-label="Carb. / 100 g">21 g</td>
+          <td data-label="IG"><span class="gi-badge gi-badge--low" title="53 · bajo" aria-label="53 · bajo">53</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=quinoa-cooked">Usar en la calculadora</a></td>
         </tr>
         <tr id="food-porridge-cooked" data-food="porridge-cooked" data-cat="cereals" data-gi="mid">
           <td class="food-table__product" data-label="Producto" data-cat-label="Cereales">Gachas (cocidas)</td>
@@ -407,6 +478,13 @@
           <td data-label="IG"><span class="gi-badge gi-badge--mid" title="56 · medio" aria-label="56 · medio">56</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=potato-chips">Usar en la calculadora</a></td>
         </tr>
+        <tr id="food-sweet-potato" data-food="sweet-potato" data-cat="pasta" data-gi="low">
+          <td class="food-table__product" data-label="Producto" data-cat-label="Pasta y patatas">Batata / Boniato<span class="food-table__piece"> — 1 ud ≈ 2,2 UP (130 g)</span></td>
+          <td data-label="Cantidad por 1 UP" data-amount-cell>60,0 g</td>
+          <td data-label="Carb. / 100 g">20 g</td>
+          <td data-label="IG"><span class="gi-badge gi-badge--low" title="54 · bajo" aria-label="54 · bajo">54</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=sweet-potato">Usar en la calculadora</a></td>
+        </tr>
         <tr id="food-carrot" data-food="carrot" data-cat="veggies" data-gi="low">
           <td class="food-table__product" data-label="Producto" data-cat-label="Verduras">Zanahoria<span class="food-table__piece"> — 1 ud ≈ 0,4 UP (75 g)</span></td>
           <td data-label="Cantidad por 1 UP" data-amount-cell>171,4 g</td>
@@ -505,6 +583,13 @@
           <td data-label="IG"><span class="gi-badge gi-badge--na">sin datos</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=spinach">Usar en la calculadora</a></td>
         </tr>
+        <tr id="food-broccoli" data-food="broccoli" data-cat="veggies" data-gi="na">
+          <td class="food-table__product" data-label="Producto" data-cat-label="Verduras">Brócoli</td>
+          <td data-label="Cantidad por 1 UP" data-amount-cell>300,0 g</td>
+          <td data-label="Carb. / 100 g">4 g</td>
+          <td data-label="IG"><span class="gi-badge gi-badge--na">sin datos</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=broccoli">Usar en la calculadora</a></td>
+        </tr>
         <tr id="food-green-peas" data-food="green-peas" data-cat="legumes" data-gi="low">
           <td class="food-table__product" data-label="Producto" data-cat-label="Legumbres">Guisantes verdes</td>
           <td data-label="Cantidad por 1 UP" data-amount-cell>92,3 g</td>
@@ -546,6 +631,13 @@
           <td data-label="Carb. / 100 g">57 g</td>
           <td data-label="IG"><span class="gi-badge gi-badge--low" title="30 · bajo" aria-label="30 · bajo">30</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=chickpeas-dry">Usar en la calculadora</a></td>
+        </tr>
+        <tr id="food-chickpeas-boiled" data-food="chickpeas-boiled" data-cat="legumes" data-gi="low">
+          <td class="food-table__product" data-label="Producto" data-cat-label="Legumbres">Garbanzos (cocidos)</td>
+          <td data-label="Cantidad por 1 UP" data-amount-cell>44,4 g</td>
+          <td data-label="Carb. / 100 g">27 g</td>
+          <td data-label="IG"><span class="gi-badge gi-badge--low" title="28 · bajo" aria-label="28 · bajo">28</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=chickpeas-boiled">Usar en la calculadora</a></td>
         </tr>
         <tr id="food-soybeans-dry" data-food="soybeans-dry" data-cat="legumes" data-gi="low">
           <td class="food-table__product" data-label="Producto" data-cat-label="Legumbres">Soja (seca)</td>
@@ -1023,6 +1115,20 @@
           <td data-label="IG"><span class="gi-badge gi-badge--mid" title="60 · medio" aria-label="60 · medio">60</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=ice-cream">Usar en la calculadora</a></td>
         </tr>
+        <tr id="food-greek-yogurt" data-food="greek-yogurt" data-cat="dairy" data-gi="low">
+          <td class="food-table__product" data-label="Producto" data-cat-label="Lácteos">Yogur griego<span class="food-table__piece"> — 1 ud ≈ 0,5 UP (150 g)</span></td>
+          <td data-label="Cantidad por 1 UP" data-amount-cell>300,0 g</td>
+          <td data-label="Carb. / 100 g">4 g</td>
+          <td data-label="IG"><span class="gi-badge gi-badge--low" title="30 · bajo" aria-label="30 · bajo">30</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=greek-yogurt">Usar en la calculadora</a></td>
+        </tr>
+        <tr id="food-oat-milk" data-food="oat-milk" data-cat="dairy" data-gi="mid">
+          <td class="food-table__product" data-label="Producto" data-cat-label="Lácteos">Bebida de avena<span class="food-table__piece"> — 1 ud ≈ 1,2 UP (200 g)</span></td>
+          <td data-label="Cantidad por 1 UP" data-amount-cell>171,4 ml</td>
+          <td data-label="Carb. / 100 ml">7 g / 100 ml</td>
+          <td data-label="IG"><span class="gi-badge gi-badge--mid" title="60 · medio" aria-label="60 · medio">60</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=oat-milk">Usar en la calculadora</a></td>
+        </tr>
         <tr id="food-walnuts" data-food="walnuts" data-cat="nuts" data-gi="low">
           <td class="food-table__product" data-label="Producto" data-cat-label="Frutos secos">Nueces</td>
           <td data-label="Cantidad por 1 UP" data-amount-cell>109,1 g</td>
@@ -1128,6 +1234,55 @@
           <td data-label="IG"><span class="gi-badge gi-badge--low" title="55 · bajo" aria-label="55 · bajo">55</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=cake-slice">Usar en la calculadora</a></td>
         </tr>
+        <tr id="food-borscht" data-food="borscht" data-cat="fastfood" data-gi="low">
+          <td class="food-table__product" data-label="Producto" data-cat-label="Platos preparados y comida rápida">Borsch<span class="food-table__piece"> — 1 ud ≈ 1,5 UP (300 g)</span></td>
+          <td data-label="Cantidad por 1 UP" data-amount-cell>200,0 g</td>
+          <td data-label="Carb. / 100 g">6 g</td>
+          <td data-label="IG"><span class="gi-badge gi-badge--low" title="45 · bajo" aria-label="45 · bajo">45</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=borscht">Usar en la calculadora</a></td>
+        </tr>
+        <tr id="food-chicken-soup" data-food="chicken-soup" data-cat="fastfood" data-gi="low">
+          <td class="food-table__product" data-label="Producto" data-cat-label="Platos preparados y comida rápida">Sopa de pollo con fideos<span class="food-table__piece"> — 1 ud ≈ 1,3 UP (300 g)</span></td>
+          <td data-label="Cantidad por 1 UP" data-amount-cell>240,0 g</td>
+          <td data-label="Carb. / 100 g">5 g</td>
+          <td data-label="IG"><span class="gi-badge gi-badge--low" title="50 · bajo" aria-label="50 · bajo">50</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=chicken-soup">Usar en la calculadora</a></td>
+        </tr>
+        <tr id="food-holubtsi" data-food="holubtsi" data-cat="fastfood" data-gi="low">
+          <td class="food-table__product" data-label="Producto" data-cat-label="Platos preparados y comida rápida">Rollos de col rellenos<span class="food-table__piece"> — 1 ud ≈ 0,9 UP (120 g)</span></td>
+          <td data-label="Cantidad por 1 UP" data-amount-cell>133,3 g</td>
+          <td data-label="Carb. / 100 g">9 g</td>
+          <td data-label="IG"><span class="gi-badge gi-badge--low" title="50 · bajo" aria-label="50 · bajo">50</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=holubtsi">Usar en la calculadora</a></td>
+        </tr>
+        <tr id="food-plov" data-food="plov" data-cat="fastfood" data-gi="mid">
+          <td class="food-table__product" data-label="Producto" data-cat-label="Platos preparados y comida rápida">Plov (arroz con carne)<span class="food-table__piece"> — 1 ud ≈ 4,6 UP (250 g)</span></td>
+          <td data-label="Cantidad por 1 UP" data-amount-cell>54,5 g</td>
+          <td data-label="Carb. / 100 g">22 g</td>
+          <td data-label="IG"><span class="gi-badge gi-badge--mid" title="65 · medio" aria-label="65 · medio">65</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=plov">Usar en la calculadora</a></td>
+        </tr>
+        <tr id="food-olivier-salad" data-food="olivier-salad" data-cat="fastfood" data-gi="low">
+          <td class="food-table__product" data-label="Producto" data-cat-label="Platos preparados y comida rápida">Ensaladilla rusa (Olivier)<span class="food-table__piece"> — 1 ud ≈ 1,0 UP (150 g)</span></td>
+          <td data-label="Cantidad por 1 UP" data-amount-cell>150,0 g</td>
+          <td data-label="Carb. / 100 g">8 g</td>
+          <td data-label="IG"><span class="gi-badge gi-badge--low" title="55 · bajo" aria-label="55 · bajo">55</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=olivier-salad">Usar en la calculadora</a></td>
+        </tr>
+        <tr id="food-shawarma" data-food="shawarma" data-cat="fastfood" data-gi="mid">
+          <td class="food-table__product" data-label="Producto" data-cat-label="Platos preparados y comida rápida">Shawarma de pollo<span class="food-table__piece"> — 1 ud ≈ 5,3 UP (320 g)</span></td>
+          <td data-label="Cantidad por 1 UP" data-amount-cell>60,0 g</td>
+          <td data-label="Carb. / 100 g">20 g</td>
+          <td data-label="IG"><span class="gi-badge gi-badge--mid" title="58 · medio" aria-label="58 · medio">58</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=shawarma">Usar en la calculadora</a></td>
+        </tr>
+        <tr id="food-sushi-rolls" data-food="sushi-rolls" data-cat="fastfood" data-gi="low">
+          <td class="food-table__product" data-label="Producto" data-cat-label="Platos preparados y comida rápida">Rollos de sushi<span class="food-table__piece"> — 1 ud ≈ 4,2 UP (180 g)</span></td>
+          <td data-label="Cantidad por 1 UP" data-amount-cell>42,9 g</td>
+          <td data-label="Carb. / 100 g">28 g</td>
+          <td data-label="IG"><span class="gi-badge gi-badge--low" title="55 · bajo" aria-label="55 · bajo">55</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=sushi-rolls">Usar en la calculadora</a></td>
+        </tr>
         <tr id="food-sugar" data-food="sugar" data-cat="other" data-gi="mid">
           <td class="food-table__product" data-label="Producto" data-cat-label="Otros alimentos"><a class="food-table__link" href="https://breadunits.top/es/alimentos/azucar/">Azúcar</a></td>
           <td data-label="Cantidad por 1 UP" data-amount-cell>12,0 g</td>
@@ -1176,6 +1331,13 @@
           <td data-label="Carb. / 100 g">55 g</td>
           <td data-label="IG"><span class="gi-badge gi-badge--low" title="45 · bajo" aria-label="45 · bajo">45</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=chocolate">Usar en la calculadora</a></td>
+        </tr>
+        <tr id="food-dark-chocolate" data-food="dark-chocolate" data-cat="other" data-gi="low">
+          <td class="food-table__product" data-label="Producto" data-cat-label="Otros alimentos">Chocolate negro (70%+)<span class="food-table__piece"> — 1 ud ≈ 0,6 UP (20 g)</span></td>
+          <td data-label="Cantidad por 1 UP" data-amount-cell>34,3 g</td>
+          <td data-label="Carb. / 100 g">35 g</td>
+          <td data-label="IG"><span class="gi-badge gi-badge--low" title="25 · bajo" aria-label="25 · bajo">25</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/es/#food=dark-chocolate">Usar en la calculadora</a></td>
         </tr>
         <tr id="food-chocolate-candy" data-food="chocolate-candy" data-cat="other" data-gi="low">
           <td class="food-table__product" data-label="Producto" data-cat-label="Otros alimentos">Bombón de chocolate<span class="food-table__piece"> — 1 ud ≈ 0,8 UP (15 g)</span></td>
@@ -1307,11 +1469,11 @@
     <div class="faq" data-reveal>
       <details>
         <summary data-i18n="tablePage.faq1q">¿Cuántos alimentos hay en la tabla de UP?</summary>
-        <p data-i18n="tablePage.faq1a">167 alimentos en 11 categorías. Cada uno indica hidratos por 100 g y los gramos que equivalen a 1 UP (12 g de carbohidratos).</p>
+        <p data-i18n="tablePage.faq1a">190 alimentos y platos en 11 categorías. Cada uno indica hidratos por 100 g y los gramos que equivalen a 1 UP o ración (10, 12 o 15 g).</p>
       </details>
       <details>
         <summary data-i18n="tablePage.faq2q">¿Por qué aparece «sin datos» en la columna IG?</summary>
-        <p data-i18n="tablePage.faq2a">Para 12 alimentos no hay un índice glucémico fiable en nuestra base de datos; no inventamos cifras.</p>
+        <p data-i18n="tablePage.faq2a">Para 13 alimentos no hay un índice glucémico fiable en nuestra base de datos; no inventamos cifras.</p>
       </details>
       <details>
         <summary data-i18n="tablePage.faq3q">¿Puedo imprimir la tabla?</summary>

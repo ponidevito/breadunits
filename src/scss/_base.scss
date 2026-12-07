@@ -125,36 +125,16 @@ section {
   padding: clamp(2.5rem, 2rem + 2.5vw, 4.5rem) 0;
 }
 
-main {
-  counter-reset: section;
-}
-
 main > section:not(.hero) {
   border-top: 1px solid var(--line);
 }
 
 .section-head {
-  display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr);
-  column-gap: 0.5rem;
-  counter-increment: section;
   margin-bottom: clamp(1.5rem, 1rem + 2vw, 2.75rem);
 }
 
-.section-head::before {
-  content: counter(section, decimal-leading-zero);
-  grid-column: 1;
-  grid-row: 1;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--amber);
-  padding-top: 0.6rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.section-head > * {
-  grid-column: 2;
+.section-head .eyebrow {
+  margin-bottom: 0.55rem;
 }
 
 .section-head h2 {

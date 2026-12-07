@@ -5,7 +5,7 @@
     <li aria-current="page">Таблиця ХО</li>
   </ul>
   <div class="section-head">
-    <h1 id="page-title" data-i18n="tablePage.h1">Таблиця хлібних одиниць: 167 продуктів</h1>
+    <h1 id="page-title" data-i18n="tablePage.h1">Таблиця хлібних одиниць: 190 продуктів</h1>
     <p data-i18n="tablePage.lead">Повний довідник: скільки грамів продукту містить 1 ХО (12 г вуглеводів), вуглеводи на 100 г і глікемічний індекс. Користуйтеся пошуком і фільтрами або роздрукуйте таблицю.</p>
     <div class="table-hero__actions">
       <button class="btn print-button" id="table-print" type="button" data-i18n="tablePage.print">Роздрукувати таблицю</button>
@@ -17,7 +17,7 @@
 <section id="food-table" class="container" data-table-full aria-labelledby="table-title">
   <div class="section-head" data-reveal>
     <h2 id="table-title" data-i18n="table.h2">Таблиця хлібних одиниць</h2>
-    <p data-i18n="table.lead">Усі 167 продуктів: скільки грамів або мл містить 1 ХО (12 г вуглеводів), вуглеводи на 100 г (напої — на 100 мл) і ГІ.</p>
+    <p data-i18n="table.lead">Усі 190 продуктів і страв: скільки грамів або мл містить 1 ХО (12 г вуглеводів), вуглеводи на 100 г (напої — на 100 мл) і ГІ.</p>
     <p class="table-note" data-i18n="table.note">Значення в таблиці — приблизні довідкові цифри й можуть відрізнятися залежно від сорту та способу приготування продукту.</p>
     <p class="table-note" data-i18n="table.gi.note">Колонка «ГІ» — приблизний глікемічний індекс: низький ≤ 55, середній 56–69, високий ≥ 70. «немає даних» означає, що достовірне значення в базі відсутнє.</p>
   </div>
@@ -38,6 +38,7 @@
       <div class="table-norm__group" role="group" data-i18n-attr="aria-label:calc.norm.aria" aria-label="1 ХО = грами вуглеводів">
         <button type="button" class="chip" data-set-norm="10" aria-pressed="false" data-i18n="calc.norm.10">10 г</button>
         <button type="button" class="chip is-active" data-set-norm="12" aria-pressed="true" data-i18n="calc.norm.12">12 г</button>
+        <button type="button" class="chip" data-set-norm="15" aria-pressed="false" data-i18n="calc.norm.15">15 г</button>
       </div>
     </div>
     <div class="table-filter" role="group" data-i18n-attr="aria-label:table.filter.label" aria-label="Фільтр за категорією"></div>
@@ -63,6 +64,13 @@
           <td data-label="Вуглеводи / 100 г">49 г</td>
           <td data-label="ГІ"><span class="gi-badge gi-badge--high" title="75 · високий" aria-label="75 · високий">75</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=white-bread">У калькулятор</a></td>
+        </tr>
+        <tr id="food-wholegrain-bread" data-food="wholegrain-bread" data-cat="bakery" data-gi="low">
+          <td class="food-table__product" data-label="Продукт" data-cat-label="Хліб і випічка">Цільнозерновий хліб<span class="food-table__piece"> — 1 шт ≈ 1,4 ХО (40 г)</span></td>
+          <td data-label="Кількість на 1 ХО" data-amount-cell>29,3 г</td>
+          <td data-label="Вуглеводи / 100 г">41 г</td>
+          <td data-label="ГІ"><span class="gi-badge gi-badge--low" title="51 · низький" aria-label="51 · низький">51</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=wholegrain-bread">У калькулятор</a></td>
         </tr>
         <tr id="food-rye-bread" data-food="rye-bread" data-cat="bakery" data-gi="mid">
           <td class="food-table__product" data-label="Продукт" data-cat-label="Хліб і випічка"><a class="food-table__link" href="https://breadunits.top/produkty/zhytnii-khlib/">Житній хліб</a></td>
@@ -127,6 +135,13 @@
           <td data-label="ГІ"><span class="gi-badge gi-badge--mid" title="68 · середній" aria-label="68 · середній">68</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=lavash">У калькулятор</a></td>
         </tr>
+        <tr id="food-tortilla" data-food="tortilla" data-cat="bakery" data-gi="low">
+          <td class="food-table__product" data-label="Продукт" data-cat-label="Хліб і випічка">Тортилья пшенична<span class="food-table__piece"> — 1 шт ≈ 2,4 ХО (60 г)</span></td>
+          <td data-label="Кількість на 1 ХО" data-amount-cell>25,0 г</td>
+          <td data-label="Вуглеводи / 100 г">48 г</td>
+          <td data-label="ГІ"><span class="gi-badge gi-badge--low" title="55 · низький" aria-label="55 · низький">55</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=tortilla">У калькулятор</a></td>
+        </tr>
         <tr id="food-wheat-flour" data-food="wheat-flour" data-cat="bakery" data-gi="high">
           <td class="food-table__product" data-label="Продукт" data-cat-label="Хліб і випічка">Борошно пшеничне</td>
           <td data-label="Кількість на 1 ХО" data-amount-cell>16,4 г</td>
@@ -175,6 +190,20 @@
           <td data-label="Вуглеводи / 100 г">19 г</td>
           <td data-label="ГІ"><span class="gi-badge gi-badge--low" title="55 · низький" aria-label="55 · низький">55</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=dumplings-curd">У калькулятор</a></td>
+        </tr>
+        <tr id="food-dumplings-potato" data-food="dumplings-potato" data-cat="bakery" data-gi="mid">
+          <td class="food-table__product" data-label="Продукт" data-cat-label="Хліб і випічка">Вареники з картоплею<span class="food-table__piece"> — 1 шт ≈ 0,6 ХО (25 г)</span></td>
+          <td data-label="Кількість на 1 ХО" data-amount-cell>42,9 г</td>
+          <td data-label="Вуглеводи / 100 г">28 г</td>
+          <td data-label="ГІ"><span class="gi-badge gi-badge--mid" title="65 · середній" aria-label="65 · середній">65</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=dumplings-potato">У калькулятор</a></td>
+        </tr>
+        <tr id="food-dumplings-cherry" data-food="dumplings-cherry" data-cat="bakery" data-gi="mid">
+          <td class="food-table__product" data-label="Продукт" data-cat-label="Хліб і випічка">Вареники з вишнею<span class="food-table__piece"> — 1 шт ≈ 0,6 ХО (25 г)</span></td>
+          <td data-label="Кількість на 1 ХО" data-amount-cell>38,7 г</td>
+          <td data-label="Вуглеводи / 100 г">31 г</td>
+          <td data-label="ГІ"><span class="gi-badge gi-badge--mid" title="60 · середній" aria-label="60 · середній">60</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=dumplings-cherry">У калькулятор</a></td>
         </tr>
         <tr id="food-pelmeni" data-food="pelmeni" data-cat="bakery" data-gi="low">
           <td class="food-table__product" data-label="Продукт" data-cat-label="Хліб і випічка"><a class="food-table__link" href="https://breadunits.top/produkty/pelmeni/">Пельмені</a><span class="food-table__piece"> — 1 шт ≈ 0,2 ХО (13 г)</span></td>
@@ -253,6 +282,13 @@
           <td data-label="ГІ"><span class="gi-badge gi-badge--low" title="50 · низький" aria-label="50 · низький">50</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=buckwheat-dry">У калькулятор</a></td>
         </tr>
+        <tr id="food-buckwheat-cooked" data-food="buckwheat-cooked" data-cat="cereals" data-gi="low">
+          <td class="food-table__product" data-label="Продукт" data-cat-label="Крупи">Гречка відварена</td>
+          <td data-label="Кількість на 1 ХО" data-amount-cell>60,0 г</td>
+          <td data-label="Вуглеводи / 100 г">20 г</td>
+          <td data-label="ГІ"><span class="gi-badge gi-badge--low" title="50 · низький" aria-label="50 · низький">50</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=buckwheat-cooked">У калькулятор</a></td>
+        </tr>
         <tr id="food-rice-dry" data-food="rice-dry" data-cat="cereals" data-gi="high">
           <td class="food-table__product" data-label="Продукт" data-cat-label="Крупи"><a class="food-table__link" href="https://breadunits.top/produkty/rys/">Рис (сухою вагою)</a></td>
           <td data-label="Кількість на 1 ХО" data-amount-cell>16,2 г</td>
@@ -274,6 +310,13 @@
           <td data-label="ГІ"><span class="gi-badge gi-badge--low" title="55 · низький" aria-label="55 · низький">55</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=oatmeal-dry">У калькулятор</a></td>
         </tr>
+        <tr id="food-oatmeal-cooked" data-food="oatmeal-cooked" data-cat="cereals" data-gi="low">
+          <td class="food-table__product" data-label="Продукт" data-cat-label="Крупи">Вівсяна каша (варена)</td>
+          <td data-label="Кількість на 1 ХО" data-amount-cell>85,7 г</td>
+          <td data-label="Вуглеводи / 100 г">14 г</td>
+          <td data-label="ГІ"><span class="gi-badge gi-badge--low" title="55 · низький" aria-label="55 · низький">55</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=oatmeal-cooked">У калькулятор</a></td>
+        </tr>
         <tr id="food-semolina-dry" data-food="semolina-dry" data-cat="cereals" data-gi="mid">
           <td class="food-table__product" data-label="Продукт" data-cat-label="Крупи">Манка (сухою вагою)</td>
           <td data-label="Кількість на 1 ХО" data-amount-cell>17,1 г</td>
@@ -288,12 +331,40 @@
           <td data-label="ГІ"><span class="gi-badge gi-badge--high" title="70 · високий" aria-label="70 · високий">70</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=millet-dry">У калькулятор</a></td>
         </tr>
+        <tr id="food-millet-cooked" data-food="millet-cooked" data-cat="cereals" data-gi="high">
+          <td class="food-table__product" data-label="Продукт" data-cat-label="Крупи">Пшоняна каша (варена)</td>
+          <td data-label="Кількість на 1 ХО" data-amount-cell>70,6 г</td>
+          <td data-label="Вуглеводи / 100 г">17 г</td>
+          <td data-label="ГІ"><span class="gi-badge gi-badge--high" title="70 · високий" aria-label="70 · високий">70</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=millet-cooked">У калькулятор</a></td>
+        </tr>
         <tr id="food-barley-dry" data-food="barley-dry" data-cat="cereals" data-gi="low">
           <td class="food-table__product" data-label="Продукт" data-cat-label="Крупи"><a class="food-table__link" href="https://breadunits.top/produkty/perlivka/">Перловка (сухою вагою)</a></td>
           <td data-label="Кількість на 1 ХО" data-amount-cell>17,9 г</td>
           <td data-label="Вуглеводи / 100 г">67 г</td>
           <td data-label="ГІ"><span class="gi-badge gi-badge--low" title="28 · низький" aria-label="28 · низький">28</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=barley-dry">У калькулятор</a></td>
+        </tr>
+        <tr id="food-barley-cooked" data-food="barley-cooked" data-cat="cereals" data-gi="low">
+          <td class="food-table__product" data-label="Продукт" data-cat-label="Крупи">Перлова каша (варена)</td>
+          <td data-label="Кількість на 1 ХО" data-amount-cell>54,5 г</td>
+          <td data-label="Вуглеводи / 100 г">22 г</td>
+          <td data-label="ГІ"><span class="gi-badge gi-badge--low" title="28 · низький" aria-label="28 · низький">28</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=barley-cooked">У калькулятор</a></td>
+        </tr>
+        <tr id="food-bulgur-cooked" data-food="bulgur-cooked" data-cat="cereals" data-gi="low">
+          <td class="food-table__product" data-label="Продукт" data-cat-label="Крупи">Булгур відварений</td>
+          <td data-label="Кількість на 1 ХО" data-amount-cell>63,2 г</td>
+          <td data-label="Вуглеводи / 100 г">19 г</td>
+          <td data-label="ГІ"><span class="gi-badge gi-badge--low" title="48 · низький" aria-label="48 · низький">48</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=bulgur-cooked">У калькулятор</a></td>
+        </tr>
+        <tr id="food-quinoa-cooked" data-food="quinoa-cooked" data-cat="cereals" data-gi="low">
+          <td class="food-table__product" data-label="Продукт" data-cat-label="Крупи">Кіноа відварена</td>
+          <td data-label="Кількість на 1 ХО" data-amount-cell>57,1 г</td>
+          <td data-label="Вуглеводи / 100 г">21 г</td>
+          <td data-label="ГІ"><span class="gi-badge gi-badge--low" title="53 · низький" aria-label="53 · низький">53</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=quinoa-cooked">У калькулятор</a></td>
         </tr>
         <tr id="food-porridge-cooked" data-food="porridge-cooked" data-cat="cereals" data-gi="mid">
           <td class="food-table__product" data-label="Продукт" data-cat-label="Крупи">Каша (варена)</td>
@@ -407,6 +478,13 @@
           <td data-label="ГІ"><span class="gi-badge gi-badge--mid" title="56 · середній" aria-label="56 · середній">56</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=potato-chips">У калькулятор</a></td>
         </tr>
+        <tr id="food-sweet-potato" data-food="sweet-potato" data-cat="pasta" data-gi="low">
+          <td class="food-table__product" data-label="Продукт" data-cat-label="Паста й картопля">Батат запечений<span class="food-table__piece"> — 1 шт ≈ 2,2 ХО (130 г)</span></td>
+          <td data-label="Кількість на 1 ХО" data-amount-cell>60,0 г</td>
+          <td data-label="Вуглеводи / 100 г">20 г</td>
+          <td data-label="ГІ"><span class="gi-badge gi-badge--low" title="54 · низький" aria-label="54 · низький">54</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=sweet-potato">У калькулятор</a></td>
+        </tr>
         <tr id="food-carrot" data-food="carrot" data-cat="veggies" data-gi="low">
           <td class="food-table__product" data-label="Продукт" data-cat-label="Овочі">Морква<span class="food-table__piece"> — 1 шт ≈ 0,4 ХО (75 г)</span></td>
           <td data-label="Кількість на 1 ХО" data-amount-cell>171,4 г</td>
@@ -505,6 +583,13 @@
           <td data-label="ГІ"><span class="gi-badge gi-badge--na">немає даних</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=spinach">У калькулятор</a></td>
         </tr>
+        <tr id="food-broccoli" data-food="broccoli" data-cat="veggies" data-gi="na">
+          <td class="food-table__product" data-label="Продукт" data-cat-label="Овочі">Броколі</td>
+          <td data-label="Кількість на 1 ХО" data-amount-cell>300,0 г</td>
+          <td data-label="Вуглеводи / 100 г">4 г</td>
+          <td data-label="ГІ"><span class="gi-badge gi-badge--na">немає даних</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=broccoli">У калькулятор</a></td>
+        </tr>
         <tr id="food-green-peas" data-food="green-peas" data-cat="legumes" data-gi="low">
           <td class="food-table__product" data-label="Продукт" data-cat-label="Бобові">Горошок зелений</td>
           <td data-label="Кількість на 1 ХО" data-amount-cell>92,3 г</td>
@@ -546,6 +631,13 @@
           <td data-label="Вуглеводи / 100 г">57 г</td>
           <td data-label="ГІ"><span class="gi-badge gi-badge--low" title="30 · низький" aria-label="30 · низький">30</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=chickpeas-dry">У калькулятор</a></td>
+        </tr>
+        <tr id="food-chickpeas-boiled" data-food="chickpeas-boiled" data-cat="legumes" data-gi="low">
+          <td class="food-table__product" data-label="Продукт" data-cat-label="Бобові">Нут відварений</td>
+          <td data-label="Кількість на 1 ХО" data-amount-cell>44,4 г</td>
+          <td data-label="Вуглеводи / 100 г">27 г</td>
+          <td data-label="ГІ"><span class="gi-badge gi-badge--low" title="28 · низький" aria-label="28 · низький">28</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=chickpeas-boiled">У калькулятор</a></td>
         </tr>
         <tr id="food-soybeans-dry" data-food="soybeans-dry" data-cat="legumes" data-gi="low">
           <td class="food-table__product" data-label="Продукт" data-cat-label="Бобові">Соя (сухою вагою)</td>
@@ -1023,6 +1115,20 @@
           <td data-label="ГІ"><span class="gi-badge gi-badge--mid" title="60 · середній" aria-label="60 · середній">60</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=ice-cream">У калькулятор</a></td>
         </tr>
+        <tr id="food-greek-yogurt" data-food="greek-yogurt" data-cat="dairy" data-gi="low">
+          <td class="food-table__product" data-label="Продукт" data-cat-label="Молочні продукти">Грецький йогурт<span class="food-table__piece"> — 1 шт ≈ 0,5 ХО (150 г)</span></td>
+          <td data-label="Кількість на 1 ХО" data-amount-cell>300,0 г</td>
+          <td data-label="Вуглеводи / 100 г">4 г</td>
+          <td data-label="ГІ"><span class="gi-badge gi-badge--low" title="30 · низький" aria-label="30 · низький">30</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=greek-yogurt">У калькулятор</a></td>
+        </tr>
+        <tr id="food-oat-milk" data-food="oat-milk" data-cat="dairy" data-gi="mid">
+          <td class="food-table__product" data-label="Продукт" data-cat-label="Молочні продукти">Вівсяне молоко<span class="food-table__piece"> — 1 шт ≈ 1,2 ХО (200 г)</span></td>
+          <td data-label="Кількість на 1 ХО" data-amount-cell>171,4 мл</td>
+          <td data-label="Вуглеводи / 100 мл">7 г / 100 мл</td>
+          <td data-label="ГІ"><span class="gi-badge gi-badge--mid" title="60 · середній" aria-label="60 · середній">60</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=oat-milk">У калькулятор</a></td>
+        </tr>
         <tr id="food-walnuts" data-food="walnuts" data-cat="nuts" data-gi="low">
           <td class="food-table__product" data-label="Продукт" data-cat-label="Горіхи">Волоські горіхи</td>
           <td data-label="Кількість на 1 ХО" data-amount-cell>109,1 г</td>
@@ -1128,6 +1234,55 @@
           <td data-label="ГІ"><span class="gi-badge gi-badge--low" title="55 · низький" aria-label="55 · низький">55</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=cake-slice">У калькулятор</a></td>
         </tr>
+        <tr id="food-borscht" data-food="borscht" data-cat="fastfood" data-gi="low">
+          <td class="food-table__product" data-label="Продукт" data-cat-label="Готові страви й фастфуд">Борщ український<span class="food-table__piece"> — 1 шт ≈ 1,5 ХО (300 г)</span></td>
+          <td data-label="Кількість на 1 ХО" data-amount-cell>200,0 г</td>
+          <td data-label="Вуглеводи / 100 г">6 г</td>
+          <td data-label="ГІ"><span class="gi-badge gi-badge--low" title="45 · низький" aria-label="45 · низький">45</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=borscht">У калькулятор</a></td>
+        </tr>
+        <tr id="food-chicken-soup" data-food="chicken-soup" data-cat="fastfood" data-gi="low">
+          <td class="food-table__product" data-label="Продукт" data-cat-label="Готові страви й фастфуд">Суп курячий з локшиною<span class="food-table__piece"> — 1 шт ≈ 1,3 ХО (300 г)</span></td>
+          <td data-label="Кількість на 1 ХО" data-amount-cell>240,0 г</td>
+          <td data-label="Вуглеводи / 100 г">5 г</td>
+          <td data-label="ГІ"><span class="gi-badge gi-badge--low" title="50 · низький" aria-label="50 · низький">50</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=chicken-soup">У калькулятор</a></td>
+        </tr>
+        <tr id="food-holubtsi" data-food="holubtsi" data-cat="fastfood" data-gi="low">
+          <td class="food-table__product" data-label="Продукт" data-cat-label="Готові страви й фастфуд">Голубці з м&#39;ясом і рисом<span class="food-table__piece"> — 1 шт ≈ 0,9 ХО (120 г)</span></td>
+          <td data-label="Кількість на 1 ХО" data-amount-cell>133,3 г</td>
+          <td data-label="Вуглеводи / 100 г">9 г</td>
+          <td data-label="ГІ"><span class="gi-badge gi-badge--low" title="50 · низький" aria-label="50 · низький">50</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=holubtsi">У калькулятор</a></td>
+        </tr>
+        <tr id="food-plov" data-food="plov" data-cat="fastfood" data-gi="mid">
+          <td class="food-table__product" data-label="Продукт" data-cat-label="Готові страви й фастфуд">Плов із м&#39;ясом<span class="food-table__piece"> — 1 шт ≈ 4,6 ХО (250 г)</span></td>
+          <td data-label="Кількість на 1 ХО" data-amount-cell>54,5 г</td>
+          <td data-label="Вуглеводи / 100 г">22 г</td>
+          <td data-label="ГІ"><span class="gi-badge gi-badge--mid" title="65 · середній" aria-label="65 · середній">65</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=plov">У калькулятор</a></td>
+        </tr>
+        <tr id="food-olivier-salad" data-food="olivier-salad" data-cat="fastfood" data-gi="low">
+          <td class="food-table__product" data-label="Продукт" data-cat-label="Готові страви й фастфуд">Салат Олів&#39;є<span class="food-table__piece"> — 1 шт ≈ 1,0 ХО (150 г)</span></td>
+          <td data-label="Кількість на 1 ХО" data-amount-cell>150,0 г</td>
+          <td data-label="Вуглеводи / 100 г">8 г</td>
+          <td data-label="ГІ"><span class="gi-badge gi-badge--low" title="55 · низький" aria-label="55 · низький">55</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=olivier-salad">У калькулятор</a></td>
+        </tr>
+        <tr id="food-shawarma" data-food="shawarma" data-cat="fastfood" data-gi="mid">
+          <td class="food-table__product" data-label="Продукт" data-cat-label="Готові страви й фастфуд">Шаурма з куркою<span class="food-table__piece"> — 1 шт ≈ 5,3 ХО (320 г)</span></td>
+          <td data-label="Кількість на 1 ХО" data-amount-cell>60,0 г</td>
+          <td data-label="Вуглеводи / 100 г">20 г</td>
+          <td data-label="ГІ"><span class="gi-badge gi-badge--mid" title="58 · середній" aria-label="58 · середній">58</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=shawarma">У калькулятор</a></td>
+        </tr>
+        <tr id="food-sushi-rolls" data-food="sushi-rolls" data-cat="fastfood" data-gi="low">
+          <td class="food-table__product" data-label="Продукт" data-cat-label="Готові страви й фастфуд">Суші / роли<span class="food-table__piece"> — 1 шт ≈ 4,2 ХО (180 г)</span></td>
+          <td data-label="Кількість на 1 ХО" data-amount-cell>42,9 г</td>
+          <td data-label="Вуглеводи / 100 г">28 г</td>
+          <td data-label="ГІ"><span class="gi-badge gi-badge--low" title="55 · низький" aria-label="55 · низький">55</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=sushi-rolls">У калькулятор</a></td>
+        </tr>
         <tr id="food-sugar" data-food="sugar" data-cat="other" data-gi="mid">
           <td class="food-table__product" data-label="Продукт" data-cat-label="Інші продукти"><a class="food-table__link" href="https://breadunits.top/produkty/tsukor/">Цукор</a></td>
           <td data-label="Кількість на 1 ХО" data-amount-cell>12,0 г</td>
@@ -1176,6 +1331,13 @@
           <td data-label="Вуглеводи / 100 г">55 г</td>
           <td data-label="ГІ"><span class="gi-badge gi-badge--low" title="45 · низький" aria-label="45 · низький">45</span></td>
           <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=chocolate">У калькулятор</a></td>
+        </tr>
+        <tr id="food-dark-chocolate" data-food="dark-chocolate" data-cat="other" data-gi="low">
+          <td class="food-table__product" data-label="Продукт" data-cat-label="Інші продукти">Чорний шоколад (70%+)<span class="food-table__piece"> — 1 шт ≈ 0,6 ХО (20 г)</span></td>
+          <td data-label="Кількість на 1 ХО" data-amount-cell>34,3 г</td>
+          <td data-label="Вуглеводи / 100 г">35 г</td>
+          <td data-label="ГІ"><span class="gi-badge gi-badge--low" title="25 · низький" aria-label="25 · низький">25</span></td>
+          <td class="food-table__action"><a class="link-btn" href="https://breadunits.top/#food=dark-chocolate">У калькулятор</a></td>
         </tr>
         <tr id="food-chocolate-candy" data-food="chocolate-candy" data-cat="other" data-gi="low">
           <td class="food-table__product" data-label="Продукт" data-cat-label="Інші продукти">Шоколадна цукерка<span class="food-table__piece"> — 1 шт ≈ 0,8 ХО (15 г)</span></td>
@@ -1307,11 +1469,11 @@
     <div class="faq" data-reveal>
       <details>
         <summary data-i18n="tablePage.faq1q">Скільки продуктів у таблиці ХО?</summary>
-        <p data-i18n="tablePage.faq1a">167 продуктів у 11 категоріях. Для кожного вказано вуглеводи на 100 г і кількість грамів, що відповідає 1 ХО (12 г вуглеводів).</p>
+        <p data-i18n="tablePage.faq1a">190 продуктів і готових страв у 11 категоріях. Для кожного вказано вуглеводи на 100 г і кількість грамів, що відповідає 1 ХО (10, 12 або 15 г вуглеводів).</p>
       </details>
       <details>
         <summary data-i18n="tablePage.faq2q">Чому в таблиці є «немає даних» у колонці ГІ?</summary>
-        <p data-i18n="tablePage.faq2a">Для 12 продуктів достовірне значення глікемічного індексу в нашій базі відсутнє — ми не підставляємо вигадані цифри.</p>
+        <p data-i18n="tablePage.faq2a">Для 13 продуктів достовірне значення глікемічного індексу в нашій базі відсутнє — ми не підставляємо вигадані цифри.</p>
       </details>
       <details>
         <summary data-i18n="tablePage.faq3q">Чи можна роздрукувати таблицю?</summary>
