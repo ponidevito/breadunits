@@ -686,7 +686,7 @@ module.exports = [
     },
     datePublished: "2026-12-01",
     dateModified: "2026-12-01",
-    relatedProducts: ["pizza", "pelmeni", "pancake", "big-mac", "buckwheat-dry", "rice-dry"],
+    relatedProducts: ["borscht", "dumplings-potato", "buckwheat-cooked", "plov", "holubtsi", "paella", "tortilla-espanola", "pizza", "pelmeni"],
     uk: {
       metaTitle: "Як рахувати ХО у складних стравах: борщ, супи, випічка та кафе | BreadUnits",
       metaDescription: "Покроковий метод підрахунку хлібних одиниць у домашніх стравах (борщ, запіканка, млинці, каші) та як точно оцінити ХО в ресторані чи кафе без ваг.",

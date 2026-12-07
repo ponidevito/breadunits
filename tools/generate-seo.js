@@ -11,6 +11,8 @@ const PRODUCT_COPY = Object.assign(
   require("./product-copy-1"),
   require("./product-copy-2"),
   require("./product-copy-3"),
+  require("./product-copy-4"),
+  require("./product-copy-5"),
 );
 
 const root = path.resolve(__dirname, "..");
@@ -117,6 +119,8 @@ const PRODUCT_UI = {
     statAmount: (liquid) => (liquid ? "мл напою на 1 ХО" : "г продукту на 1 ХО"),
     statPiece: "ХО в 1 шт.",
     pieceNote: (piece) => `1 шт ≈ ${piece} г`,
+    statServing: "ХО в 1 порції",
+    servingNote: (piece) => `1 порція ≈ ${piece} г`,
     dataTitle: "Дані продукту",
     colMetric: "Показник",
     colCarbs: (liquid) => (liquid ? "Вуглеводи / 100 мл" : "Вуглеводи / 100 г"),
@@ -176,6 +180,8 @@ const PRODUCT_UI = {
     statAmount: (liquid) => (liquid ? "ml of drink per 1 BU" : "g of food per 1 BU"),
     statPiece: "BU per piece",
     pieceNote: (piece) => `1 piece ≈ ${piece} g`,
+    statServing: "BU per serving",
+    servingNote: (piece) => `1 serving ≈ ${piece} g`,
     dataTitle: "Food data",
     colMetric: "Metric",
     colCarbs: (liquid) => (liquid ? "Carbs / 100 ml" : "Carbs / 100 g"),
@@ -235,6 +241,8 @@ const PRODUCT_UI = {
     statAmount: (liquid) => (liquid ? "ml de bebida por 1 UP" : "g de alimento por 1 UP"),
     statPiece: "UP por pieza",
     pieceNote: (piece) => `1 pieza ≈ ${piece} g`,
+    statServing: "UP por ración",
+    servingNote: (piece) => `1 ración ≈ ${piece} g`,
     dataTitle: "Datos del alimento",
     colMetric: "Dato",
     colCarbs: (liquid) => (liquid ? "Hidratos / 100 ml" : "Hidratos / 100 g"),
@@ -538,6 +546,7 @@ function productFacts(lang, food, copy) {
   const bu10 = fmt(food.carbs / 10, lang);
   const amount = fmt((100 * 12) / food.carbs, lang);
   const amount10 = fmt((100 * 10) / food.carbs, lang);
+  const amount15 = fmt((100 * 15) / food.carbs, lang);
   const giText = band ? `${food.gi} (${bandLabel})` : ui.giNoData;
 
   let h1;
@@ -573,6 +582,7 @@ function productFacts(lang, food, copy) {
     bu10,
     amount,
     amount10,
+    amount15,
     band,
     bandLabel,
     giText,
@@ -611,10 +621,14 @@ function validateProductCopy(lang, food, copy, faq) {
 const COMPLEX_FOOD_IDS = new Set([
   "pizza", "big-mac", "pelmeni", "pancake", "french-fries",
   "buckwheat-dry", "rice-dry", "oatmeal-dry", "barley-dry", "millet-dry", "pasta-dry",
+  "borscht", "buckwheat-cooked", "oatmeal-cooked", "rice-cooked", "pasta-cooked",
+  "dumplings-potato", "dumplings-curd", "syrnik", "plov", "holubtsi", "olivier-salad",
+  "paella", "tortilla-espanola", "gazpacho", "salmorejo", "croquetas",
+  "patatas-bravas", "lentejas-estofadas", "empanada", "churros", "arroz-con-leche",
 ]);
 const NORM_STAPLE_IDS = new Set([
   "white-bread", "rye-bread", "bagel", "sugar", "honey",
-  "banana", "grapes", "orange-juice", "potato-boiled", "corn-boiled",
+  "banana", "grapes", "orange-juice", "potato-boiled", "mashed-potato", "corn-boiled",
 ]);
 
 function selectGuidesForFood(food) {
@@ -670,11 +684,15 @@ function renderProductBody(lang, food, facts) {
     `        <tr><th scope="row">${q(ui.colCarbs(facts.liquid))}</th><td>${q(ui.carbs(food))}</td></tr>`,
     `        <tr><th scope="row">${q(ui.statAmount(facts.liquid))}</th><td>${facts.amount} ${facts.unit}</td></tr>`,
     `        <tr><th scope="row">${q(ui.normLabel)} 10 ${facts.carbGram}</th><td>${facts.amount10} ${facts.unit}</td></tr>`,
+    `        <tr><th scope="row">${q(ui.normLabel)} 15 ${facts.carbGram}</th><td>${facts.amount15} ${facts.unit}</td></tr>`,
     `        <tr><th scope="row">${q(ui.colGi)}</th><td>${q(facts.giText)}</td></tr>`,
   ];
   if (food.piece) {
+    const isServing = Boolean(PRODUCT_BY_ID[food.id] && PRODUCT_BY_ID[food.id].serving);
+    const pieceLabel = isServing ? ui.statServing : ui.statPiece;
+    const pieceNote = isServing ? ui.servingNote(food.piece) : ui.pieceNote(food.piece);
     rows.push(
-      `        <tr><th scope="row">${q(ui.statPiece)}</th><td>${fmt((food.piece * food.carbs) / 100 / 12, lang)} ${ui.unit} · ${q(ui.pieceNote(food.piece))}</td></tr>`,
+      `        <tr><th scope="row">${q(pieceLabel)}</th><td>${fmt((food.piece * food.carbs) / 100 / 12, lang)} ${ui.unit} · ${q(pieceNote)}</td></tr>`,
     );
   }
 
@@ -769,6 +787,7 @@ function renderProductBody(lang, food, facts) {
     `        <legend>${q(ui.normLabel)}</legend>`,
     `        <button type="button" class="chip" data-mini-norm="10" aria-pressed="false">10 ${facts.carbGram}</button>`,
     `        <button type="button" class="chip is-active" data-mini-norm="12" aria-pressed="true">12 ${facts.carbGram}</button>`,
+    `        <button type="button" class="chip" data-mini-norm="15" aria-pressed="false">15 ${facts.carbGram}</button>`,
     "      </fieldset>",
     "    </div>",
     '    <div class="mini-calc__result" aria-live="polite">',
@@ -839,7 +858,7 @@ function productSitemapPath(lang, product) {
 }
 
 function writeProductPages() {
-  if (PRODUCTS.length !== 30) throw new Error(`Expected 30 product pages, got ${PRODUCTS.length}`);
+  if (PRODUCTS.length < 30) throw new Error(`Expected at least 30 product pages, got ${PRODUCTS.length}`);
   const slugs = {};
 
   PRODUCTS.forEach((product) => {
@@ -1176,7 +1195,7 @@ function write(file, content) {
 
 function generateSitemap() {
   const groups = [
-    { urls: ["/", "/en/", "/es/"], lastmod: "2026-12-06", changefreq: "monthly", priority: ["1.0", "0.9", "0.9"] },
+    { urls: ["/", "/en/", "/es/"], lastmod: "2026-12-07", changefreq: "monthly", priority: ["1.0", "0.9", "0.9"] },
     { urls: ["/about/", "/en/about/", "/es/about/"], lastmod: "2026-11-22", changefreq: "yearly", priority: ["0.4", "0.4", "0.4"] },
     { urls: ["/contact/", "/en/contact/", "/es/contact/"], lastmod: "2026-11-22", changefreq: "yearly", priority: ["0.3", "0.3", "0.3"] },
     { urls: ["/privacy/", "/en/privacy/", "/es/privacy/"], lastmod: "2026-11-22", changefreq: "yearly", priority: ["0.2", "0.2", "0.2"] },
@@ -1187,7 +1206,7 @@ function generateSitemap() {
         "/en/bread-unit-table/",
         "/es/tabla-unidades-de-pan/",
       ],
-      lastmod: "2026-11-26",
+      lastmod: "2026-12-07",
       changefreq: "monthly",
       priority: ["0.8", "0.8", "0.8"],
     },
@@ -1199,7 +1218,7 @@ function generateSitemap() {
     })),
     ...PRODUCTS.map((product) => ({
       urls: ["uk", "en", "es"].map((lang) => productSitemapPath(lang, product)),
-      lastmod: PRODUCT_LAST_MOD,
+      lastmod: product.lastmod || PRODUCT_LAST_MOD,
       changefreq: "monthly",
       priority: ["0.7", "0.7", "0.7"],
     })),
@@ -1363,7 +1382,7 @@ function main() {
   writeProductPages();
   writeArticlePages();
   generateSitemap();
-  process.stdout.write(`[seo] generated 3 table pages, 90 product pages, ${ARTICLES.length * 3} article pages and sitemap.xml (${FOODS.length} foods)\n`);
+  process.stdout.write(`[seo] generated 3 table pages, ${PRODUCTS.length * 3} product pages, ${ARTICLES.length * 3} article pages and sitemap.xml (${FOODS.length} foods)\n`);
 }
 
 main();

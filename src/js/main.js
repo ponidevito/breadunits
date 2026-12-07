@@ -1776,7 +1776,8 @@
 
     $all("[data-mini-norm]", card).forEach(function (btn) {
       btn.addEventListener("click", function () {
-        norm = parseInt(btn.getAttribute("data-mini-norm"), 10) === 10 ? 10 : 12;
+        var nextNorm = parseInt(btn.getAttribute("data-mini-norm"), 10);
+        norm = (nextNorm === 10 || nextNorm === 15) ? nextNorm : 12;
         $all("[data-mini-norm]", card).forEach(function (b) {
           var active = b === btn;
           b.classList.toggle("is-active", active);
