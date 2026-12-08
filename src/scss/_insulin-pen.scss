@@ -543,7 +543,7 @@
 // ---------- Controls & Readout ----------
 .pen-controls {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   grid-template-areas:
     "readout k1 btn"
     "note note note";
@@ -561,6 +561,7 @@
   align-items: baseline;
   gap: 0.24rem;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .pen-readout__val {
@@ -587,6 +588,7 @@
   line-height: 1.25;
   color: var(--text-soft);
   font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
 }
 
 .pen-dock[data-pen-state="injected"] .pen-readout__formula {
@@ -600,7 +602,6 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 0.24rem;
-  min-width: 0;
 }
 
 .pen-k1__label {
@@ -717,27 +718,36 @@
   text-align: center;
 }
 
-// Compact mobile layout (< 540px)
-@media (max-width: 539.98px) {
+// Compact 2-row layout when horizontal dock is narrow:
+// mobile (< 580px) and 2-column hero on tablet/small desktop (920px..1119.98px)
+@media (max-width: 579.98px), (min-width: 920px) and (max-width: 1119.98px) {
   .pen-controls {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       "readout btn"
       "k1 k1"
       "note note";
-    gap: 0.55rem 0.6rem;
+    gap: 0.55rem 0.65rem;
   }
 
   .pen-k1 {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.6rem;
+    min-width: 0;
   }
 }
 
 @media (max-width: 359.98px) {
   .pen-device {
     transform: scale(0.88);
+  }
+
+  .pen-inject-btn {
+    padding: 0.46rem 0.65rem;
+    font-size: 0.73rem;
   }
 }
 
