@@ -689,6 +689,7 @@
     updateCalcFavBtn();
     renderPortionChips(null);
     clearResultUI();
+    resetPenSession();
     var focusEl = state.mode === "manual" ? $("#calc-carbs") : $("#calc-food-input");
     if (focusEl) focusEl.focus();
   }
@@ -1102,6 +1103,77 @@
   var penKnobPulseTimer = null;
   var penMode = "idle"; // "idle" | "ready" | "dialing" | "injecting" | "injected"
   var penLastInjected = 0;
+  var penSessionInjects = 0;
+  var penSessionUnits = 0;
+  var penPendingRedial = false;
+  var penSoundEnabled = true;
+  var penAudioEl = null;
+
+  function resetPenSession() {
+    penSessionInjects = 0;
+    penSessionUnits = 0;
+    penPendingRedial = false;
+  }
+
+  function openPenHypoModal(fromRedial) {
+    var modal = $("#pen-hypo-modal");
+    if (!modal) return;
+    var toast = $("#app-toast");
+    if (toast) toast.hidden = true;
+    penPendingRedial = !!fromRedial;
+    var statsEl = $("#pen-hypo-stats");
+    if (statsEl) {
+      statsEl.textContent = t("pen.hypo.stats", {
+        count: penSessionInjects,
+        total: penSessionUnits,
+        penUnit: t("pen.unit")
+      });
+    }
+    modal.hidden = false;
+    var resetBtn = $("#pen-hypo-reset");
+    if (resetBtn) resetBtn.focus();
+  }
+
+  function closePenHypoModal() {
+    var modal = $("#pen-hypo-modal");
+    if (!modal || modal.hidden) return false;
+    modal.hidden = true;
+    penPendingRedial = false;
+    return true;
+  }
+
+  function ensurePenAudio() {
+    if (!penAudioEl && typeof Audio !== "undefined") {
+      try {
+        penAudioEl = new Audio("/audio/pen-inject.mp3");
+        penAudioEl.preload = "auto";
+        penAudioEl.volume = 0.85;
+      } catch (e) {
+        penAudioEl = null;
+      }
+    }
+    return penAudioEl;
+  }
+
+  function playPenInjectSound() {
+    if (!penSoundEnabled) return;
+    var audio = ensurePenAudio();
+    if (!audio) return;
+    try {
+      audio.currentTime = 0;
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+
+  function updatePenSoundUI() {
+    var soundBtn = $("#pen-sound-btn");
+    if (!soundBtn) return;
+    soundBtn.setAttribute("aria-pressed", penSoundEnabled ? "true" : "false");
+    var label = t(penSoundEnabled ? "pen.sound.mute" : "pen.sound.unmute");
+    soundBtn.setAttribute("aria-label", label);
+    soundBtn.setAttribute("title", label);
+  }
 
   function prefersReducedMotion() {
     return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -1162,9 +1234,6 @@
 
     dock.setAttribute("data-pen-state", penMode);
 
-    var srcEl = $("#pen-source");
-    if (srcEl) srcEl.textContent = t(state.calcView === "meal" ? "calc.view.meal" : "calc.view.calc");
-
     var formulaEl = $("#pen-formula");
     if (formulaEl) {
       if (penMode === "injected" && penLastInjected > 0) {
@@ -1199,6 +1268,7 @@
         btnLabel.textContent = t("pen.inject");
       }
     }
+    updatePenSoundUI();
   }
 
   function stepPenTo(target, opts) {
@@ -1287,6 +1357,10 @@
     if (ctx.clamped <= 0) return;
 
     if (penMode === "injected") {
+      if (penSessionInjects >= 2) {
+        openPenHypoModal(true);
+        return;
+      }
       syncInsulinPen(true);
       return;
     }
@@ -1300,6 +1374,7 @@
     penLastInjected = ctx.clamped;
     penMode = "injecting";
     updatePenLabels();
+    playPenInjectSound();
 
     stepPenTo(0, {
       animate: true,
@@ -1311,8 +1386,19 @@
           void drop.offsetWidth;
           drop.classList.add("is-falling");
         }
+        penSessionInjects += 1;
+        penSessionUnits += penLastInjected;
         penMode = "injected";
         updatePenLabels();
+        if (penSessionInjects === 2) {
+          showToast(t("pen.warn.toast", {
+            count: penSessionInjects,
+            total: penSessionUnits,
+            penUnit: t("pen.unit")
+          }), true);
+        } else if (penSessionInjects >= 3) {
+          openPenHypoModal(false);
+        }
       }
     });
   }
@@ -1333,7 +1419,19 @@
 
     var savedK1 = parseFloat(read("buc-pen-k1"));
     if (PEN_K1_OPTIONS.indexOf(savedK1) > -1) state.penK1 = savedK1;
+    var savedSound = read("buc-pen-sound");
+    if (savedSound === "0") penSoundEnabled = false;
     updatePenK1UI();
+    updatePenSoundUI();
+
+    var soundBtn = $("#pen-sound-btn");
+    if (soundBtn) {
+      soundBtn.addEventListener("click", function () {
+        penSoundEnabled = !penSoundEnabled;
+        store("buc-pen-sound", penSoundEnabled ? "1" : "0");
+        updatePenSoundUI();
+      });
+    }
 
     $all("[data-pen-k1]", dock).forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -1347,7 +1445,39 @@
     });
 
     var injectBtn = $("#pen-inject-btn");
-    if (injectBtn) injectBtn.addEventListener("click", handlePenInjectClick);
+    if (injectBtn) {
+      injectBtn.addEventListener("pointerenter", function () {
+        if (penSoundEnabled) ensurePenAudio();
+      }, { once: true });
+      injectBtn.addEventListener("focus", function () {
+        if (penSoundEnabled) ensurePenAudio();
+      }, { once: true });
+      injectBtn.addEventListener("click", handlePenInjectClick);
+    }
+
+    var hypoModal = $("#pen-hypo-modal");
+    var hypoClose = $("#pen-hypo-close");
+    var hypoReset = $("#pen-hypo-reset");
+    var hypoContinue = $("#pen-hypo-continue");
+    if (hypoClose) hypoClose.addEventListener("click", closePenHypoModal);
+    if (hypoReset) {
+      hypoReset.addEventListener("click", function () {
+        resetPenSession();
+        closePenHypoModal();
+      });
+    }
+    if (hypoContinue) {
+      hypoContinue.addEventListener("click", function () {
+        var shouldRedial = penPendingRedial;
+        closePenHypoModal();
+        if (shouldRedial) syncInsulinPen(true);
+      });
+    }
+    if (hypoModal) {
+      hypoModal.addEventListener("click", function (e) {
+        if (e.target === hypoModal) closePenHypoModal();
+      });
+    }
   }
 
   /* ---------------- SAVED & SHAREABLE MEAL PLATES (v2.2) ---------------- */
@@ -2703,7 +2833,7 @@
 
     document.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
-      if (closeSavePlateModal() || closeManualNameModal() || closeMealEditModal() || closeCustomModal()) {
+      if (closePenHypoModal() || closeSavePlateModal() || closeManualNameModal() || closeMealEditModal() || closeCustomModal()) {
         e.preventDefault();
       }
     });

@@ -4,7 +4,20 @@
        data-i18n-attr="aria-label:pen.aria" aria-label="Візуалізація шприц-ручки">
   <div class="pen-dock__head">
     <span class="pen-dock__title" data-i18n="pen.title">Шприц-ручка</span>
-    <span class="pen-dock__source" id="pen-source" data-i18n="calc.view.calc">Калькулятор</span>
+    <button type="button" class="pen-sound-btn" id="pen-sound-btn" aria-pressed="true"
+            data-i18n-attr="aria-label:pen.sound.mute;title:pen.sound.mute"
+            aria-label="Вимкнути звук шприц-ручки" title="Вимкнути звук шприц-ручки">
+      <svg class="pen-sound-btn__icon pen-sound-btn__icon--on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+      <svg class="pen-sound-btn__icon pen-sound-btn__icon--off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+    </button>
   </div>
 
   <!-- Mechanical pen stage (vertical on desktop >= 1120px, horizontal on tablet/mobile) -->
@@ -98,3 +111,39 @@
     <p class="pen-note" data-i18n="pen.disclaimer">Демо-візуалізація, не призначення дози</p>
   </div>
 </aside>
+
+<!-- Safety warning modal shown on repeated consecutive demo injections (insulin stacking / hypoglycemia) -->
+<div class="calc-modal-backdrop" id="pen-hypo-modal" hidden role="alertdialog" aria-modal="true"
+     aria-labelledby="pen-hypo-title" aria-describedby="pen-hypo-desc">
+  <div class="calc-modal-sheet pen-hypo-sheet">
+    <div class="calc-modal-sheet__head pen-hypo-sheet__head">
+      <div class="pen-hypo-sheet__title-wrap">
+        <span class="pen-hypo-sheet__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+            <line x1="12" y1="9" x2="12" y2="13" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+        </span>
+        <h3 id="pen-hypo-title" data-i18n="pen.hypo.title">Небезпека гіпоглікемії та коми</h3>
+      </div>
+      <button type="button" class="calc-modal-close" id="pen-hypo-close"
+              data-i18n-attr="aria-label:custom.close" aria-label="Закрити">&times;</button>
+    </div>
+
+    <div class="pen-hypo-sheet__stats" id="pen-hypo-stats"></div>
+
+    <p class="pen-hypo-sheet__body" id="pen-hypo-desc" data-i18n="pen.hypo.body">
+      Повторне введення інсуліну за короткий проміжок часу призводить до накладання доз (активного інсуліну). Це може спричинити різке падіння глюкози крові, тяжку гіпоглікемію, втрату свідомості та гіпоглікемічну кому.
+    </p>
+
+    <p class="pen-hypo-sheet__tip" data-i18n="pen.hypo.tip">
+      У реальному житті не вводьте повторну дозу без перевірки глюкози крові, врахування активного інсуліну та рекомендацій лікаря.
+    </p>
+
+    <div class="calc-modal-sheet__actions calc-modal-sheet__actions--split pen-hypo-sheet__actions">
+      <button type="button" class="btn btn--ghost" id="pen-hypo-continue" data-i18n="pen.hypo.continue">Продовжити демо</button>
+      <button type="button" class="btn pen-hypo-sheet__danger-btn" id="pen-hypo-reset" data-i18n="pen.hypo.reset">Зрозуміло, скинути</button>
+    </div>
+  </div>
+</div>

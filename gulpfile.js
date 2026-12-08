@@ -11,6 +11,7 @@ const path = {
     js: `${projectFolder}/js/`,
     img: `${projectFolder}/img/`,
     fonts: `${projectFolder}/fonts/`,
+    audio: `${projectFolder}/audio/`,
   },
   src: {
     // Top-level and nested pages: about.html -> about/index.html (uk),
@@ -26,6 +27,7 @@ const path = {
     js: [`${sourceFolder}/js/scripts.js`, `${sourceFolder}/js/lite.js`],
     img: `${sourceFolder}/img/**/*.{png,jpg,jpeg,ico,svg,webp,gif}`,
     fonts: `${sourceFolder}/fonts/**/*.{woff,woff2,ttf,eot,svg}`,
+    audio: `${sourceFolder}/audio/**/*.{mp3,ogg,wav,m4a}`,
     // static files copied to the site root: favicon, robots.txt, sitemap.xml, manifest,
     // Google Search Console verification file (google*.html, served verbatim at root)
     misc: [`${sourceFolder}/*.{txt,xml,webmanifest,png,ico}`, `${sourceFolder}/google*.html`],
@@ -36,6 +38,7 @@ const path = {
     js: `${sourceFolder}/js/**/*.js`,
     img: `${sourceFolder}/img/**/*.{png,jpg,jpeg,ico,svg,webp,gif}`,
     fonts: `${sourceFolder}/fonts/**/*.{woff,woff2,ttf,eot,svg}`,
+    audio: `${sourceFolder}/audio/**/*.{mp3,ogg,wav,m4a}`,
     misc: [`${sourceFolder}/*.{txt,xml,webmanifest,png,ico}`, `${sourceFolder}/google*.html`],
   },
   clean: `./${projectFolder}/`,
@@ -220,6 +223,13 @@ function fonts() {
     .pipe(browsersync.stream());
 }
 
+// ─── Audio ────────────────────────────────────────────────────────────────────
+function audio() {
+  return src(path.src.audio, { encoding: false, allowEmpty: true })
+    .pipe(dest(path.build.audio))
+    .pipe(browsersync.stream());
+}
+
 // ─── Misc (favicon, robots.txt, sitemap.xml, manifest, og-image) ───────────────
 function misc() {
   return src(path.src.misc, { encoding: false, allowEmpty: true })
@@ -239,6 +249,7 @@ function watchFiles() {
   watch(path.watch.js, series(js, html));
   watch(path.watch.img, images);
   watch(path.watch.fonts, fonts);
+  watch(path.watch.audio, audio);
   watch(path.watch.misc, misc);
   watch([
     `${sourceFolder}/js/foods.js`,
@@ -255,8 +266,8 @@ function watchFiles() {
 }
 
 // ─── Експорт задач ───────────────────────────────────────────────────────────
-const build = series(clean, generateSeo, parallel(css, js), parallel(html, images, fonts, misc));
-const buildProd = series(clean, generateSeo, parallel(css, js), parallel(html, imgOptimize, fonts, misc));
+const build = series(clean, generateSeo, parallel(css, js), parallel(html, images, fonts, audio, misc));
+const buildProd = series(clean, generateSeo, parallel(css, js), parallel(html, imgOptimize, fonts, audio, misc));
 const dev = parallel(build, watchFiles, browserSync);
 
 exports.generateSeo = generateSeo;
@@ -266,6 +277,7 @@ exports.js = js;
 exports.images = images;
 exports.imgOptimize = imgOptimize;
 exports.fonts = fonts;
+exports.audio = audio;
 exports.misc = misc;
 exports.clean = clean;
 exports.build = build;
