@@ -1,0 +1,100 @@
+<!-- Interactive Insulin Pen Visualizer (Apidra SoloStar-inspired, non-branded)
+     Reacts live to Calculator BU or Meal Plate total BU with selectable K1 ratio. -->
+<aside class="pen-dock" id="insulin-pen-dock" data-pen-state="idle"
+       data-i18n-attr="aria-label:pen.aria" aria-label="Візуалізація шприц-ручки">
+  <div class="pen-dock__head">
+    <span class="pen-dock__title" data-i18n="pen.title">Шприц-ручка</span>
+    <span class="pen-dock__source" id="pen-source" data-i18n="calc.view.calc">Калькулятор</span>
+  </div>
+
+  <!-- Mechanical pen stage (vertical on desktop >= 1120px, horizontal on tablet/mobile) -->
+  <div class="pen-stage" aria-hidden="true">
+    <div class="pen-device" id="insulin-pen" style="--pen-extend: 0px; --pen-spin: 0px; --pen-plunger: 14%;">
+      <!-- Top / Right: push button + knurled dial knob + telescoping dose rod -->
+      <div class="pen-head">
+        <div class="pen-push">
+          <span class="pen-push__cap"></span>
+        </div>
+        <div class="pen-knob">
+          <span class="pen-knob__ridges"></span>
+        </div>
+        <div class="pen-rod">
+          <span class="pen-rod__threads"></span>
+        </div>
+      </div>
+
+      <!-- Center: Cobalt royal-blue cylindrical barrel + white dose window -->
+      <div class="pen-body">
+        <span class="pen-collar"></span>
+
+        <div class="pen-window-wrap">
+          <div class="pen-window">
+            <div class="pen-drum" id="pen-drum">
+              <span class="pen-drum__num pen-drum__num--prev" id="pen-num-prev"></span>
+              <span class="pen-drum__num pen-drum__num--curr" id="pen-num-curr">0</span>
+              <span class="pen-drum__num pen-drum__num--next" id="pen-num-next">1</span>
+            </div>
+            <span class="pen-window__lens"></span>
+          </div>
+          <span class="pen-window__pointer"></span>
+        </div>
+
+        <div class="pen-label">
+          <span class="pen-label__band"></span>
+          <span class="pen-label__spec">100 U/ml</span>
+          <span class="pen-label__vol">3 ml</span>
+        </div>
+      </div>
+
+      <!-- Bottom / Left: Transparent glass cartridge + liquid + moving rubber stopper + scale -->
+      <div class="pen-cartridge">
+        <div class="pen-cartridge__glass">
+          <span class="pen-cartridge__liquid"></span>
+          <span class="pen-cartridge__stopper"></span>
+          <div class="pen-cartridge__ticks">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tapered hub + fine needle tip + demo droplet -->
+      <div class="pen-tip">
+        <span class="pen-tip__hub"></span>
+        <span class="pen-tip__needle"></span>
+        <span class="pen-drop" id="pen-drop"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live dose readout, K1 ratio selector, demo inject button, safety note -->
+  <div class="pen-controls">
+    <div class="pen-readout" aria-live="polite">
+      <div class="pen-readout__main">
+        <strong class="pen-readout__val" id="pen-units-val">0</strong>
+        <span class="pen-readout__unit" data-i18n="pen.unit">ОД</span>
+      </div>
+      <p class="pen-readout__formula" id="pen-formula" data-i18n="pen.empty">Оберіть продукт або вагу</p>
+    </div>
+
+    <div class="pen-k1">
+      <span class="pen-k1__label" data-i18n="pen.k1.label">К1 (ОД/ХО)</span>
+      <div class="pen-k1__chips" role="group" data-i18n-attr="aria-label:pen.k1.aria" aria-label="Коефіцієнт інсуліну К1">
+        <button type="button" class="pen-k1__chip" data-pen-k1="0.5" aria-pressed="false">0,5</button>
+        <button type="button" class="pen-k1__chip is-active" data-pen-k1="1" aria-pressed="true">1</button>
+        <button type="button" class="pen-k1__chip" data-pen-k1="1.5" aria-pressed="false">1,5</button>
+        <button type="button" class="pen-k1__chip" data-pen-k1="2" aria-pressed="false">2</button>
+      </div>
+    </div>
+
+    <button type="button" class="pen-inject-btn" id="pen-inject-btn" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v14" />
+        <path d="m7 12 5 5 5-5" />
+        <path d="M6 21h12" />
+      </svg>
+      <span id="pen-inject-label" data-i18n="pen.inject">Ввести (демо)</span>
+    </button>
+
+    <p class="pen-note" data-i18n="pen.disclaimer">Демо-візуалізація, не призначення дози</p>
+  </div>
+</aside>
