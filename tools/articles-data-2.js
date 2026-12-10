@@ -23,20 +23,20 @@ module.exports = [
       h1: "Глікемічний індекс і глікемічне навантаження: як поєднувати їх із ХО",
       lead: "Чому два продукти на 1 ХО піднімають глюкозу з різною швидкістю, чим ГН точніше за ГІ на прикладі кавуна й білого хліба та як знизити глікемічний відгук страви.",
       readTime: "7 хв читання",
-      quickAnswer: "Хлібні одиниці показують кількість вуглеводів у порції, глікемічний індекс (ГІ) — швидкість їхнього засвоєння (0–100), а глікемічне навантаження (ГН = ГІ × вуглеводи в порції ÷ 100) об’єднує обидва показники й показує реальний вплив конкретної порції на рівень глюкози.",
+      quickAnswer: "Хлібні одиниці показують кількість вуглеводів у порції, глікемічний індекс (ГІ, шкала 0–100) відображає швидкість їхнього засвоєння, а глікемічне навантаження (ГН = ГІ × вуглеводи в порції ÷ 100) поєднує обидва показники й дає реальну оцінку впливу порції на рівень глюкози.",
       sections: [
         {
           id: "gi-vs-gl",
           heading: "У чому різниця між ХО, ГІ та ГН",
           html: `
-            <p>Коли люди вперше починають рахувати <a href="/khlibni-odynytsi/">хлібні одиниці</a>, часто виникає подив: 1 ХО <a href="/produkty/bilyi-khlib/">білого хліба</a> і 1 ХО <a href="/produkty/perlivka/">перловки</a> містять однакові 12 г вуглеводів, але через годину глюкометр показує зовсім різні цифри. Причина — у швидкості всмоктування, яку описують ГІ та ГН.</p>
+            <p>Коли люди вперше починають рахувати <a href="/khlibni-odynytsi/">хлібні одиниці</a>, часто виникає подив: 1 ХО <a href="/produkty/bilyi-khlib/">білого хліба</a> і 1 ХО <a href="/produkty/perlivka/">перловки</a> містять однакові 12 г вуглеводів, але через годину глюкометр показує зовсім різні цифри. Справа у швидкості всмоктування, яку описують ГІ та ГН.</p>
             <ul>
               <li><strong>Хлібна одиниця (ХО)</strong> відповідає на запитання <em>«скільки вуглеводів у тарілці?»</em> (1 ХО = 12 г або 10 г вуглеводів).</li>
-              <li><strong>Глікемічний індекс (ГІ)</strong> відповідає на запитання <em>«як швидко вуглеводи з цього продукту перетворяться на глюкозу в крові?»</em> за шкалою від 0 до 100 (де 100 — чиста глюкоза).</li>
+              <li><strong>Глікемічний індекс (ГІ)</strong> відповідає на запитання <em>«як швидко вуглеводи з цього продукту перетворяться на глюкозу в крові?»</em> за шкалою від 0 до 100 (де 100 означає чисту глюкозу).</li>
               <li><strong>Глікемічне навантаження (ГН)</strong> поєднує якість і кількість: воно враховує і швидкість (ГІ), і реальну кількість вуглеводів у вашій порції.</li>
             </ul>
             <div class="article-callout">
-              <p><strong>Формула ГН:</strong> <code>ГН = (ГІ × грами вуглеводів у порції) ÷ 100</code><br>В оновленому <a href="/">калькуляторі BreadUnits</a> ГІ та ГН для порції або всієї тарілки розраховуються автоматично разом із ХО.</p>
+              <p><strong>Формула ГН:</strong> <code>ГН = (ГІ × грами вуглеводів у порції) ÷ 100</code><br>У <a href="/">калькуляторі BreadUnits</a> ГІ та ГН для порції або всієї тарілки розраховуються автоматично разом із ХО.</p>
             </div>
           `,
         },
@@ -44,7 +44,7 @@ module.exports = [
           id: "scales",
           heading: "Шкали низького, середнього та високого ГІ і ГН",
           html: `
-            <p>Міжнародна класифікація (Університет Сіднея) ділить обидва показники на три зрозумілі зони:</p>
+            <p>Міжнародна класифікація Університету Сіднея ділить обидва показники на три зони:</p>
             <div class="table-wrap">
               <table class="product-table">
                 <thead>
@@ -64,8 +64,8 @@ module.exports = [
           id: "watermelon-paradox",
           heading: "Парадокс кавуна: чому самого ГІ недостатньо",
           html: `
-            <p>Найвідоміший приклад, чому не варто дивитися лише на таблицю ГІ, — це <a href="/produkty/kavun/">кавун</a>. Його глікемічний індекс високий — <strong>72</strong>. Через це багато людей повністю виключають кавун із раціону.</p>
-            <p>Проте кавун на 90% складається з води й містить лише <strong>8 г вуглеводів на 100 г</strong>. У звичайній скибці 150 г (1 ХО) — всього 12 г вуглеводів, отже глікемічне навантаження становить <code>72 × 12 ÷ 100 = 8,6</code> — це <strong>низьке ГН</strong>!</p>
+            <p>Найвідоміший приклад того, чому самого ГІ замало, це <a href="/produkty/kavun/">кавун</a>. Його глікемічний індекс високий (72), тому багато людей повністю прибирають його з раціону.</p>
+            <p>Проте кавун на 90% складається з води й містить лише 8 г вуглеводів на 100 г. У звичайній скибці вагою 150 г (1 ХО) всього 12 г вуглеводів, тому глікемічне навантаження становить <code>72 × 12 ÷ 100 = 8,6</code>, що належить до низького рівня.</p>
             <div class="table-wrap">
               <table class="product-table">
                 <thead>
@@ -81,17 +81,17 @@ module.exports = [
                 </tbody>
               </table>
             </div>
-            <p>Порівняйте дві верхні та дві середні позиції: порція кавуна за реальним впливом на цукор м’якша за дві скибки білого хліба, хоча їхній ГІ майже однаковий. Усі значення ГІ зібрані в <a href="/tablytsia-khlibnykh-odynyts/">повній таблиці ХО на 167 продуктів</a>.</p>
+            <p>За реальним впливом на цукор скибка кавуна значно м’якша за дві скибки білого хліба, хоча їхній ГІ майже однаковий. Усі значення ГІ зібрані в <a href="/tablytsia-khlibnykh-odynyts/">повній таблиці ХО на 200 продуктів</a>.</p>
           `,
         },
         {
           id: "how-to-lower-gi",
           heading: "5 способів знизити глікемічний відгук без заборон",
           html: `
-            <p>ГІ продукту не висічений у камені — на швидкість підйому глюкози сильно впливає те, як ви приготували й з чим з’їли страву:</p>
+            <p>Швидкість підйому глюкози залежить не лише від самого продукту, а й від способу приготування та поєднання зі стравами на тарілці:</p>
             <ol>
               <li><strong>Додавайте клітковину, білок і корисні жири.</strong> Салат із зелені, шматок риби, курятини, яйце або ложка оливкової олії сповільнюють спорожнення шлунка. Особливо добре працює порядок: спершу овочі й білок, потім гарнір.</li>
-              <li><strong>Не переварюйте крупи та пасту.</strong> <a href="/produkty/makarony/">Макарони</a> al dente мають ГІ близько 45–50, тоді як розварені — вище 65. Те саме стосується <a href="/produkty/vivsianka/">вівсянки</a>: цільнозернова плющена крупа працює спокійніше за пластівці швидкого приготування.</li>
+              <li><strong>Не переварюйте крупи та пасту.</strong> <a href="/produkty/makarony/">Макарони</a> al dente мають ГІ близько 45–50, а розварені перевищують 65. Те саме стосується <a href="/produkty/vivsianka/">вівсянки</a>: цільнозернова плющена крупа працює спокійніше за пластівці швидкого приготування.</li>
               <li><strong>Охолодження крохмалю (резистентний крохмаль).</strong> Відварена картопля або рис, які охололи в холодильнику (наприклад, у салаті чи розігріті наступного дня), дають нижчий пік глюкози, ніж гаряче пюре.</li>
               <li><strong>Цілий фрукт замість соку.</strong> <a href="/produkty/apelsyn/">Цілий апельсин</a> містить клітковину перетинок (ГІ 43), а <a href="/produkty/apelsynovyi-sik/">апельсиновий сік</a> позбавлений клітковини й концентрує вуглеводи з 2–3 плодів у склянці.</li>
               <li><strong>Додавайте кислинку.</strong> Оцтова або лимонна заправка в салаті чи страві помірно сповільнює розщеплення крохмалю.</li>
@@ -102,7 +102,7 @@ module.exports = [
           id: "when-high-gi-helps",
           heading: "Коли високий ГІ справді потрібен",
           html: `
-            <p>Високий ГІ — не абсолютне зло. Для людей на інсулінотерапії швидкі вуглеводи з високим ГІ (глюкоза в таблетках, <a href="/produkty/tsukor/">цукор</a>, <a href="/produkty/med/">мед</a>, солодкий сік) є незамінним інструментом для <strong>купірування гіпоглікемії</strong>, коли потрібно швидко підняти цукор за 10–15 хвилин.</p>
+            <p>Високий ГІ буває корисним і потрібним. Для людей на інсулінотерапії швидкі вуглеводи (глюкоза в таблетках, <a href="/produkty/tsukor/">цукор</a>, <a href="/produkty/med/">мед</a>, солодкий сік) допомагають швидко <strong>купірувати гіпоглікемію</strong> й підняти цукор за 10–15 хвилин.</p>
             <p>А от для щоденних основних прийомів їжі перевага продуктів із низьким і середнім ГІ/ГН допомагає уникати різких «гойдалок» глюкози після їжі. Конкретну стратегію пауз і поєднань завжди узгоджуйте зі своїм лікарем.</p>
           `,
         },
@@ -118,7 +118,7 @@ module.exports = [
         },
         {
           q: "Чи змінюється ГІ банана залежно від стиглості?",
-          a: "Так. Зеленуватий банан містить більше резистентного крохмалю і має ГІ близько 42–45, а дуже стиглий із темними цятками — до 58–62, оскільки частина крохмалю вже перейшла в прості цукри.",
+          a: "Так. Зеленуватий банан містить більше резистентного крохмалю і має ГІ близько 42–45, а дуже стиглий із темними цятками доходить до 58–62, оскільки частина крохмалю вже перейшла в прості цукри.",
         },
         {
           q: "Чи знижує жир ГІ картоплі фрі та піци?",
@@ -126,7 +126,7 @@ module.exports = [
         },
       ],
       ctaTitle: "Перевірте ХО, ГІ та ГН своєї страви",
-      ctaText: "Зберіть порцію або цілу тарілку в калькуляторі BreadUnits — він миттєво порахує сумарні ХО, середній ГІ та глікемічне навантаження.",
+      ctaText: "Зберіть порцію або цілу тарілку в калькуляторі BreadUnits, щоб одразу побачити сумарні ХО, середній ГІ та глікемічне навантаження.",
     },
 
     en: {
@@ -134,7 +134,7 @@ module.exports = [
       metaDescription: "What glycemic index (GI) and glycemic load (GL) mean, how to calculate GL, why watermelon has GI 72 yet low GL, and 5 practical ways to flatten post-meal spikes.",
       eyebrow: "Blood sugar speed",
       h1: "Glycemic index and glycemic load: how to use them alongside bread units",
-      lead: "Why two 1 BU portions can raise blood glucose at very different speeds, why GL beats GI alone on real meals, and five evidence-based ways to soften post-meal spikes.",
+      lead: "Why two 1 BU portions raise blood glucose at different speeds, why GL gives a clearer picture than GI alone on real meals, and five practical ways to flatten post-meal spikes.",
       readTime: "7 min read",
       quickAnswer: "Bread units measure how much carbohydrate is in your portion, glycemic index (GI, 0–100) measures how fast it digests, and glycemic load (GL = GI × grams of carbs in the portion ÷ 100) combines both to reflect the real glucose impact of the portion you actually eat.",
       sections: [
@@ -142,14 +142,14 @@ module.exports = [
           id: "gi-vs-gl",
           heading: "How BU, GI, and GL work together",
           html: `
-            <p>Once you start counting <a href="/en/bread-units-guide/">bread units</a>, you quickly notice something puzzling: 1 BU of <a href="/en/foods/white-bread/">white bread</a> and 1 BU of <a href="/en/foods/pearl-barley/">pearl barley</a> both contain 12 g of carbohydrate, yet your blood sugar curve an hour later looks completely different. That gap is explained by GI and GL.</p>
+            <p>Once you start counting <a href="/en/bread-units-guide/">bread units</a>, you quickly notice something puzzling: 1 BU of <a href="/en/foods/white-bread/">white bread</a> and 1 BU of <a href="/en/foods/pearl-barley/">pearl barley</a> both contain 12 g of carbohydrate, yet your blood sugar curve an hour later looks completely different. GI and GL explain that difference.</p>
             <ul>
               <li><strong>Bread units (BU)</strong> answer <em>“how much carbohydrate is on my plate?”</em> (1 BU = 12 g or 10 g carbs).</li>
               <li><strong>Glycemic index (GI)</strong> answers <em>“how fast does this carbohydrate raise blood glucose?”</em> on a 0–100 scale (pure glucose = 100).</li>
               <li><strong>Glycemic load (GL)</strong> combines speed and portion size so you see the realistic impact of the serving in front of you.</li>
             </ul>
             <div class="article-callout">
-              <p><strong>GL formula:</strong> <code>GL = (GI × grams of carbs in portion) ÷ 100</code><br>In the updated <a href="/en/">BreadUnits calculator</a>, both GI and GL update live for single foods and full meal plates.</p>
+              <p><strong>GL formula:</strong> <code>GL = (GI × grams of carbs in portion) ÷ 100</code><br>In the <a href="/en/">BreadUnits calculator</a>, both GI and GL update automatically for single foods and full meal plates.</p>
             </div>
           `,
         },
@@ -177,8 +177,8 @@ module.exports = [
           id: "watermelon-paradox",
           heading: "The watermelon paradox: why GI alone misleads",
           html: `
-            <p>The classic illustration of why GI without portion context can mislead is <a href="/en/foods/watermelon/">watermelon</a>. Its GI is high — <strong>72</strong> — so many people assume it is strictly off-limits.</p>
-            <p>Yet watermelon is over 90% water and has only <strong>8 g of carbs per 100 g</strong>. A 150 g slice (1 BU) provides 12 g of carbohydrate, giving a GL of <code>72 × 12 ÷ 100 = 8.6</code> — squarely in the <strong>low GL</strong> zone.</p>
+            <p>The clearest example of why GI without portion size can mislead is <a href="/en/foods/watermelon/">watermelon</a>. Its GI is high (72), so many people assume they have to avoid it completely.</p>
+            <p>Watermelon is over 90% water and has only 8 g of carbs per 100 g. A 150 g slice (1 BU) holds 12 g of carbohydrate, giving a GL of <code>72 × 12 ÷ 100 = 8.6</code>, which falls in the low GL range.</p>
             <div class="table-wrap">
               <table class="product-table">
                 <thead>
@@ -194,7 +194,7 @@ module.exports = [
                 </tbody>
               </table>
             </div>
-            <p>Browse GI and carb figures for all 167 foods in the <a href="/en/bread-unit-table/">full BU table</a>.</p>
+            <p>Browse GI and carb figures for all 200 foods in the <a href="/en/bread-unit-table/">full BU table</a>.</p>
           `,
         },
         {
@@ -214,7 +214,7 @@ module.exports = [
           id: "when-high-gi-helps",
           heading: "When high-GI foods are genuinely useful",
           html: `
-            <p>High GI is not always bad. For people using insulin, fast-acting high-GI carbs — glucose tablets, <a href="/en/foods/sugar/">sugar</a>, <a href="/en/foods/honey/">honey</a>, or fruit juice — are essential for treating <strong>hypoglycemia</strong> quickly within 10–15 minutes.</p>
+            <p>High-GI foods have a clear place in diabetes care. For people using insulin, fast-acting carbs (glucose tablets, <a href="/en/foods/sugar/">sugar</a>, <a href="/en/foods/honey/">honey</a>, or fruit juice) treat <strong>hypoglycemia</strong> within 10–15 minutes.</p>
             <p>For regular meals, leaning toward low- and medium-GI/GL choices helps keep post-meal readings steadier. Discuss meal timing and pairings with your diabetes care team.</p>
           `,
         },
@@ -222,7 +222,7 @@ module.exports = [
       faq: [
         {
           q: "Which matters most for diabetes: BU, GI, or GL?",
-          a: "Total carbohydrates (bread units) remain the primary driver of blood glucose rise. GI and GL add valuable timing context so you can anticipate how fast and steep that rise will be.",
+          a: "Total carbohydrates (bread units) remain the main driver of blood glucose rise. GI and GL add timing context so you can anticipate how fast and steep that rise will be.",
         },
         {
           q: "Why do some foods show “no data” for GI?",
@@ -238,7 +238,7 @@ module.exports = [
         },
       ],
       ctaTitle: "Check BU, GI, and GL for your meal",
-      ctaText: "Build a single portion or full meal plate in the BreadUnits calculator to see total BU, weighted GI, and glycemic load instantly.",
+      ctaText: "Build a single portion or full meal plate in the BreadUnits calculator to see total BU, weighted GI, and glycemic load.",
     },
 
     es: {
@@ -289,8 +289,8 @@ module.exports = [
           id: "watermelon-paradox",
           heading: "La paradoja de la sandía: por qué el IG solo no basta",
           html: `
-            <p>El mejor ejemplo de por qué no conviene mirar solo el IG es la <a href="/es/alimentos/sandia/">sandía</a>. Tiene un IG alto — <strong>72</strong> — y por eso mucha gente la evita por completo.</p>
-            <p>Sin embargo, la sandía es más de un 90% agua y solo aporta <strong>8 g de hidratos por 100 g</strong>. Una tajada de 150 g (1 UP) contiene 12 g de carbohidratos, lo que da una CG de <code>72 × 12 ÷ 100 = 8,6</code>: una <strong>CG baja</strong>.</p>
+            <p>El ejemplo más claro de por qué no conviene mirar solo el IG es la <a href="/es/alimentos/sandia/">sandía</a>. Tiene un IG alto (72), y por eso mucha gente la evita por completo.</p>
+            <p>Sin embargo, la sandía es más de un 90% agua y solo aporta 8 g de hidratos por 100 g. Una tajada de 150 g (1 UP) contiene 12 g de carbohidratos, lo que da una CG de <code>72 × 12 ÷ 100 = 8,6</code>, es decir, una CG baja.</p>
             <div class="table-wrap">
               <table class="product-table">
                 <thead>
@@ -306,7 +306,7 @@ module.exports = [
                 </tbody>
               </table>
             </div>
-            <p>Puedes consultar el IG de 167 alimentos en la <a href="/es/tabla-unidades-de-pan/">tabla completa de UP</a>.</p>
+            <p>Puedes consultar el IG de 200 alimentos en la <a href="/es/tabla-unidades-de-pan/">tabla completa de UP</a>.</p>
           `,
         },
         {
@@ -350,7 +350,7 @@ module.exports = [
         },
       ],
       ctaTitle: "Comprueba UP, IG y CG de tu comida",
-      ctaText: "Calcula un alimento o un plato completo en BreadUnits para ver las UP totales, el IG medio y la carga glucémica al instante.",
+      ctaText: "Calcula un alimento o un plato completo en BreadUnits para ver las UP totales, el IG medio y la carga glucémica.",
     },
   },
 
@@ -380,7 +380,7 @@ module.exports = [
           id: "list-zero-bu",
           heading: "Основні групи продуктів із 0 ХО",
           html: `
-            <p>Головний принцип підрахунку простий: хлібні одиниці відображають <strong>тільки вуглеводи</strong>. Якщо продукт містить білки, жири, воду та мінімум вуглеводів, у класичній системі його приймають за 0 ХО.</p>
+            <p>Хлібні одиниці відображають <strong>тільки вуглеводи</strong>. Якщо продукт складається з білків, жирів, води та мінімуму вуглеводів, у стандартному підрахунку його приймають за 0 ХО.</p>
             <div class="table-wrap">
               <table class="product-table">
                 <thead>
@@ -389,7 +389,7 @@ module.exports = [
                 <tbody>
                   <tr><th scope="row">М’ясо та птиця</th><td>Курятина, індичка, яловичина, телятина, нежирна свинина</td><td>Без панірування, кляру, медових чи барбекю-глазурей</td></tr>
                   <tr><th scope="row">Риба та морепродукти</th><td>Хек, скумбрія, лосось, тунець, креветки, кальмари</td><td>Натуральні або в олії, не в солодкому маринаді</td></tr>
-                  <tr><th scope="row">Яйця</th><td>Курячі, перепелині (варені, пашот, омлет на воді)</td><td>Якщо додаєте в омлет молоко чи борошно — рахуйте добавки</td></tr>
+                  <tr><th scope="row">Яйця</th><td>Курячі, перепелині (варені, пашот, омлет на воді)</td><td>Якщо додаєте в омлет молоко чи борошно, рахуйте ці добавки</td></tr>
                   <tr><th scope="row">Сири та жири</th><td>Твердий сир, моцарела, фета, масло, оливкова олія, авокадо</td><td>У кисломолочних продуктах (сир, <a href="/produkty/yohurt/">йогурт</a>, <a href="/produkty/kefir/">кефір</a>) лактоза дає 3–6 г вуглеводів / 100 г</td></tr>
                   <tr><th scope="row">Некрохмалисті овочі</th><td>Огірки, капуста, броколі, цвітна капуста, кабачки, шпинат, зелень, редиска, гриби</td><td>У звичайній порції 100–200 г (у великих обсягах 400+ г деякі овочі вже дають ~1 ХО)</td></tr>
                   <tr><th scope="row">Напої</th><td>Вода, мінеральна вода, чай, чорна кава, трав’яні настої</td><td>Без цукру, сиропів, меду та великої кількості <a href="/produkty/moloko/">молока</a></td></tr>
@@ -406,7 +406,7 @@ module.exports = [
             <ul>
               <li><strong>Завжди рахуємо:</strong> <a href="/produkty/kartoplia-vidvarena/">картопля</a> (~16 г вуглеводів / 100 г), <a href="/produkty/kukurudza/">кукурудза</a> (~21 г), зелений горошок, квасоля, сочевиця, нут, батат, гарбуз (у великій порції).</li>
               <li><strong>Рахуємо, якщо порція велика (від 150–200 г):</strong> варений буряк (~9–10 г / 100 г), варена морква (~7 г / 100 г), цибуля у стравах, томатна паста (15–20 г / 100 г).</li>
-              <li><strong>Горіхи та насіння:</strong> у волоському горісі чи мигдалі в 30 г усього ~3–4 г вуглеводів (часто не рахують), а от у 100 г кеш’ю чи фісташок — уже 18–25 г вуглеводів (1,5–2 ХО!).</li>
+              <li><strong>Горіхи та насіння:</strong> у волоському горісі чи мигдалі в 30 г усього ~3–4 г вуглеводів (часто не рахують), а в 100 г кеш’ю чи фісташок уже 18–25 г вуглеводів (1,5–2 ХО).</li>
             </ul>
           `,
         },
@@ -416,9 +416,9 @@ module.exports = [
           html: `
             <p>Чисте філе має 0 ХО, але готові магазинні вироби нерідко містять крохмаль, сухарі або цукор:</p>
             <ol>
-              <li><strong>Ковбаси, сосиски, нагетси, крабові палички.</strong> У крабових паличках може бути 10–15 г вуглеводів на 100 г через крохмаль, а в нагетсах — до 18–20 г через панірування.</li>
+              <li><strong>Ковбаси, сосиски, нагетси, крабові палички.</strong> У крабових паличках може бути 10–15 г вуглеводів на 100 г через крохмаль, а в нагетсах до 18–20 г через панірування.</li>
               <li><strong>Соуси та заправки.</strong> Кетчуп (22–28 г вуглеводів / 100 г), теріякі, солодкий чилі, бальзамічний крем і магазинні салати з «медово-гірчичною» заправкою.</li>
-              <li><strong>Йогурти та сиркові десерти «без цукру» або «фітнес».</strong> Навіть без доданого цукру там є молочний цукор (лактоза) та фруктові наповнювачі або мальтодекстрин — перевіряйте рядок «Вуглеводи» на етикетці (детальніше у гайді <a href="/yak-rakhuvaty-khlibni-odynytsi/">«Як рахувати ХО»</a>).</li>
+              <li><strong>Йогурти та сиркові десерти «без цукру» або «фітнес».</strong> Навіть без доданого цукру там є молочний цукор (лактоза) та фруктові наповнювачі або мальтодекстрин, тому завжди перевіряйте рядок «Вуглеводи» на етикетці (детальніше у гайді <a href="/yak-rakhuvaty-khlibni-odynytsi/">«Як рахувати ХО»</a>).</li>
             </ol>
           `,
         },
@@ -426,12 +426,12 @@ module.exports = [
           id: "protein-fat-effect",
           heading: "Чи можуть продукти з 0 ХО все ж підвищити цукор?",
           html: `
-            <p>Так — у двох ситуаціях, про які важливо знати людям із ЦД 1-го типу:</p>
+            <p>Так, у двох ситуаціях, про які варто знати людям із ЦД 1-го типу:</p>
             <ul>
               <li><strong>Великий прийом білка без вуглеводів</strong> (наприклад, 250–300 г стейка або велика порція кисломолочного сиру) може спричинити плавне підвищення глюкози через 2–4 години за рахунок глюконеогенезу.</li>
               <li><strong>Велика кількість жиру разом із вуглеводами</strong> (як у <a href="/produkty/pitsa/">піці</a>, <a href="/produkty/pelmeni/">пельменях</a> чи смаженому м’ясі з гарніром) затримує всмоктування вуглеводів і дає «хвіст» підвищення через 3–5 годин.</li>
             </ul>
-            <p>У деяких школах діабетології для таких страв використовують поняття <strong>білково-жирових одиниць (БЖО)</strong>. Чи потрібно вам їх враховувати — вирішує виключно ваш ендокринолог на основі даних моніторингу глюкози.</p>
+            <p>У деяких школах діабетології для таких страв використовують поняття <strong>білково-жирових одиниць (БЖО)</strong>. Чи потрібно враховувати їх саме вам, визначає ендокринолог на основі даних моніторингу глюкози.</p>
           `,
         },
         {
@@ -452,7 +452,7 @@ module.exports = [
       faq: [
         {
           q: "Чи потрібно рахувати ХО в огірках, помідорах і капусті?",
-          a: "У звичайній порції салату (100–200 г) — зазвичай ні, бо там лише 2–5 г вуглеводів (0,2–0,4 ХО) разом із клітковиною. Якщо ж ви з’їдаєте 400–500 г помідорів чи тушкованої капусти за раз, варто врахувати ~1–1,5 ХО.",
+          a: "У звичайній порції салату (100–200 г) зазвичай ні, бо там лише 2–5 г вуглеводів (0,2–0,4 ХО) разом із клітковиною. Якщо ж ви з’їдаєте 400–500 г помідорів чи тушкованої капусти за раз, варто врахувати ~1–1,5 ХО.",
         },
         {
           q: "Скільки ХО в 100 г курячого філе або яєць?",
@@ -464,11 +464,11 @@ module.exports = [
         },
         {
           q: "Чи дає кава з молоком ХО?",
-          a: "Чорна кава — 0 ХО. Але велике лате чи капучино з 200–250 мл молока містить ~10–12 г вуглеводів (приблизно 1 ХО), а солодкий сироп може додати ще 1–2 ХО.",
+          a: "Чорна кава має 0 ХО. Проте велике лате чи капучино з 200–250 мл молока містить ~10–12 г вуглеводів (приблизно 1 ХО), а солодкий сироп може додати ще 1–2 ХО.",
         },
       ],
       ctaTitle: "Перевірте будь-який продукт у базі BreadUnits",
-      ctaText: "У таблиці зібрано 167 продуктів із точними вуглеводами на 100 г, ХО та глікемічним індексом — можна відфільтрувати за категоріями.",
+      ctaText: "У таблиці зібрано 200 продуктів із вуглеводами на 100 г, ХО та глікемічним індексом, із фільтром за категоріями.",
     },
 
     en: {
@@ -476,7 +476,7 @@ module.exports = [
       metaDescription: "Complete list of 0 BU foods — meat, fish, eggs, cheese, non-starchy vegetables and drinks — plus hidden carbs to watch for and when protein/fat still affects glucose.",
       eyebrow: "Everyday nutrition",
       h1: "Zero bread unit foods: what you usually don’t count in BU",
-      lead: "A clear breakdown of near-zero-carb proteins, fats, and non-starchy vegetables, hidden carb traps on food labels, and when large protein or high-fat meals still nudge blood sugar.",
+      lead: "Which proteins, fats, and non-starchy vegetables have almost no carbs, where hidden carbohydrates show up on food labels, and when large protein or high-fat meals still nudge blood sugar.",
       readTime: "6 min read",
       quickAnswer: "Plain meat, poultry, fish, eggs, hard cheeses, oils, and standard servings (100–200 g) of most non-starchy vegetables and leafy greens are usually counted as 0 BU because they contain little or no digestible carbohydrate.",
       sections: [
@@ -488,11 +488,11 @@ module.exports = [
             <div class="table-wrap">
               <table class="product-table">
                 <thead>
-                  <tr><th scope="col">Category</th><th scope="col">Examples (0 BU)</th><th scope="col">Key condition</th></tr>
+                  <tr><th scope="col">Category</th><th scope="col">Examples (0 BU)</th><th scope="col">Condition</th></tr>
                 </thead>
                 <tbody>
                   <tr><th scope="row">Meat &amp; poultry</th><td>Chicken, turkey, beef, veal, lean pork</td><td>No breading, batter, honey glazes, or sweet BBQ sauces</td></tr>
-                  <tr><th scope="row">Fish &amp; seafood</th><td>Salmon, cod, tuna, mackerel, shrimp, squid</td><td>Plain, baked, grilled, or in oil — not sweet marinades</td></tr>
+                  <tr><th scope="row">Fish &amp; seafood</th><td>Salmon, cod, tuna, mackerel, shrimp, squid</td><td>Plain, baked, grilled, or in oil, without sweet marinades</td></tr>
                   <tr><th scope="row">Eggs</th><td>Boiled, poached, scrambled, plain omelet</td><td>Count added milk, flour, or toast separately</td></tr>
                   <tr><th scope="row">Cheese &amp; fats</th><td>Hard cheese, mozzarella, feta, butter, olive oil, avocado</td><td>Liquid dairy (<a href="/en/foods/milk/">milk</a>, <a href="/en/foods/kefir/">kefir</a>, <a href="/en/foods/yogurt/">yogurt</a>) still has 4–6 g lactose carbs per 100 g</td></tr>
                   <tr><th scope="row">Non-starchy veggies</th><td>Cucumbers, cabbage, broccoli, cauliflower, zucchini, spinach, leafy greens, mushrooms</td><td>In normal 100–200 g portions (very large 400 g+ portions can add ~1 BU)</td></tr>
@@ -504,7 +504,7 @@ module.exports = [
         },
         {
           id: "tricky-veggies",
-          heading: "Vegetables and nuts that are NOT zero BU",
+          heading: "Vegetables and nuts that are not zero BU",
           html: `
             <ul>
               <li><strong>Always count:</strong> <a href="/en/foods/boiled-potato/">potatoes</a> (~16 g carbs / 100 g), <a href="/en/foods/corn/">corn</a> (~21 g), green peas, beans, lentils, chickpeas, sweet potatoes, and large portions of winter squash.</li>
@@ -515,12 +515,12 @@ module.exports = [
         },
         {
           id: "hidden-carbs",
-          heading: "Hidden carb traps in “protein” and packaged foods",
+          heading: "Hidden carbs in “protein” and packaged foods",
           html: `
             <ol>
               <li><strong>Processed meats &amp; breaded items.</strong> Imitation crab sticks often hold 10–15 g carbs / 100 g from starch fillers, and chicken nuggets reach 18–20 g from breading.</li>
-              <li><strong>Sauces and dressings.</strong> Ketchup (22–28 g / 100 g), teriyaki, sweet chili, balsamic glaze, and honey-mustard dressings add fast carbs quickly.</li>
-              <li><strong>“No added sugar” yogurts and bars.</strong> Natural lactose, fruit purées, or sugar alcohols still show up on the label — check total carbs as explained in <a href="/en/how-to-calculate-bread-units/">how to calculate bread units</a>.</li>
+              <li><strong>Sauces and dressings.</strong> Ketchup (22–28 g / 100 g), teriyaki, sweet chili, balsamic glaze, and honey-mustard dressings add a lot of fast carbs.</li>
+              <li><strong>“No added sugar” yogurts and bars.</strong> Natural lactose, fruit purées, or sugar alcohols still show up on the label, so check total carbs as explained in <a href="/en/how-to-calculate-bread-units/">how to calculate bread units</a>.</li>
             </ol>
           `,
         },
@@ -533,7 +533,7 @@ module.exports = [
               <li><strong>Very large carb-free protein meals</strong> (e.g., 250–300 g of steak) can gradually elevate glucose 2–4 hours later via gluconeogenesis.</li>
               <li><strong>High-fat + carb meals</strong> (such as <a href="/en/foods/pizza/">pizza</a> or <a href="/en/foods/pelmeni/">pelmeni</a>) slow digestion and can cause a delayed rise 3–5 hours after eating.</li>
             </ul>
-            <p>Some diabetes clinics teach Fat-Protein Units (FPU) for these meals — always check with your endocrinologist before adjusting therapy.</p>
+            <p>Some diabetes clinics teach Fat-Protein Units (FPU) for these meals. Check with your endocrinologist before adjusting therapy.</p>
           `,
         },
         {
@@ -569,7 +569,7 @@ module.exports = [
         },
       ],
       ctaTitle: "Look up any food in the BreadUnits database",
-      ctaText: "Explore 167 foods with carbs per 100 g, bread units, and glycemic index — filterable by category in seconds.",
+      ctaText: "Browse 200 foods with carbs per 100 g, bread units, and glycemic index, filterable by category.",
     },
 
     es: {
@@ -605,7 +605,7 @@ module.exports = [
         },
         {
           id: "tricky-veggies",
-          heading: "Verduras y frutos secos que NO son 0 UP",
+          heading: "Verduras y frutos secos que no son 0 UP",
           html: `
             <ul>
               <li><strong>Siempre se cuentan:</strong> <a href="/es/alimentos/papa-hervida/">papa</a> (~16 g hidratos / 100 g), <a href="/es/alimentos/maiz/">maíz</a> (~21 g), guisantes, legumbres (lentejas, garbanzos, alubias) y boniato.</li>
@@ -670,7 +670,7 @@ module.exports = [
         },
       ],
       ctaTitle: "Consulta cualquier alimento en BreadUnits",
-      ctaText: "Revisa 167 alimentos con hidratos por 100 g, UP e índice glucémico filtrados por categoría.",
+      ctaText: "Revisa 200 alimentos con hidratos por 100 g, UP e índice glucémico filtrados por categoría.",
     },
   },
 
@@ -692,7 +692,7 @@ module.exports = [
       metaDescription: "Покроковий метод підрахунку хлібних одиниць у домашніх стравах (борщ, запіканка, млинці, каші) та як точно оцінити ХО в ресторані чи кафе без ваг.",
       eyebrow: "Домашня кухня та кафе",
       h1: "Як рахувати ХО у складних стравах: супи, випічка, каші та кафе",
-      lead: "Формула «загальна каструля → ваша тарілка» на прикладі борщу й сирників, коефіцієнт розварювання круп та 4 правила, які рятують у ресторанах і фастфуді.",
+      lead: "Метод підрахунку від усієї каструлі до вашої тарілки на прикладі борщу, коефіцієнт розварювання круп та 4 правила для ресторанів і фастфуду.",
       readTime: "7 хв читання",
       quickAnswer: "Для домашньої страви складіть вуглеводи всіх вуглеводних інгредієнтів до приготування, зважте готову страву повністю, порахуйте вуглеводи на 100 г готової страви й помножте на вагу вашої порції. Або просто додайте інгредієнти в режим «Тарілка» в калькуляторі BreadUnits.",
       sections: [
@@ -700,13 +700,13 @@ module.exports = [
           id: "pot-method",
           heading: "Метод «каструлі» за 4 кроки (для будь-якого рецепта)",
           html: `
-            <p>Найбільша складність після діагнозу — не зважити яблуко, а порахувати домашній борщ, запіканку, <a href="/produkty/mlynets/">млинці</a> чи рагу, де в одній страві змішано 5–7 продуктів, а під час варіння вода випаровується або вбирається.</p>
+            <p>Зважити яблуко просто, а от порахувати домашній борщ, запіканку, <a href="/produkty/mlynets/">млинці</a> чи рагу складніше: в одній страві змішано 5–7 продуктів, а під час варіння вода випаровується або вбирається.</p>
             <div class="article-callout">
               <p><strong>Головне правило термічної обробки:</strong> під час варіння, тушкування чи запікання змінюється <em>загальна вага страви</em> (через воду), але <strong>сумарна кількість вуглеводів у каструлі залишається незмінною</strong>.</p>
             </div>
             <ol>
               <li>Запишіть вагу та вуглеводи лише <strong>вуглеводних інгредієнтів</strong> (картопля, крупа, борошно, цукор, буряк, морква, молоко). М’ясо, бульйон, олію, яйця та зелень можна не рахувати (<a href="/produkty-z-0-kho/">продукти з 0 ХО</a>).</li>
-              <li>Складіть усі вуглеводи разом — отримаєте <strong>загальні грами вуглеводів у всій страві</strong>.</li>
+              <li>Складіть усі вуглеводи разом, щоб отримати загальні грами вуглеводів у всій страві.</li>
               <li>Зважте готову страву (віднявши вагу порожньої каструлі або сковороди).</li>
               <li>Поділіть загальні вуглеводи на готову вагу й помножте на вагу вашої порції, а потім поділіть на 12 (або 10).</li>
             </ol>
@@ -728,36 +728,36 @@ module.exports = [
                   <tr><th scope="row">Морква та цибуля (~7–8 г / 100 г)</th><td>200 г</td><td>15 г</td></tr>
                   <tr><th scope="row">Капуста (5 г / 100 г)</th><td>300 г</td><td>15 г</td></tr>
                   <tr><th scope="row">Томатна паста (18 г / 100 г)</th><td>50 г</td><td>9 г</td></tr>
-                  <tr><th scope="row"><strong>Усього в каструлі (3000 г готового)</strong></th><td>—</td><td><strong>125,5 г (~10,5 ХО)</strong></td></tr>
+                  <tr><th scope="row"><strong>Усього в каструлі (3000 г готового)</strong></th><td>-</td><td><strong>125,5 г (~10,5 ХО)</strong></td></tr>
                 </tbody>
               </table>
             </div>
-            <p>На 100 г готового борщу виходить <code>125,5 ÷ 30 = 4,2 г</code> вуглеводів. Отже, стандартна тарілка <strong>350 г</strong> містить <code>4,2 × 3,5 = 14,7 г</code> вуглеводів — приблизно <strong>1,2 ХО</strong> (без урахування хліба та сметани). Збережіть цю цифру в «Мої продукти» у <a href="/">калькуляторі ХО</a>, і наступного разу не доведеться рахувати заново.</p>
+            <p>На 100 г готового борщу виходить <code>125,5 ÷ 30 = 4,2 г</code> вуглеводів. Стандартна тарілка 350 г містить <code>4,2 × 3,5 = 14,7 г</code> вуглеводів, або приблизно <strong>1,2 ХО</strong> (без урахування хліба та сметани). Збережіть цю цифру в «Мої продукти» у <a href="/">калькуляторі ХО</a>, і наступного разу не доведеться рахувати заново.</p>
           `,
         },
         {
           id: "grains-multiplier",
           heading: "Приклад 2. Суха крупа vs готова каша",
           html: `
-            <p>Одна з найчастіших помилок — взяти цифру для <a href="/produkty/hretchka/">сухої гречки</a> або <a href="/produkty/rys/">сухого рису</a> і застосувати її до вже звареної каші. Під час варіння крупа вбирає воду у 2,5–3 рази:</p>
+            <p>Часта помилка полягає в тому, щоб узяти цифру для <a href="/produkty/hretchka/">сухої гречки</a> або <a href="/produkty/rys/">сухого рису</a> і застосувати її до вже звареної каші. Під час варіння крупа вбирає воду у 2,5–3 рази:</p>
             <ul>
-              <li><strong>100 г сухої гречки</strong> (62 г вуглеводів = 5,2 ХО) перетворюються приблизно на <strong>280–300 г готової каші</strong> → у 100 г готової каші вже ~21 г вуглеводів (~1,7 ХО).</li>
-              <li><strong>100 г сухого рису</strong> (74 г вуглеводів = 6,2 ХО) дають <strong>270–300 г вареного рису</strong> → у 100 г готового ~25 г вуглеводів (~2,1 ХО).</li>
-              <li><strong>100 г сухих <a href="/produkty/makarony/">макаронів</a></strong> (71 г вуглеводів = 5,9 ХО) дають <strong>220–250 г варених</strong> → у 100 г готових ~29 г вуглеводів (~2,4 ХО).</li>
+              <li><strong>100 г сухої гречки</strong> (62 г вуглеводів = 5,2 ХО) дають приблизно 280–300 г готової каші, тобто в 100 г готової вже ~21 г вуглеводів (~1,7 ХО).</li>
+              <li><strong>100 г сухого рису</strong> (74 г вуглеводів = 6,2 ХО) дають 270–300 г вареного рису, або ~25 г вуглеводів (~2,1 ХО) на 100 г готового.</li>
+              <li><strong>100 г сухих <a href="/produkty/makarony/">макаронів</a></strong> (71 г вуглеводів = 5,9 ХО) дають 220–250 г варених, або ~29 г вуглеводів (~2,4 ХО) на 100 г готових.</li>
             </ul>
-            <p>Порада: якщо варите кашу на кілька днів, просто зважте каструлю після варіння один раз — отримаєте точний коефіцієнт саме для вашої консистенції.</p>
+            <p>Якщо варите кашу на кілька днів, зважте каструлю після варіння один раз, щоб знати точний коефіцієнт для вашої звичної консистенції.</p>
           `,
         },
         {
           id: "eating-out",
           heading: "Як рахувати ХО в кафе, ресторанах і фастфуді",
           html: `
-            <p>У закладах точні ваги зазвичай недоступні, але системний підхід дає цілком робочу точність:</p>
+            <p>У закладах зазвичай немає ваг, але кілька простих орієнтирів дають робочу точність:</p>
             <ol>
-              <li><strong>У мережевому фастфуді є офіційні таблиці КБЖВ.</strong> Для <a href="/produkty/bih-mak/">Біг-Мака</a>, бургерів, ролів і <a href="/produkty/kartoplia-fri/">картоплі фрі</a> цифри вуглеводів на порцію стандартизовані на сайті мережі — це часто точніше, ніж домашній суп «на око».</li>
-              <li><strong>Розкладайте тарілку на компоненти.</strong> У ресторані подумки розділіть страву на білок/овочі (0 ХО) та гарнір. Стандартна ресторанна порція гарніру — 150–180 г (зазвичай 2,5–3,5 ХО для рису/пасти або 2–2,5 ХО для картоплі).</li>
-              <li><strong>Враховуйте тісто та соуси.</strong> У 100 г <a href="/produkty/pitsa/">піци</a> приблизно 25–30 г вуглеводів (один середній шматок 100–120 г ≈ 2,1–2,8 ХО), у 100 г <a href="/produkty/pelmeni/">пельменів</a> — близько 22–25 г (~2 ХО). Солодкі соуси (азійська кухня, глазур) додають ще 0,5–1,5 ХО.</li>
-              <li><strong>Користуйтесь режимом «Тарілка» у калькуляторі.</strong> Додайте гарнір + соус + напій + десерт в один список — отримаєте сумарні ХО, ГІ та ГН усього обіду, щоб вписати його в свою <a href="/skilky-khlibnykh-odynyts-v-den/">добову норму ХО</a>.</li>
+              <li><strong>У мережевому фастфуді є офіційні таблиці КБЖВ.</strong> Для <a href="/produkty/bih-mak/">Біг-Мака</a>, бургерів, ролів і <a href="/produkty/kartoplia-fri/">картоплі фрі</a> цифри вуглеводів на порцію стандартизовані на сайті мережі, і це часто точніше, ніж оцінювати домашній суп «на око».</li>
+              <li><strong>Розкладайте тарілку на компоненти.</strong> У ресторані подумки розділіть страву на білок/овочі (0 ХО) та гарнір. Стандартна ресторанна порція гарніру важить 150–180 г (зазвичай 2,5–3,5 ХО для рису чи пасти або 2–2,5 ХО для картоплі).</li>
+              <li><strong>Враховуйте тісто та соуси.</strong> У 100 г <a href="/produkty/pitsa/">піци</a> приблизно 25–30 г вуглеводів (один середній шматок 100–120 г ≈ 2,1–2,8 ХО), у 100 г <a href="/produkty/pelmeni/">пельменів</a> близько 22–25 г (~2 ХО). Солодкі соуси (азійська кухня, глазур) додають ще 0,5–1,5 ХО.</li>
+              <li><strong>Користуйтесь режимом «Тарілка» у калькуляторі.</strong> Додайте гарнір, соус, напій і десерт в один список, щоб отримати сумарні ХО, ГІ та ГН усього обіду й вписати його в свою <a href="/skilky-khlibnykh-odynyts-v-den/">добову норму ХО</a>.</li>
             </ol>
           `,
         },
@@ -765,11 +765,11 @@ module.exports = [
       faq: [
         {
           q: "Чи потрібно зважувати кожен шматочок картоплі в тарілці супу?",
-          a: "Ні, достатньо один раз порахувати борщ або суп за «методом каструлі» й знати цифру на 100 г. Наливайте суп приблизно однакової густоти — похибка буде мінімальною.",
+          a: "Ні, достатньо один раз порахувати борщ або суп за «методом каструлі» й знати цифру на 100 г. Якщо наливати суп приблизно однакової густоти, похибка буде мінімальною.",
         },
         {
           q: "Скільки ХО в одному шматку піци?",
-          a: "Залежить від товщини тіста й розміру: шматок тонкої піци вагою ~100 г зазвичай містить 2,1–2,5 ХО (25–30 г вуглеводів), а шматок на пишному тісті 140–150 г — до 3,5 ХО.",
+          a: "Залежить від товщини тіста й розміру: шматок тонкої піци вагою ~100 г зазвичай містить 2,1–2,5 ХО (25–30 г вуглеводів), а шматок на пишному тісті вагою 140–150 г доходить до 3,5 ХО.",
         },
         {
           q: "Як порахувати домашню випічку або млинці?",
@@ -781,7 +781,7 @@ module.exports = [
         },
       ],
       ctaTitle: "Зберіть свій обід у режимі «Тарілка»",
-      ctaText: "Додайте кілька продуктів або власну домашню страву в калькулятор BreadUnits — отримаєте сумарні ХО, вуглеводи й глікемічне навантаження за секунду.",
+      ctaText: "Додайте кілька продуктів або власну домашню страву в калькулятор BreadUnits, щоб одразу порахувати сумарні ХО, вуглеводи й глікемічне навантаження.",
     },
 
     en: {
@@ -791,7 +791,7 @@ module.exports = [
       h1: "How to count bread units in mixed meals, soups, and restaurants",
       lead: "The 4-step “whole pot to plate” method with a real soup example, dry-to-cooked grain multipliers, and practical rules for accurate estimates when eating out.",
       readTime: "7 min read",
-      quickAnswer: "For homemade recipes, sum the carbohydrates of all carb-containing ingredients before cooking, weigh the finished dish, divide total carbs by total cooked weight to get carbs per 100 g, and multiply by your serving weight — or build the meal directly in the BreadUnits Meal Plate mode.",
+      quickAnswer: "For homemade recipes, sum the carbohydrates of all carb-containing ingredients before cooking, weigh the finished dish, divide total carbs by total cooked weight to get carbs per 100 g, and multiply by your serving weight. You can also build the meal directly in the BreadUnits Meal Plate mode.",
       sections: [
         {
           id: "pot-method",
@@ -799,7 +799,7 @@ module.exports = [
           html: `
             <p>Weighing an apple is easy; counting homemade soup, casseroles, or <a href="/en/foods/pancakes/">pancakes</a> is where most people get stuck because ingredients blend together and water evaporates or gets absorbed during cooking.</p>
             <div class="article-callout">
-              <p><strong>Golden rule of cooking:</strong> boiling or baking changes the <em>total weight</em> (water loss or gain), while the <strong>total grams of carbohydrate in the pot stay the same</strong>.</p>
+              <p><strong>Main cooking rule:</strong> boiling or baking changes the <em>total weight</em> (water loss or gain), while the <strong>total grams of carbohydrate in the pot stay the same</strong>.</p>
             </div>
             <ol>
               <li>Record the weight and carbs of <strong>carb-containing ingredients only</strong> (potatoes, grains, flour, sugar, root vegetables, milk). Skip meat, broth, oil, eggs, and herbs (<a href="/en/zero-bread-unit-foods/">0 BU foods</a>).</li>
@@ -825,11 +825,11 @@ module.exports = [
                   <tr><th scope="row">Carrots &amp; onion (~7–8 g / 100 g)</th><td>200 g</td><td>15 g</td></tr>
                   <tr><th scope="row">Cabbage (5 g / 100 g)</th><td>300 g</td><td>15 g</td></tr>
                   <tr><th scope="row">Tomato paste (18 g / 100 g)</th><td>50 g</td><td>9 g</td></tr>
-                  <tr><th scope="row"><strong>Whole pot (3,000 g cooked)</strong></th><td>—</td><td><strong>125.5 g (~10.5 BU)</strong></td></tr>
+                  <tr><th scope="row"><strong>Whole pot (3,000 g cooked)</strong></th><td>-</td><td><strong>125.5 g (~10.5 BU)</strong></td></tr>
                 </tbody>
               </table>
             </div>
-            <p>Per 100 g of finished soup that is <code>125.5 ÷ 30 = 4.2 g</code> carbs. A standard <strong>350 g</strong> bowl contains <code>14.7 g</code> carbs — about <strong>1.2 BU</strong> (excluding bread on the side). Save it under “Custom foods” in the <a href="/en/">BU calculator</a> so you only compute it once.</p>
+            <p>Per 100 g of finished soup that comes to <code>125.5 ÷ 30 = 4.2 g</code> carbs. A standard 350 g bowl contains <code>14.7 g</code> carbs, or about <strong>1.2 BU</strong> (excluding bread on the side). Save it under “Custom foods” in the <a href="/en/">BU calculator</a> so you only compute it once.</p>
           `,
         },
         {
@@ -838,9 +838,9 @@ module.exports = [
           html: `
             <p>A common slip is applying dry-grain numbers (<a href="/en/foods/buckwheat/">buckwheat</a> or <a href="/en/foods/rice/">rice</a>) to cooked servings. Cooking adds 2.5–3× water weight:</p>
             <ul>
-              <li><strong>100 g dry buckwheat</strong> (62 g carbs = 5.2 BU) yields ~<strong>280–300 g cooked</strong> → ~21 g carbs (~1.7 BU) per 100 g cooked.</li>
-              <li><strong>100 g dry rice</strong> (74 g carbs = 6.2 BU) yields ~<strong>270–300 g cooked</strong> → ~25 g carbs (~2.1 BU) per 100 g cooked.</li>
-              <li><strong>100 g dry <a href="/en/foods/pasta/">pasta</a></strong> (71 g carbs = 5.9 BU) yields ~<strong>220–250 g cooked</strong> → ~29 g carbs (~2.4 BU) per 100 g cooked.</li>
+              <li><strong>100 g dry buckwheat</strong> (62 g carbs = 5.2 BU) yields ~280–300 g cooked, or ~21 g carbs (~1.7 BU) per 100 g cooked.</li>
+              <li><strong>100 g dry rice</strong> (74 g carbs = 6.2 BU) yields ~270–300 g cooked, or ~25 g carbs (~2.1 BU) per 100 g cooked.</li>
+              <li><strong>100 g dry <a href="/en/foods/pasta/">pasta</a></strong> (71 g carbs = 5.9 BU) yields ~220–250 g cooked, or ~29 g carbs (~2.4 BU) per 100 g cooked.</li>
             </ul>
           `,
         },
@@ -849,7 +849,7 @@ module.exports = [
           heading: "Estimating bread units at restaurants and fast food",
           html: `
             <ol>
-              <li><strong>Use published nutrition charts at chains.</strong> Items like a <a href="/en/foods/big-mac/">Big Mac</a> or <a href="/en/foods/french-fries/">french fries</a> have standardized carb counts online — often more reliable than eyeballing.</li>
+              <li><strong>Use published nutrition charts at chains.</strong> Items like a <a href="/en/foods/big-mac/">Big Mac</a> or <a href="/en/foods/french-fries/">french fries</a> have standardized carb counts online, which are often more reliable than eyeballing.</li>
               <li><strong>Deconstruct the plate.</strong> Separate zero-carb protein/salad from starchy sides. A typical restaurant side of rice or pasta is 150–180 g (2.5–3.5 BU); potatoes are usually 2–2.5 BU.</li>
               <li><strong>Watch crusts, wrappers, and glazes.</strong> One 100–120 g slice of <a href="/en/foods/pizza/">pizza</a> is roughly 2.1–2.8 BU; 100 g of <a href="/en/foods/pelmeni/">pelmeni</a> is ~2 BU; sweet Asian glazes can add 0.5–1.5 BU.</li>
               <li><strong>Sum the whole meal in Meal Plate mode.</strong> Combine side, bread, sauce, and drink in one view so it fits your <a href="/en/daily-bread-units/">daily BU plan</a>.</li>
@@ -872,11 +872,11 @@ module.exports = [
         },
         {
           q: "Does reducing a stew change its bread units?",
-          a: "Total BU in the pot stays identical, but carbs per 100 g rise as water boils off — which is why weighing after cooking matters.",
+          a: "Total BU in the pot stays identical, but carbs per 100 g rise as water boils off, so weighing after cooking matters.",
         },
       ],
       ctaTitle: "Assemble your meal in Meal Plate mode",
-      ctaText: "Combine multiple foods or save your own homemade recipes in the BreadUnits calculator for instant total BU, GI, and GL.",
+      ctaText: "Combine multiple foods or save your own homemade recipes in the BreadUnits calculator to see total BU, GI, and GL together.",
     },
 
     es: {
@@ -884,9 +884,9 @@ module.exports = [
       metaDescription: "Método paso a paso para calcular unidades de pan (UP) en guisos, sopas, repostería y cereales cocidos, más reglas prácticas para comer fuera de casa.",
       eyebrow: "Cocina casera y restaurantes",
       h1: "Cómo contar unidades de pan en platos combinados, sopas y restaurantes",
-      lead: "El método «olla completa → tu plato» con ejemplo real, la relación entre cereal crudo y cocido y 4 claves para calcular con seguridad fuera de casa.",
+      lead: "El método de la olla completa al plato con un ejemplo real, la relación entre cereal crudo y cocido y 4 reglas para calcular fuera de casa.",
       readTime: "7 min de lectura",
-      quickAnswer: "En recetas caseras, suma los carbohidratos de todos los ingredientes que los contengan antes de cocinar, pesa el plato terminado, calcula los hidratos por 100 g y multiplica por tu ración — o combina todo en el modo «Plato» de la calculadora BreadUnits.",
+      quickAnswer: "En recetas caseras, suma los carbohidratos de todos los ingredientes que los contengan antes de cocinar, pesa el plato terminado, calcula los hidratos por 100 g y multiplica por tu ración. También puedes combinar todo en el modo «Plato» de la calculadora BreadUnits.",
       sections: [
         {
           id: "pot-method",
@@ -894,7 +894,7 @@ module.exports = [
           html: `
             <p>Pesar una fruta es sencillo; lo difícil llega con guisos, sopas o <a href="/es/alimentos/panqueque/">panqueques</a> caseros, donde varios ingredientes se mezclan y el agua cambia el peso total.</p>
             <div class="article-callout">
-              <p><strong>Regla de oro al cocinar:</strong> hervir u hornear cambia el <em>peso total</em> del plato por el agua, pero los <strong>gramos totales de carbohidratos en la olla no cambian</strong>.</p>
+              <p><strong>Regla básica al cocinar:</strong> hervir u hornear cambia el <em>peso total</em> del plato por el agua, pero los <strong>gramos totales de carbohidratos en la olla no cambian</strong>.</p>
             </div>
             <ol>
               <li>Anota el peso y los hidratos solo de los <strong>ingredientes con carbohidratos</strong> (papa, arroz, harina, azúcar, verduras dulces, leche). Carne, caldo, aceite y huevos cuentan como <a href="/es/alimentos-con-0-up/">0 UP</a>.</li>
@@ -920,7 +920,7 @@ module.exports = [
                   <tr><th scope="row">Zanahoria y cebolla (~7–8 g / 100 g)</th><td>200 g</td><td>15 g</td></tr>
                   <tr><th scope="row">Col (5 g / 100 g)</th><td>300 g</td><td>15 g</td></tr>
                   <tr><th scope="row">Concentrado de tomate (18 g / 100 g)</th><td>50 g</td><td>9 g</td></tr>
-                  <tr><th scope="row"><strong>Total en la olla (3.000 g cocidos)</strong></th><td>—</td><td><strong>125,5 g (~10,5 UP)</strong></td></tr>
+                  <tr><th scope="row"><strong>Total en la olla (3.000 g cocidos)</strong></th><td>-</td><td><strong>125,5 g (~10,5 UP)</strong></td></tr>
                 </tbody>
               </table>
             </div>
@@ -933,9 +933,9 @@ module.exports = [
           html: `
             <p>Un error habitual es usar cifras de cereal crudo (<a href="/es/alimentos/trigo-sarraceno/">trigo sarraceno</a> o <a href="/es/alimentos/arroz/">arroz</a>) para un plato ya hervido. Al cocer absorben 2,5–3 veces su peso en agua:</p>
             <ul>
-              <li><strong>100 g de trigo sarraceno crudo</strong> (62 g = 5,2 UP) dan ~<strong>280–300 g cocidos</strong> → ~21 g (~1,7 UP) por 100 g cocidos.</li>
-              <li><strong>100 g de arroz crudo</strong> (74 g = 6,2 UP) dan ~<strong>270–300 g cocidos</strong> → ~25 g (~2,1 UP) por 100 g cocidos.</li>
-              <li><strong>100 g de <a href="/es/alimentos/pasta/">pasta</a> cruda</strong> (71 g = 5,9 UP) dan ~<strong>220–250 g cocidos</strong> → ~29 g (~2,4 UP) por 100 g cocidos.</li>
+              <li><strong>100 g de trigo sarraceno crudo</strong> (62 g = 5,2 UP) dan ~280–300 g cocidos, es decir, ~21 g (~1,7 UP) por 100 g cocidos.</li>
+              <li><strong>100 g de arroz crudo</strong> (74 g = 6,2 UP) dan ~270–300 g cocidos, es decir, ~25 g (~2,1 UP) por 100 g cocidos.</li>
+              <li><strong>100 g de <a href="/es/alimentos/pasta/">pasta</a> cruda</strong> (71 g = 5,9 UP) dan ~220–250 g cocidos, es decir, ~29 g (~2,4 UP) por 100 g cocidos.</li>
             </ul>
           `,
         },
@@ -971,7 +971,7 @@ module.exports = [
         },
       ],
       ctaTitle: "Monta tu comida en el modo «Plato»",
-      ctaText: "Añade varios alimentos o guarda tus recetas caseras en BreadUnits para obtener UP totales, IG y CG al momento.",
+      ctaText: "Añade varios alimentos o guarda tus recetas caseras en BreadUnits para calcular UP totales, IG y CG.",
     },
   },
 
@@ -995,22 +995,22 @@ module.exports = [
       h1: "1 ХО = 10 г, 12 г чи 15 г: чому норми різні й яку обрати",
       lead: "Звідки взялися різні стандарти в Україні, Німеччині, Іспанії та США, таблиця швидкого перерахунку між системами та як не переплутати норму в щоденному підрахунку.",
       readTime: "5 хв читання",
-      quickAnswer: "Історичний європейський стандарт (німецька Broteinheit, BE) — це 12 г вуглеводів, сучасна спрощена система (KE / ración) — 10 г, а в США використовують 15 г (1 carb choice). Жодна норма не є «хибною» — головне завжди рахувати за тією самою, під яку лікар підібрав ваш вуглеводний коефіцієнт.",
+      quickAnswer: "Історичний європейський стандарт (німецька Broteinheit, BE) дорівнює 12 г вуглеводів, сучасна спрощена система (KE / ración) становить 10 г, а в США використовують 15 г (1 carb choice). Жодна з цих норм не є «хибною»: головне завжди рахувати за тією, під яку лікар підібрав ваш вуглеводний коефіцієнт.",
       sections: [
         {
           id: "why-three-norms",
           heading: "Чому у світі існують три різні норми вуглеводів",
           html: `
-            <p>Коли людина шукає таблицю хлібних одиниць в інтернеті, вона майже гарантовано натрапляє на суперечність: один сайт пише «1 ХО = 12 г», інший — «1 ХО = 10 г», а англомовні матеріали згадують 15 г. Усі три цифри реальні, просто належать до різних клінічних шкіл:</p>
+            <p>Коли людина шукає таблицю хлібних одиниць в інтернеті, вона майже напевно натрапляє на розбіжність: один сайт пише «1 ХО = 12 г», інший вказує «1 ХО = 10 г», а англомовні матеріали згадують 15 г. Усі три цифри реальні, просто належать до різних клінічних шкіл:</p>
             <div class="table-wrap">
               <table class="product-table">
                 <thead>
                   <tr><th scope="col">Норма</th><th scope="col">Назва і регіон</th><th scope="col">Чому так склалося</th></tr>
                 </thead>
                 <tbody>
-                  <tr><th scope="row"><strong>12 г</strong></th><td>ХО / BE (Broteinheit) — Україна, Німеччина, Австрія, Швейцарія</td><td>Класичний стандарт: 1 скибка <a href="/produkty/bilyi-khlib/">білого хліба</a> (~25 г) містить приблизно 12 г вуглеводів</td></tr>
-                  <tr><th scope="row"><strong>10 г</strong></th><td>ХО / KE (Kohlenhydrateinheit) / Ración — частина клінік України, Німеччини, Іспанії, Великої Британії</td><td>Зручно ділити в голові на 10 без калькулятора (наприклад, 35 г вуглеводів = рівно 3,5 од.)</td></tr>
-                  <tr><th scope="row"><strong>15 г</strong></th><td>Carbohydrate Choice / Exchange — США, Канада (ADA)</td><td>Американська система обмінних порцій (1 стандартна скибка тостового хліба або 1 середнє <a href="/produkty/yabluko/">яблуко</a> ≈ 15 г)</td></tr>
+                  <tr><th scope="row"><strong>12 г</strong></th><td>ХО / BE (Broteinheit): Україна, Німеччина, Австрія, Швейцарія</td><td>Класичний стандарт: 1 скибка <a href="/produkty/bilyi-khlib/">білого хліба</a> (~25 г) містить приблизно 12 г вуглеводів</td></tr>
+                  <tr><th scope="row"><strong>10 г</strong></th><td>ХО / KE (Kohlenhydrateinheit) / Ración: частина клінік України, Німеччини, Іспанії, Великої Британії</td><td>Зручно ділити в голові на 10 без калькулятора (наприклад, 35 г вуглеводів = рівно 3,5 од.)</td></tr>
+                  <tr><th scope="row"><strong>15 г</strong></th><td>Carbohydrate Choice / Exchange: США, Канада (ADA)</td><td>Американська система обмінних порцій (1 стандартна скибка тостового хліба або 1 середнє <a href="/produkty/yabluko/">яблуко</a> ≈ 15 г)</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1020,7 +1020,7 @@ module.exports = [
           id: "conversion-table",
           heading: "Порівняння на реальних продуктах: наскільки велика різниця",
           html: `
-            <p>Різниця між 10 г і 12 г становить <strong>20%</strong>, а між 10 г і 15 г — аж <strong>50%</strong>. Подивіться, як змінюється оцінка тих самих порцій:</p>
+            <p>Різниця між 10 г і 12 г становить 20%, а між 10 г і 15 г сягає 50%. Ось як змінюється оцінка тих самих порцій:</p>
             <div class="table-wrap">
               <table class="product-table">
                 <thead>
@@ -1035,7 +1035,7 @@ module.exports = [
                 </tbody>
               </table>
             </div>
-            <p>Зверніть увагу на останній рядок: один і той самий обід на 60 г вуглеводів дає <strong>6 ХО</strong> за норми 10 г і <strong>5 ХО</strong> за норми 12 г. Саме тому змішувати таблиці з різних сайтів небезпечно.</p>
+            <p>Один і той самий обід на 60 г вуглеводів дає <strong>6 ХО</strong> за норми 10 г і <strong>5 ХО</strong> за норми 12 г, тому змішувати таблиці з різних сайтів небезпечно.</p>
           `,
         },
         {
@@ -1043,7 +1043,7 @@ module.exports = [
           heading: "Яку норму обрати саме вам",
           html: `
             <ul>
-              <li><strong>Орієнтуйтесь на свого лікаря.</strong> Якщо ендокринолог видав вам пам’ятку або налаштував інсуліновий коефіцієнт на 1 ХО = 12 г — користуйтесь 12 г всюди. Якщо на 10 г — перемкніть калькулятор і таблицю на 10 г.</li>
+              <li><strong>Орієнтуйтесь на свого лікаря.</strong> Якщо ендокринолог видав вам пам’ятку або налаштував інсуліновий коефіцієнт під 1 ХО = 12 г, користуйтесь 12 г всюди. Якщо під 10 г, перемкніть калькулятор і таблицю на 10 г.</li>
               <li><strong>Рахуєте прямо в грамах?</strong> Багато сучасних помп і пацієнтів рахують одразу в грамах вуглеводів (співвідношення «1 од. інсуліну на X грамів вуглеводів»), бо це повністю знімає плутанину між ХО/BE/KE.</li>
               <li><strong>У BreadUnits перемикач працює всюди:</strong> на <a href="/">головному калькуляторі</a>, у <a href="/tablytsia-khlibnykh-odynyts/">повній таблиці ХО</a> та в міні-калькуляторі на кожній сторінці продукту можна в один клік обрати <strong>12 г</strong> або <strong>10 г</strong>.</li>
             </ul>
@@ -1053,7 +1053,7 @@ module.exports = [
           id: "how-to-switch",
           heading: "Чи можна перейти з 12 г на 10 г самостійно?",
           html: `
-            <p>Для простої оцінки харчування без інсуліну перехід не критичний — це лише інша шкала. Але якщо ви застосовуєте болюсний інсулін, <strong>не змінюйте норму ХО без перерахунку коефіцієнтів із лікарем</strong>: перехід із 12 г на 10 г без корекції коефіцієнта автоматично збільшить розрахункову кількість ХО на 20%.</p>
+            <p>Для звичайної оцінки харчування без інсуліну перехід не критичний, адже це лише інша шкала. Але якщо ви застосовуєте болюсний інсулін, <strong>не змінюйте норму ХО без перерахунку коефіцієнтів із лікарем</strong>: перехід із 12 г на 10 г без корекції коефіцієнта автоматично збільшить розрахункову кількість ХО на 20%.</p>
             <p>Якщо ви лише починаєте розбиратися в системі, радимо також прочитати <a href="/yak-rakhuvaty-khlibni-odynytsi/">покроковий гід із підрахунку ХО</a> та статтю про <a href="/skilky-khlibnykh-odynyts-v-den/">орієнтовну добову норму ХО</a>.</p>
           `,
         },
@@ -1069,15 +1069,15 @@ module.exports = [
         },
         {
           q: "Що таке BE та KE в німецьких таблицях?",
-          a: "BE (Broteinheit) — це класична хлібна одиниця на 12 г вуглеводів, а KE (Kohlenhydrateinheit) — вуглеводна одиниця на 10 г вуглеводів.",
+          a: "BE (Broteinheit) означає класичну хлібну одиницю на 12 г вуглеводів, а KE (Kohlenhydrateinheit) позначає вуглеводну одиницю на 10 г вуглеводів.",
         },
         {
           q: "Чи запам’ятовує калькулятор BreadUnits мою норму?",
           a: "Так. Якщо ви оберете 10 г або 12 г у калькуляторі, браузер збереже ваш вибір у локальному сховищі, і наступного разу калькулятор відкриється вже з потрібною нормою.",
         },
       ],
-      ctaTitle: "Працюйте за своєю нормою — 10 г чи 12 г",
-      ctaText: "Перемкніть стандарт одним кліком у калькуляторі або повній таблиці BreadUnits — усі 167 продуктів перерахуються миттєво.",
+      ctaTitle: "Працюйте за своєю нормою: 10 г чи 12 г",
+      ctaText: "Перемкніть стандарт одним кліком у калькуляторі або повній таблиці BreadUnits, і всі 200 продуктів перерахуються автоматично.",
     },
 
     en: {
@@ -1087,7 +1087,7 @@ module.exports = [
       h1: "1 BU = 10 g, 12 g, or 15 g: why carb norms differ and which to use",
       lead: "Where the German BE (12 g), European KE (10 g), and US carb choice (15 g) come from, a side-by-side comparison table, and why mixing charts causes 20–50% errors.",
       readTime: "5 min read",
-      quickAnswer: "The classic European Bread Unit (German Broteinheit, BE) equals 12 g of carbs, the simplified modern unit (KE / ración) equals 10 g, and US Diabetes Associations use 15 g per carb choice. None is wrong — the key is sticking strictly to the single norm your care team set.",
+      quickAnswer: "The classic European Bread Unit (German Broteinheit, BE) equals 12 g of carbs, the simplified modern unit (KE / ración) equals 10 g, and US Diabetes Associations use 15 g per carb choice. None of them is wrong; what matters is sticking strictly to the norm your care team set.",
       sections: [
         {
           id: "why-three-norms",
@@ -1100,9 +1100,9 @@ module.exports = [
                   <tr><th scope="col">Norm</th><th scope="col">Name &amp; region</th><th scope="col">Origin</th></tr>
                 </thead>
                 <tbody>
-                  <tr><th scope="row"><strong>12 g</strong></th><td>BU / BE (Broteinheit) — Germany, Austria, Switzerland, Ukraine</td><td>Historically based on 1 slice of <a href="/en/foods/white-bread/">white bread</a> (~25 g) containing ~12 g carbs</td></tr>
-                  <tr><th scope="row"><strong>10 g</strong></th><td>BU / KE (Kohlenhydrateinheit) / Ración — parts of Europe, Spain, UK</td><td>Decimal math — dividing grams by 10 in your head takes a second (35 g = 3.5 units)</td></tr>
-                  <tr><th scope="row"><strong>15 g</strong></th><td>Carbohydrate Choice / Exchange — US &amp; Canada (ADA)</td><td>Standard North American portion (1 slice of sandwich bread or 1 medium <a href="/en/foods/apple/">apple</a> ≈ 15 g)</td></tr>
+                  <tr><th scope="row"><strong>12 g</strong></th><td>BU / BE (Broteinheit): Germany, Austria, Switzerland, Ukraine</td><td>Historically based on 1 slice of <a href="/en/foods/white-bread/">white bread</a> (~25 g) containing ~12 g carbs</td></tr>
+                  <tr><th scope="row"><strong>10 g</strong></th><td>BU / KE (Kohlenhydrateinheit) / Ración: parts of Europe, Spain, UK</td><td>Decimal math: dividing grams by 10 in your head takes a second (35 g = 3.5 units)</td></tr>
+                  <tr><th scope="row"><strong>15 g</strong></th><td>Carbohydrate Choice / Exchange: US &amp; Canada (ADA)</td><td>Standard North American portion (1 slice of sandwich bread or 1 medium <a href="/en/foods/apple/">apple</a> ≈ 15 g)</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1167,8 +1167,8 @@ module.exports = [
           a: "Yes. Your 10 g or 12 g selection is saved locally in your browser so the calculator opens with your preferred setting.",
         },
       ],
-      ctaTitle: "Use your preferred norm — 10 g or 12 g",
-      ctaText: "Switch norms with one click in the BreadUnits calculator or full table — all 167 foods recalculate instantly.",
+      ctaTitle: "Use your preferred norm: 10 g or 12 g",
+      ctaText: "Switch norms with one click in the BreadUnits calculator or full table, and all 200 foods recalculate automatically.",
     },
 
     es: {
@@ -1184,16 +1184,16 @@ module.exports = [
           id: "why-three-norms",
           heading: "Por qué existen tres normas distintas en el mundo",
           html: `
-            <p>Al buscar tablas online es habitual encontrar tres cifras distintas — 10 g, 12 g y 15 g — porque cada país adoptó su propia convención clínica:</p>
+            <p>Al buscar tablas online es habitual encontrar tres cifras distintas (10 g, 12 g y 15 g), porque cada país adoptó su propia convención clínica:</p>
             <div class="table-wrap">
               <table class="product-table">
                 <thead>
                   <tr><th scope="col">Norma</th><th scope="col">Nombre y región</th><th scope="col">Origen</th></tr>
                 </thead>
                 <tbody>
-                  <tr><th scope="row"><strong>10 g</strong></th><td>Ración de HC / KE — España, gran parte de Europa, Reino Unido</td><td>Cálculo decimal directo: dividir entre 10 mentalmente (35 g = 3,5 raciones)</td></tr>
-                  <tr><th scope="row"><strong>12 g</strong></th><td>UP / BE (Broteinheit) — Alemania, Austria, Suiza, Ucrania</td><td>Estándar histórico basado en 1 rebanada de <a href="/es/alimentos/pan-blanco/">pan blanco</a> (~25 g ≈ 12 g HC)</td></tr>
-                  <tr><th scope="row"><strong>15 g</strong></th><td>Carbohydrate Choice — EE. UU. y Canadá (ADA)</td><td>Sistema norteamericano (1 rebanada de pan de molde o 1 <a href="/es/alimentos/manzana/">manzana</a> mediana ≈ 15 g)</td></tr>
+                  <tr><th scope="row"><strong>10 g</strong></th><td>Ración de HC / KE: España, gran parte de Europa, Reino Unido</td><td>Cálculo decimal directo: dividir entre 10 mentalmente (35 g = 3,5 raciones)</td></tr>
+                  <tr><th scope="row"><strong>12 g</strong></th><td>UP / BE (Broteinheit): Alemania, Austria, Suiza, Ucrania</td><td>Estándar histórico basado en 1 rebanada de <a href="/es/alimentos/pan-blanco/">pan blanco</a> (~25 g ≈ 12 g HC)</td></tr>
+                  <tr><th scope="row"><strong>15 g</strong></th><td>Carbohydrate Choice: EE. UU. y Canadá (ADA)</td><td>Sistema norteamericano (1 rebanada de pan de molde o 1 <a href="/es/alimentos/manzana/">manzana</a> mediana ≈ 15 g)</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1258,8 +1258,8 @@ module.exports = [
           a: "Sí. Al seleccionar 10 g o 12 g, tu navegador recuerda el ajuste en el almacenamiento local.",
         },
       ],
-      ctaTitle: "Calcula con tu norma — 10 g o 12 g",
-      ctaText: "Cambia entre 10 g y 12 g con un clic en la calculadora o la tabla completa de BreadUnits: los 167 alimentos se actualizan al instante.",
+      ctaTitle: "Calcula con tu norma: 10 g o 12 g",
+      ctaText: "Cambia entre 10 g y 12 g con un clic en la calculadora o la tabla completa de BreadUnits para recalcular los 200 alimentos.",
     },
   },
 ];

@@ -21,36 +21,36 @@ module.exports = [
       metaDescription: "Покрокова інструкція, як правильно рахувати хлібні одиниці (ХО): формула 12 г і 10 г, розрахунок за етикеткою, побутові мірки та типові помилки.",
       eyebrow: "Практичний посібник",
       h1: "Як рахувати хлібні одиниці: покрокова інструкція",
-      lead: "Формула для норми 12 г і 10 г, розрахунок за етикеткою магазинного продукту, таблиця побутових мірок на око та 5 помилок, яких легко уникнути.",
+      lead: "Формула для норми 12 г і 10 г, розрахунок за етикеткою з упаковки, побутові мірки без ваг і 5 типових помилок.",
       readTime: "6 хв читання",
-      quickAnswer: "Щоб порахувати хлібні одиниці, помножте вуглеводи на 100 г на вагу своєї порції, поділіть на 100 і потім поділіть на 12 (або на 10, якщо ваш лікар використовує норму 10 г). Формула: ХО = (вуглеводи / 100) × вага / 12.",
+      quickAnswer: "Щоб порахувати хлібні одиниці, помножте кількість вуглеводів на 100 г на вагу порції, поділіть на 100, а потім на 12 (або на 10, якщо ваш лікар використовує норму 10 г). Формула: ХО = (вуглеводи / 100) × вага / 12.",
       sections: [
         {
           id: "formula",
           heading: "Формула підрахунку ХО за 3 кроки",
           html: `
-            <p>Незалежно від того, рахуєте ви хліб, кашу, йогурт чи фрукт, математика завжди однакова. Вам потрібні лише два числа: <strong>вуглеводи на 100 г (або 100 мл)</strong> і <strong>вага вашої порції</strong>.</p>
+            <p>Для хліба, каші, йогурту чи фруктів розрахунок однаковий. Потрібні лише два числа: вуглеводи на 100 г (або 100 мл) і вага порції.</p>
             <div class="article-callout">
-              <p><strong>Формула:</strong> <code>ХО = (вуглеводи в 100 г ÷ 100) × вага порції ÷ 12</code><br>Якщо ваш ендокринолог призначив систему 10 г вуглеводів = 1 ХО, просто діліть на <code>10</code> замість <code>12</code>.</p>
+              <p><strong>Формула:</strong> <code>ХО = (вуглеводи в 100 г ÷ 100) × вага порції ÷ 12</code><br>Якщо ваш ендокринолог призначив систему 10 г вуглеводів = 1 ХО, діліть на <code>10</code> замість <code>12</code>.</p>
             </div>
             <ol>
               <li>Знайдіть рядок «Вуглеводи» на упаковці продукту або в <a href="/tablytsia-khlibnykh-odynyts/">таблиці хлібних одиниць</a>.</li>
               <li>Зважте свою порцію на кухонних вагах (у грамах або мілілітрах).</li>
-              <li>Підставте обидва числа у формулу або введіть їх у <a href="/">онлайн-калькулятор ХО</a> — він усе порахує автоматично.</li>
+              <li>Підставте обидва числа у формулу або введіть їх в <a href="/">онлайн-калькулятор ХО</a>, щоб отримати результат автоматично.</li>
             </ol>
           `,
         },
         {
           id: "labels",
-          heading: "Як рахувати за етикеткою: 3 реальні приклади",
+          heading: "Як рахувати за етикеткою: 3 приклади",
           html: `
-            <p>Найточніший спосіб для магазинних продуктів — брати цифру вуглеводів саме з етикетки, адже рецептури різних виробників відрізняються.</p>
+            <p>Для магазинних продуктів найточніше брати вуглеводи саме з етикетки, оскільки рецептури різних виробників відрізняються.</p>
             <h3>Приклад 1. Шматок білого хліба (50 г)</h3>
-            <p>На упаковці <a href="/produkty/bilyi-khlib/">білого хліба</a> вказано 49 г вуглеводів на 100 г. У порції 50 г буде <code>(49 ÷ 100) × 50 = 24,5 г</code> вуглеводів. Ділимо на 12: <code>24,5 ÷ 12 ≈ 2,0 ХО</code> (за норми 10 г — 2,5 ХО).</p>
+            <p>На упаковці <a href="/produkty/bilyi-khlib/">білого хліба</a> вказано 49 г вуглеводів на 100 г. У порції 50 г буде <code>(49 ÷ 100) × 50 = 24,5 г</code> вуглеводів. Ділимо на 12: <code>24,5 ÷ 12 ≈ 2,0 ХО</code> (за норми 10 г це 2,5 ХО).</p>
             <h3>Приклад 2. Натуральний йогурт без цукру (200 г)</h3>
-            <p>У <a href="/produkty/yohurt/">натуральному йогурті</a> близько 5 г вуглеводів на 100 г. У баночці 200 г виходить <code>(5 ÷ 100) × 200 = 10 г</code> вуглеводів, тобто <code>10 ÷ 12 ≈ 0,8 ХО</code> (за норми 10 г — рівно 1,0 ХО).</p>
+            <p>У <a href="/produkty/yohurt/">натуральному йогурті</a> близько 5 г вуглеводів на 100 г. У баночці 200 г виходить <code>(5 ÷ 100) × 200 = 10 г</code> вуглеводів, тобто <code>10 ÷ 12 ≈ 0,8 ХО</code> (за норми 10 г це рівно 1,0 ХО).</p>
             <h3>Приклад 3. Суха гречка перед варінням (60 г)</h3>
-            <p>У <a href="/produkty/hretchka/">сухій гречці</a> 62 г вуглеводів на 100 г. Якщо зважити 60 г сухої крупи на одну порцію, це <code>(62 ÷ 100) × 60 = 37,2 г</code> вуглеводів, або <code>37,2 ÷ 12 = 3,1 ХО</code>. Після варіння крупа вбере воду й стане важчою приблизно в 2,5–3 рази, але загальна кількість ХО у вашій тарілці залишиться тією самою — 3,1 ХО.</p>
+            <p>У <a href="/produkty/hretchka/">сухій гречці</a> 62 г вуглеводів на 100 г. Якщо зважити 60 г сухої крупи на одну порцію, це <code>(62 ÷ 100) × 60 = 37,2 г</code> вуглеводів, або <code>37,2 ÷ 12 = 3,1 ХО</code>. Після варіння крупа вбере воду й стане важчою приблизно в 2,5–3 рази, але в тарілці все одно залишиться 3,1 ХО.</p>
           `,
         },
         {
@@ -81,14 +81,14 @@ module.exports = [
           id: "no-count",
           heading: "Що зазвичай не рахують у хлібних одиницях",
           html: `
-            <p>Не кожен продукт на тарілці дає ХО. У стандартному підрахунку не враховують продукти, де вуглеводів майже немає:</p>
+            <p>У стандартному підрахунку ХО зазвичай не враховують продукти, де вуглеводів майже немає:</p>
             <ul>
-              <li><strong>М’ясо, птиця, риба, яйця, вершкове масло та олії</strong> — за умови, що страва без панірування, кляру й солодких соусів;</li>
-              <li><strong>Тверді сири та кисломолочний сир без цукру</strong> (у звичайних порціях до 100 г);</li>
-              <li><strong>Більшість некрохмалистих овочів і зелені</strong>: огірки, помідори, капуста, броколі, кабачки, шпинат, листові салати, болгарський перець у стандартній порції до 150–200 г;</li>
-              <li><strong>Вода, чай і чорна кава без цукру та молока.</strong></li>
+              <li>М’ясо, птиця, риба, яйця, вершкове масло та олії, якщо страва без панірування, кляру й солодких соусів;</li>
+              <li>Тверді сири та кисломолочний сир без цукру (у звичайних порціях до 100 г);</li>
+              <li>Більшість некрохмалистих овочів і зелені: огірки, помідори, капуста, броколі, кабачки, шпинат, листові салати, болгарський перець у порції до 150–200 г;</li>
+              <li>Вода, чай і чорна кава без цукру та молока.</li>
             </ul>
-            <p>Водночас велика порція жирної або білкової їжі (наприклад, <a href="/produkty/pitsa/">піца</a> чи шашлик із гарніром) може сповільнювати підйом глюкози й давати відкладене підвищення через 3–4 години — цю особливість варто обговорити з лікарем.</p>
+            <p>Велика порція жирної або білкової їжі (наприклад, <a href="/produkty/pitsa/">піца</a> чи шашлик із гарніром) може сповільнювати засвоєння вуглеводів і давати відкладений підйом глюкози через 3–4 години. Як компенсувати такі страви, варто обговорити з лікарем.</p>
           `,
         },
         {
@@ -96,13 +96,13 @@ module.exports = [
           heading: "5 найчастіших помилок у підрахунку ХО",
           html: `
             <ol>
-              <li><strong>Плутанина між сухою та вареною крупою.</strong> У 100 г сухої гречки чи рису ~62–74 г вуглеводів, а у 100 г готової каші — лише 15–25 г. Завжди перевіряйте, до якого стану належить цифра в таблиці.</li>
-              <li><strong>Зважування фруктів зі шкіркою та кісточками.</strong> Для банана, апельсина, кавуна чи сливи рахується саме їстівна м’якоть, а не вага цілого плоду.</li>
+              <li><strong>Плутанина між сухою та вареною крупою.</strong> У 100 г сухої гречки чи рису ~62–74 г вуглеводів, а у 100 г готової каші лише 15–25 г. Завжди перевіряйте, до якого стану належить цифра в таблиці.</li>
+              <li><strong>Зважування фруктів зі шкіркою та кісточками.</strong> Для банана, апельсина, кавуна чи сливи рахують лише їстівну м’якоть, без ваги цілого плоду.</li>
               <li><strong>Ігнорування рідких вуглеводів.</strong> Склянка лате з молоком, кефіру або соку легко додає 1–2 ХО, які засвоюються швидше за тверду їжу.</li>
               <li><strong>Змішування норм 10 г і 12 г.</strong> Якщо ви звикли ділити на 12, а таблиця в інтернеті складена під 10 г, розбіжність сягатиме 20%. Користуйтеся однією нормою постійно.</li>
-              <li><strong>Орієнтація на «кислий смак».</strong> Кисле зелене яблуко містить майже стільки ж вуглеводів, як солодке червоне — вирішальною є вага, а не відчуття солодкості.</li>
+              <li><strong>Орієнтація на кислий смак.</strong> Кисле зелене яблуко містить майже стільки ж вуглеводів, як солодке червоне. Вирішальною є вага, а не відчуття солодкості.</li>
             </ol>
-            <p>Також важливо враховувати не лише скільки ХО ви з’їли, а й загальний денний обсяг: читайте окремий гайд <a href="/skilky-khlibnykh-odynyts-v-den/">«Скільки хлібних одиниць можна їсти в день»</a>.</p>
+            <p>Про добову кількість вуглеводів і їх розподіл між прийомами їжі читайте в статті <a href="/skilky-khlibnykh-odynyts-v-den/">«Скільки хлібних одиниць можна їсти в день»</a>.</p>
           `,
         },
       ],
@@ -121,11 +121,11 @@ module.exports = [
         },
         {
           q: "Чому в одних джерелах 1 ХО = 10 г, а в інших 12 г?",
-          a: "Класична європейська школа діабетології використовує 12 г вуглеводів (історично 1 скибка хліба), а частина лікарів радить 10 г для простішого рахунку в голові. У калькуляторі BreadUnits можна обрати обидва варіанти — головне не змішувати їх.",
+          a: "Класична європейська школа діабетології використовує 12 г вуглеводів (історично 1 скибка хліба), а частина лікарів радить 10 г для простішого рахунку в голові. У калькуляторі BreadUnits доступні обидві норми, головне користуватися однією й не змішувати їх.",
         },
       ],
-      ctaTitle: "Порахуйте свою порцію прямо зараз",
-      ctaText: "Оберіть один із 167 продуктів або введіть цифру з етикетки — калькулятор покаже точну кількість ХО та глікемічний індекс.",
+      ctaTitle: "Порахуйте ХО для своєї порції",
+      ctaText: "Оберіть один із 200 продуктів або введіть вуглеводи з етикетки, щоб отримати кількість ХО та глікемічний індекс.",
     },
 
     en: {
@@ -133,7 +133,7 @@ module.exports = [
       metaDescription: "Step-by-step guide on how to calculate bread units (BU): 12 g vs 10 g formula, reading nutrition labels, household measures and 5 common mistakes.",
       eyebrow: "Practical guide",
       h1: "How to calculate bread units: step-by-step guide",
-      lead: "The 12 g and 10 g formula, real nutrition-label examples, quick household estimates without a scale, and five common pitfalls to avoid.",
+      lead: "How the 12 g and 10 g formula works, three label examples, rough household estimates without a scale, and five common counting mistakes.",
       readTime: "6 min read",
       quickAnswer: "To calculate bread units (BU), multiply carbohydrates per 100 g by your portion weight in grams, divide by 100, and then divide by 12 (or 10 if your doctor uses the 10 g norm). Formula: BU = (carbs per 100 g ÷ 100) × portion weight ÷ 12.",
       sections: [
@@ -141,7 +141,7 @@ module.exports = [
           id: "formula",
           heading: "The 3-step bread-unit formula",
           html: `
-            <p>Whether you are counting bread, oatmeal, yogurt or fruit, the math is identical. You only need two values: <strong>carbs per 100 g (or 100 ml)</strong> and your <strong>portion weight</strong>.</p>
+            <p>The math is the same for bread, oatmeal, yogurt, or fruit. You need two numbers: carbs per 100 g (or 100 ml) and the weight of your portion.</p>
             <div class="article-callout">
               <p><strong>Formula:</strong> <code>BU = (carbs per 100 g ÷ 100) × portion weight ÷ 12</code><br>If your diabetes team uses 10 g carbs = 1 BU, divide by <code>10</code> instead of <code>12</code>.</p>
             </div>
@@ -195,12 +195,12 @@ module.exports = [
           html: `
             <p>Foods with negligible carbohydrates are generally excluded from standard BU counting:</p>
             <ul>
-              <li><strong>Meat, poultry, fish, eggs, butter and oils</strong> (without breading, batter or sweet glazes);</li>
-              <li><strong>Hard cheeses and plain cottage cheese</strong> in regular portions;</li>
-              <li><strong>Most non-starchy vegetables and leafy greens</strong> (cucumber, tomato, cabbage, broccoli, spinach, zucchini) in typical servings;</li>
-              <li><strong>Water, unsweetened tea and black coffee.</strong></li>
+              <li>Meat, poultry, fish, eggs, butter, and oils (without breading, batter, or sweet glazes);</li>
+              <li>Hard cheeses and plain cottage cheese in regular portions;</li>
+              <li>Most non-starchy vegetables and leafy greens (cucumber, tomato, cabbage, broccoli, spinach, zucchini) in typical servings;</li>
+              <li>Water, unsweetened tea, and black coffee.</li>
             </ul>
-            <p>Keep in mind that heavy fat-and-protein meals (like <a href="/en/foods/pizza/">pizza</a>) can delay glucose rises by several hours — ask your clinician how to handle mixed meals.</p>
+            <p>Heavy fat-and-protein meals (such as <a href="/en/foods/pizza/">pizza</a>) can delay a blood glucose rise by several hours. Ask your clinician how to handle mixed meals.</p>
           `,
         },
         {
@@ -214,7 +214,7 @@ module.exports = [
               <li><strong>Switching between 10 g and 12 g tables.</strong> Mixing norms creates a 20% calculation error.</li>
               <li><strong>Judging carbs by sour taste.</strong> Tart green apples have almost as many carbs per 100 g as sweet red ones.</li>
             </ol>
-            <p>Next step: see our guide on <a href="/en/daily-bread-units/">how many bread units per day</a> and how to split them across meals.</p>
+            <p>For daily carb targets and meal distribution, see <a href="/en/daily-bread-units/">how many bread units per day</a>.</p>
           `,
         },
       ],
@@ -236,8 +236,8 @@ module.exports = [
           a: "Traditional European bread-unit systems define 1 BU as 12 g of carbs (one slice of bread), while 10 g is easier for mental math. Pick the norm your doctor recommends and stick to it consistently.",
         },
       ],
-      ctaTitle: "Calculate your meal portion now",
-      ctaText: "Choose from 167 foods or type the exact carbs from your package label to get instant bread units and glycemic index.",
+      ctaTitle: "Calculate your meal portion",
+      ctaText: "Choose from 200 foods or enter the carbs from your package label to see bread units and glycemic index.",
     },
 
     es: {
@@ -245,7 +245,7 @@ module.exports = [
       metaDescription: "Guía paso a paso para calcular unidades de pan (UP): fórmula de 12 g y 10 g, lectura de etiquetas, medidas caseras y 5 errores frecuentes.",
       eyebrow: "Guía práctica",
       h1: "Cómo calcular las unidades de pan paso a paso",
-      lead: "Fórmula con norma de 12 g y 10 g, ejemplos reales con etiquetas, medidas caseras sin báscula y los cinco errores más habituales.",
+      lead: "Fórmula con norma de 12 g y 10 g, tres ejemplos con etiquetas, medidas caseras sin báscula y cinco errores habituales.",
       readTime: "6 min de lectura",
       quickAnswer: "Para calcular las unidades de pan (UP), multiplica los carbohidratos por 100 g por el peso de tu porción, divide entre 100 y después divide entre 12 (o entre 10 si tu médico usa la norma de 10 g). Fórmula: UP = (hidratos / 100) × peso / 12.",
       sections: [
@@ -253,7 +253,7 @@ module.exports = [
           id: "formula",
           heading: "La fórmula en 3 pasos",
           html: `
-            <p>Tanto para pan como para cereales, yogur o fruta, el cálculo siempre usa los mismos dos datos: <strong>hidratos por 100 g (o 100 ml)</strong> y <strong>peso de la ración</strong>.</p>
+            <p>Para pan, cereales, yogur o fruta, el cálculo usa siempre los mismos dos datos: hidratos por 100 g (o 100 ml) y peso de la ración.</p>
             <div class="article-callout">
               <p><strong>Fórmula:</strong> <code>UP = (carbohidratos por 100 g ÷ 100) × peso de la ración ÷ 12</code><br>Si tu médico utiliza la norma de 10 g de carbohidratos = 1 UP, divide entre <code>10</code>.</p>
             </div>
@@ -266,7 +266,7 @@ module.exports = [
         },
         {
           id: "labels",
-          heading: "Cálculo con etiquetas: 3 ejemplos reales",
+          heading: "Cálculo con etiquetas: 3 ejemplos",
           html: `
             <p>En productos envasados, la etiqueta nutricional del fabricante es siempre la fuente más fiable.</p>
             <h3>Ejemplo 1. Rebanada de pan blanco (50 g)</h3>
@@ -307,10 +307,10 @@ module.exports = [
           html: `
             <p>En el conteo habitual no se cuentan los alimentos con muy pocos carbohidratos:</p>
             <ul>
-              <li><strong>Carnes, aves, pescados, huevos y aceites</strong> sin rebozados ni salsas azucaradas;</li>
-              <li><strong>Quesos curados y requesón sin azúcar</strong> en raciones moderadas;</li>
-              <li><strong>Verduras no feculentas</strong> (pepino, tomate, col, brócoli, espinaca, calabacín) en raciones normales;</li>
-              <li><strong>Agua, té y café solo sin azúcar ni leche.</strong></li>
+              <li>Carnes, aves, pescados, huevos y aceites sin rebozados ni salsas azucaradas;</li>
+              <li>Quesos curados y requesón sin azúcar en raciones moderadas;</li>
+              <li>Verduras no feculentas (pepino, tomate, col, brócoli, espinaca, calabacín) en raciones normales;</li>
+              <li>Agua, té y café solo sin azúcar ni leche.</li>
             </ul>
             <p>Recuerda que comidas ricas en grasa y proteína (como la <a href="/es/alimentos/pizza/">pizza</a>) pueden retrasar la subida de glucosa; consulta con tu endocrinólogo cómo gestionarlas.</p>
           `,
@@ -326,7 +326,7 @@ module.exports = [
               <li><strong>Mezclar tablas de 10 g y 12 g.</strong> Genera un desfase del 20 %.</li>
               <li><strong>Guiarse por el sabor ácido.</strong> Una manzana verde ácida tiene casi los mismos hidratos por 100 g que una roja dulce.</li>
             </ol>
-            <p>Continúa leyendo: <a href="/es/cuantas-unidades-de-pan-al-dia/">cuántas unidades de pan se pueden comer al día</a>.</p>
+            <p>Para ver cómo repartir el total diario, consulta <a href="/es/cuantas-unidades-de-pan-al-dia/">cuántas unidades de pan se pueden comer al día</a>.</p>
           `,
         },
       ],
@@ -348,8 +348,8 @@ module.exports = [
           a: "La referencia europea clásica usa 12 g (una rebanada de pan), mientras que 10 g facilita el cálculo mental. Lo más importante es usar siempre la misma norma.",
         },
       ],
-      ctaTitle: "Calcula tu ración ahora mismo",
-      ctaText: "Elige entre 167 alimentos o introduce los carbohidratos de la etiqueta para obtener al instante las UP y el índice glucémico.",
+      ctaTitle: "Calcula las UP de tu ración",
+      ctaText: "Elige entre 200 alimentos o introduce los carbohidratos de la etiqueta para ver las UP y el índice glucémico.",
     },
   },
 
@@ -371,7 +371,7 @@ module.exports = [
       metaDescription: "Орієнтовна добова норма хлібних одиниць (ХО) для дорослих: 18–25 ХО, таблиця за рівнем активності, розподіл по прийомах їжі та приклад меню на день.",
       eyebrow: "Планування раціону",
       h1: "Скільки хлібних одиниць можна їсти в день",
-      lead: "Орієнтовні добові норми ХО для дорослих, як розподілити вуглеводи між основними прийомами їжі та приклад збалансованого меню на один день.",
+      lead: "Орієнтовні добові норми ХО для дорослих, розподіл вуглеводів між прийомами їжі та приклад меню на день.",
       readTime: "6 хв читання",
       quickAnswer: "Орієнтовна добова потреба дорослої людини у вуглеводах за рекомендаціями ЦГЗ МОЗ України становить близько 18–25 ХО на день (при помірній активності). За зниження ваги або малорухливого способу життя норму часто зменшують до 10–18 ХО, а за високої фізичної активності вона може перевищувати 25 ХО. Точну норму визначає ендокринолог.",
       sections: [
@@ -379,7 +379,7 @@ module.exports = [
           id: "daily-table",
           heading: "Орієнтовна добова норма ХО залежно від активності",
           html: `
-            <p>Єдиної цифри «для всіх» не існує: потреба у вуглеводах залежить від віку, ваги, зросту, типу цукрового діабету, терапії та щоденних витрат енергії. Нижче наведено узагальнені орієнтири для дорослих (за норми 1 ХО = 12 г вуглеводів):</p>
+            <p>Потреба у вуглеводах індивідуальна й залежить від віку, ваги, зросту, типу цукрового діабету, терапії та щоденних витрат енергії. Орієнтовні діапазони для дорослих за норми 1 ХО = 12 г вуглеводів:</p>
             <div class="table-wrap">
               <table class="product-table">
                 <thead>
@@ -394,7 +394,7 @@ module.exports = [
               </table>
             </div>
             <div class="article-callout">
-              <p><strong>Важливо:</strong> ці цифри — освітній орієнтир, а не призначення. Для дітей, підлітків, вагітних жінок та людей із низьковуглеводним планом харчування добова норма розраховується індивідуально з ендокринологом або дієтологом.</p>
+              <p><strong>Важливо:</strong> ці цифри мають довідковий характер і не замінюють лікарських призначень. Для дітей, підлітків, вагітних жінок і людей на низьковуглеводному харчуванні добову норму розраховує ендокринолог або дієтолог.</p>
             </div>
           `,
         },
@@ -402,21 +402,21 @@ module.exports = [
           id: "meal-split",
           heading: "Як розподілити ХО протягом дня",
           html: `
-            <p>Навіть якщо добова сума в межах норми, з’їсти 10 ХО за один раз — майже гарантований різкий стрибок глюкози. У діабетології зазвичай радять рівномірний розподіл:</p>
+            <p>Навіть якщо добова сума вкладається в норму, 10 ХО за один прийом їжі майже напевно спричинять різкий підйом глюкози. Зазвичай вуглеводи розподіляють рівномірно:</p>
             <ul>
               <li><strong>Сніданок:</strong> 3–5 ХО (у багатьох людей чутливість до інсуліну зранку нижча, тому зручніше обирати повільні вуглеводи);</li>
               <li><strong>Обід:</strong> 4–6 ХО (найбільший прийом їжі дня);</li>
               <li><strong>Вечеря:</strong> 3–5 ХО (бажано за 2–3 години до сну);</li>
               <li><strong>Перекуси (за потреби):</strong> по 1–2 ХО.</li>
             </ul>
-            <p>Практичний орієнтир — <strong>не перевищувати 5–7 ХО за один основний прийом їжі</strong>, а половину тарілки заповнювати некрохмалистими овочами (правило тарілки: 50% овочі, 25% білок, 25% складні вуглеводи).</p>
+            <p>На практиці зручно обмежуватися 5–7 ХО за один основний прийом їжі, а половину тарілки заповнювати некрохмалистими овочами (правило тарілки: 50% овочі, 25% білок, 25% складні вуглеводи).</p>
           `,
         },
         {
           id: "t1-vs-t2",
           heading: "Діабет 1-го і 2-го типу: у чому різниця підходу",
           html: `
-            <p><strong>При цукровому діабеті 1-го типу</strong> (на базис-болюсній інсулінотерапії) система ХО дає гнучкість: людина рахує кількість ХО в конкретній порції й підбирає болюсний інсулін за своїм індивідуальним вуглеводним коефіцієнтом. Жорсткого «єдиного ліміту» може не бути, проте помірні порції та стабільний режим суттєво полегшують компенсацію.</p>
+            <p><strong>При цукровому діабеті 1-го типу</strong> (на базис-болюсній інсулінотерапії) система ХО дає гнучкість: людина рахує кількість ХО в конкретній порції й підбирає болюсний інсулін за своїм індивідуальним вуглеводним коефіцієнтом. Жорсткого «єдиного ліміту» може не бути, проте помірні порції та стабільний режим полегшують компенсацію.</p>
             <p><strong>При цукровому діабеті 2-го типу</strong> (на дієті або таблетованих препаратах) підрахунок ХО допомагає тримати рівномірне вуглеводне навантаження протягом дня, контролювати вагу й обирати продукти з нижчим <a href="/#glycemic-index">глікемічним індексом</a>.</p>
           `,
         },
@@ -424,7 +424,7 @@ module.exports = [
           id: "sample-day",
           heading: "Приклад денного меню на ~16–17 ХО",
           html: `
-            <p>Ось наочний приклад того, як виглядає розподіл хлібних одиниць за норми 12 г із продуктів нашої бази:</p>
+            <p>Розподіл хлібних одиниць за норми 12 г на прикладі продуктів із нашої бази:</p>
             <div class="table-wrap">
               <table class="product-table">
                 <thead>
@@ -462,8 +462,8 @@ module.exports = [
           a: "Так, у добову кількість входять усі вуглеводні продукти й напої, включно з перекусами, фруктами, молоком у каві та соками.",
         },
       ],
-      ctaTitle: "Зберіть свій денний раціон без помилок",
-      ctaText: "Перевірте кількість ХО в кожній порції за допомогою калькулятора або відкрийте повну таблицю на 167 продуктів.",
+      ctaTitle: "Порахуйте ХО для денного раціону",
+      ctaText: "Перевірте кількість ХО в кожній порції за допомогою калькулятора або відкрийте повну таблицю на 200 продуктів.",
     },
 
     en: {
@@ -471,7 +471,7 @@ module.exports = [
       metaDescription: "Typical daily bread units (BU) for adults: 18–25 BU benchmark, activity-level table, meal distribution rules and a sample 1-day menu.",
       eyebrow: "Meal planning",
       h1: "How many bread units per day?",
-      lead: "Typical daily bread-unit benchmarks by activity level, how to distribute carbs across meals, and a practical sample menu for one day.",
+      lead: "Daily bread-unit ranges by activity level, how to spread carbs across meals, and a one-day sample menu.",
       readTime: "6 min read",
       quickAnswer: "For an average adult, typical daily carbohydrate guidelines correspond to roughly 18–25 BU per day (at moderate activity). For weight management or sedentary routines this is often lower (10–18 BU), while active lifestyles may require 22–28+ BU. Your exact daily target should be set with your endocrinologist or dietitian.",
       sections: [
@@ -479,7 +479,7 @@ module.exports = [
           id: "daily-table",
           heading: "Approximate daily BU guidelines by activity level",
           html: `
-            <p>There is no single universal daily number — carb needs depend on age, weight, diabetes type, medication and activity. Below are general adult reference ranges (using 1 BU = 12 g carbs):</p>
+            <p>Carb needs vary by age, weight, diabetes type, medication, and activity level. These reference ranges apply to adults using 1 BU = 12 g of carbs:</p>
             <div class="table-wrap">
               <table class="product-table">
                 <thead>
@@ -494,7 +494,7 @@ module.exports = [
               </table>
             </div>
             <div class="article-callout">
-              <p><strong>Note:</strong> These figures are educational estimates, not a prescription. Children, pregnant women and people following low-carb plans require individualized targets from a healthcare professional.</p>
+              <p><strong>Note:</strong> These figures are reference estimates, not medical prescriptions. Children, pregnant women, and people on low-carb plans need individualized targets from a clinician.</p>
             </div>
           `,
         },
@@ -509,12 +509,12 @@ module.exports = [
               <li><strong>Dinner:</strong> 3–5 BU;</li>
               <li><strong>Snacks (if needed):</strong> 1–2 BU each.</li>
             </ul>
-            <p>A common practical rule is staying under <strong>5–7 BU in a single meal</strong> and pairing carbs with non-starchy vegetables and protein (the 50% vegetables / 25% protein / 25% complex carbs plate).</p>
+            <p>A useful rule of thumb is staying under 5–7 BU in a single meal and pairing carbs with non-starchy vegetables and protein (50% vegetables, 25% protein, 25% complex carbs).</p>
           `,
         },
         {
           id: "t1-vs-t2",
-          heading: "Type 1 vs Type 2 diabetes",
+          heading: "Type 1 and type 2 diabetes",
           html: `
             <p><strong>In type 1 diabetes</strong> (basal-bolus insulin), bread units provide flexibility: you count the BU in each meal and match insulin using your personal carb-to-insulin ratio. Even so, moderate meal sizes make blood glucose easier to predict.</p>
             <p><strong>In type 2 diabetes</strong> (lifestyle or oral medications), daily BU guidelines help keep carb load consistent, support weight goals, and prioritize lower-<a href="/en/#glycemic-index">glycemic-index</a> foods.</p>
@@ -524,7 +524,7 @@ module.exports = [
           id: "sample-day",
           heading: "Sample 1-day menu (~15–17 BU)",
           html: `
-            <p>Here is how a balanced day looks using values from our 12 g database:</p>
+            <p>One-day example using the 12 g norm from our food table:</p>
             <div class="table-wrap">
               <table class="product-table">
                 <thead>
@@ -540,14 +540,14 @@ module.exports = [
                 </tbody>
               </table>
             </div>
-            <p>Total: <strong>~15.0 BU</strong>. Need help calculating your own portions? Read <a href="/en/how-to-calculate-bread-units/">how to calculate bread units</a>.</p>
+            <p>Total: <strong>~15.0 BU</strong>. For step-by-step portion math, see <a href="/en/how-to-calculate-bread-units/">how to calculate bread units</a>.</p>
           `,
         },
       ],
       faq: [
         {
           q: "How many bread units should I eat in one meal?",
-          a: "Most guidelines suggest 3–5 BU for breakfast or dinner and up to 5–7 BU for lunch. Larger carb loads in a single sitting are harder to smooth out.",
+          a: "Most guidelines suggest 3–5 BU for breakfast or dinner and up to 5–7 BU for lunch. Larger carb loads in a single sitting are harder to keep stable without a spike.",
         },
         {
           q: "Is eating under 10 BU per day safe?",
@@ -559,11 +559,11 @@ module.exports = [
         },
         {
           q: "Do snacks and drinks count toward the daily BU total?",
-          a: "Yes — every carbohydrate source counts, including fruit snacks, milk in coffee, kefir and juices.",
+          a: "Yes. Every carbohydrate source counts, including fruit snacks, milk in coffee, kefir, and juices.",
         },
       ],
-      ctaTitle: "Plan your portions accurately",
-      ctaText: "Check exact bread units for every meal in our calculator or browse the full 167-food table.",
+      ctaTitle: "Plan your daily portions",
+      ctaText: "Check bread units for each meal in the calculator or browse the 200-food table.",
     },
 
     es: {
@@ -609,12 +609,12 @@ module.exports = [
               <li><strong>Cena:</strong> 3–5 UP;</li>
               <li><strong>Meriendas (si procede):</strong> 1–2 UP.</li>
             </ul>
-            <p>Como norma práctica suele recomendarse <strong>no superar 5–7 UP en una sola comida</strong> y aplicar el método del plato (50 % verduras, 25 % proteína y 25 % hidratos complejos).</p>
+            <p>Como pauta habitual conviene no superar las 5–7 UP en una sola comida y aplicar el método del plato (50 % verduras, 25 % proteína y 25 % hidratos complejos).</p>
           `,
         },
         {
           id: "t1-vs-t2",
-          heading: "Diabetes tipo 1 vs diabetes tipo 2",
+          heading: "Diabetes tipo 1 y diabetes tipo 2",
           html: `
             <p><strong>En diabetes tipo 1</strong> el conteo de UP ofrece flexibilidad para ajustar la insulina rápida según tu ratio individual, aunque mantener raciones moderadas facilita el control.</p>
             <p><strong>En diabetes tipo 2</strong> las UP ayudan a estabilizar la carga de carbohidratos, controlar el peso y priorizar alimentos de <a href="/es/#glycemic-index">índice glucémico</a> más bajo.</p>
@@ -662,8 +662,8 @@ module.exports = [
           a: "Sí, cuentan todos los hidratos del día: frutas, leche del café, kéfir y zumos.",
         },
       ],
-      ctaTitle: "Organiza tus raciones con precisión",
-      ctaText: "Comprueba las UP de cada alimento en la calculadora o consulta la tabla completa de 167 alimentos.",
+      ctaTitle: "Calcula tus raciones diarias",
+      ctaText: "Comprueba las UP de cada alimento en la calculadora o consulta la tabla completa de 200 alimentos.",
     },
   },
 
@@ -687,31 +687,31 @@ module.exports = [
       h1: "Хлібні одиниці (ХО): що це і як ними користуватися",
       lead: "Просте пояснення системи хлібних одиниць для початківців: звідки взялася назва, чим ХО відрізняються від калорій і ГІ та як швидко освоїти підрахунок.",
       readTime: "5 хв читання",
-      quickAnswer: "Хлібна одиниця (ХО) — це умовна міра вуглеводів у їжі, яка дорівнює 12 г засвоюваних вуглеводів (у частині методик — 10 г). Назва походить від того, що приблизно стільки вуглеводів містить одна стандартна скибка хліба вагою 25 г. Система створена, щоб швидко оцінювати порції й взаємозамінювати продукти.",
+      quickAnswer: "Хлібна одиниця (ХО) дорівнює 12 г засвоюваних вуглеводів (у частині методик 10 г). Назва походить від того, що приблизно стільки вуглеводів містить одна стандартна скибка хліба вагою 25 г. Ця міра допомагає швидко оцінювати порції й замінювати одні продукти іншими.",
       sections: [
         {
           id: "meaning",
           heading: "Що таке 1 хлібна одиниця і чому саме «хлібна»",
           html: `
-            <p>Щодня рахувати вуглеводи з точністю до грама незручно, особливо на старті після встановлення діагнозу. Тому німецькі й європейські ендокринологи запровадили просту «мірку» — <strong>1 хлібну одиницю (1 ХО)</strong>, яка відповідає одному шматочку <a href="/produkty/bilyi-khlib/">білого</a> або <a href="/produkty/zhytnii-khlib/">житнього хліба</a> (близько 25–30 г, або 12 г вуглеводів).</p>
-            <p>За довідковими даними, 1 ХО без компенсації інсуліном здатна підвищити рівень глюкози в крові приблизно на <strong>1,5–2,0 ммоль/л</strong> (точна реакція індивідуальна й залежить від маси тіла та чутливості до інсуліну). Завдяки системі ХО ви легко можете замінити один продукт іншим: наприклад, 1 скибку хліба — на 1 склянку <a href="/produkty/moloko/">молока</a> або половину <a href="/produkty/banan/">банана</a>.</p>
+            <p>Щодня рахувати вуглеводи з точністю до грама незручно, особливо одразу після встановлення діагнозу. Тому європейські ендокринологи запровадили простішу мірку: 1 хлібну одиницю (1 ХО), яка відповідає одній скибці <a href="/produkty/bilyi-khlib/">білого</a> або <a href="/produkty/zhytnii-khlib/">житнього хліба</a> (близько 25–30 г, або 12 г вуглеводів).</p>
+            <p>За довідковими даними, 1 ХО без компенсації інсуліном підвищує рівень глюкози в крові приблизно на 1,5–2,0 ммоль/л (точна реакція залежить від маси тіла та чутливості до інсуліну). У межах цієї системи продукти легко взаємозамінювати: 1 скибку хліба можна замінити склянкою <a href="/produkty/moloko/">молока</a> або половиною <a href="/produkty/banan/">банана</a>.</p>
           `,
         },
         {
           id: "12-vs-10",
           heading: "12 г чи 10 г вуглеводів: яку норму обрати",
           html: `
-            <p>В Україні та більшості країн Європи традиційно використовують <strong>1 ХО = 12 г вуглеводів</strong>. Водночас частина лікарів і пацієнтів обирає <strong>10 г</strong>, тому що на 10 легко ділити в голові (наприклад, 35 г вуглеводів = 3,5 ХО).</p>
+            <p>В Україні та більшості країн Європи традиційно використовують 1 ХО = 12 г вуглеводів. Частина лікарів і пацієнтів обирає 10 г, бо на 10 простіше ділити в голові (наприклад, 35 г вуглеводів = 3,5 ХО).</p>
             <div class="article-callout">
-              <p><strong>Головне правило:</strong> немає «правильної» чи «неправильної» норми — важливо користуватися тією, під яку ваш ендокринолог налаштував вуглеводні коефіцієнти, і не змішувати 10 г і 12 г у різних таблицях.</p>
+              <p><strong>Головне правило:</strong> жодна з норм не є єдино правильною. Користуйтеся тією, під яку ваш ендокринолог налаштував вуглеводні коефіцієнти, і не змішуйте таблиці на 10 г і 12 г.</p>
             </div>
           `,
         },
         {
           id: "bu-gi-kcal",
-          heading: "Хлібні одиниці vs Глікемічний індекс vs Калорії",
+          heading: "Хлібні одиниці, глікемічний індекс і калорії",
           html: `
-            <p>Початківці часто плутають ці три показники. Насправді вони відповідають на три різні запитання:</p>
+            <p>Ці три показники часто плутають, хоча кожен із них відповідає на окреме запитання:</p>
             <div class="table-wrap">
               <table class="product-table">
                 <thead>
@@ -724,7 +724,7 @@ module.exports = [
                 </tbody>
               </table>
             </div>
-            <p><strong>Наочний приклад:</strong> 1 ХО <a href="/produkty/bilyi-khlib/">білого хліба</a> (24,5 г, ГІ 75) і 1 ХО <a href="/produkty/perlivka/">перловки</a> (17,9 г сухої, ГІ 28) або <a href="/produkty/yabluko/">яблука</a> (109 г, ГІ 35) містять однакові 12 г вуглеводів, але білий хліб дасть значно швидший підйом цукру, ніж перловка чи ціле яблуко.</p>
+            <p><strong>Приклад:</strong> 1 ХО <a href="/produkty/bilyi-khlib/">білого хліба</a> (24,5 г, ГІ 75) і 1 ХО <a href="/produkty/perlivka/">перловки</a> (17,9 г сухої, ГІ 28) або <a href="/produkty/yabluko/">яблука</a> (109 г, ГІ 35) містять однакові 12 г вуглеводів, але білий хліб дасть значно швидший підйом цукру, ніж перловка чи ціле яблуко.</p>
           `,
         },
         {
@@ -732,10 +732,10 @@ module.exports = [
           heading: "З чого почати підрахунок ХО: чеклист на перший тиждень",
           html: `
             <ol>
-              <li><strong>Придбайте прості електронні кухонні ваги</strong> — за 2–3 тижні ви запам’ятаєте вагу своїх звичних порцій і зможете легко оцінювати їх візуально.</li>
-              <li><strong>Складіть список 15–20 своїх базових продуктів</strong> із <a href="/tablytsia-khlibnykh-odynyts/">повної таблиці ХО</a> (хліб, 2–3 улюблені каші, картопля, 3–4 фрукти, молочні продукти).</li>
-              <li><strong>Навчіться читати етикетки</strong> за 10 секунд — покрокові приклади є в гайді <a href="/yak-rakhuvaty-khlibni-odynytsi/">«Як рахувати хлібні одиниці»</a>.</li>
-              <li><strong>Узгодьте добовий орієнтир із лікарем</strong> — базові принципи розподілу зібрані в статті <a href="/skilky-khlibnykh-odynyts-v-den/">«Скільки хлібних одиниць можна їсти в день»</a>.</li>
+              <li>Придбайте прості електронні кухонні ваги. За 2–3 тижні ви запам’ятаєте вагу звичних порцій і зможете оцінювати їх на око.</li>
+              <li>Випишіть 15–20 своїх базових продуктів із <a href="/tablytsia-khlibnykh-odynyts/">повної таблиці ХО</a> (хліб, 2–3 улюблені каші, картоплю, 3–4 фрукти, молочні продукти).</li>
+              <li>Потренуйтеся рахувати за етикетками. Покрокові приклади зібрані в статті <a href="/yak-rakhuvaty-khlibni-odynytsi/">«Як рахувати хлібні одиниці»</a>.</li>
+              <li>Узгодьте добовий орієнтир із лікарем. Базові принципи розподілу описані в матеріалі <a href="/skilky-khlibnykh-odynyts-v-den/">«Скільки хлібних одиниць можна їсти в день»</a>.</li>
             </ol>
           `,
         },
@@ -754,12 +754,12 @@ module.exports = [
           a: "У середньому 1 некомпенсована ХО підвищує глюкозу приблизно на 1,5–2,0 ммоль/л, але реальне значення індивідуальне й залежить від ваги, активності та типу діабету.",
         },
         {
-          q: "Де подивитися ХО для 167 популярних продуктів?",
-          a: "Усі 167 продуктів із вуглеводами, кількістю грамів на 1 ХО та глікемічним індексом зібрані в нашій повній таблиці ХО з пошуком і фільтрами.",
+          q: "Де подивитися ХО для 200 популярних продуктів?",
+          a: "Усі 200 продуктів із вуглеводами, кількістю грамів на 1 ХО та глікемічним індексом зібрані в нашій повній таблиці ХО з пошуком і фільтрами.",
         },
       ],
       ctaTitle: "Спробуйте калькулятор хлібних одиниць",
-      ctaText: "Працює безкоштовно в браузері без реєстрації — підтримує 12 г і 10 г, пошук по 167 продуктах і ручний ввод з етикетки.",
+      ctaText: "Працює в браузері без реєстрації: підтримує норми 12 г і 10 г, пошук серед 200 продуктів і ручне введення з етикетки.",
     },
 
     en: {
@@ -767,33 +767,33 @@ module.exports = [
       metaDescription: "Complete beginner’s guide to bread units (BU / unit of bread): 12 g vs 10 g definition, how BU differs from glycemic index and calories, and how to start.",
       eyebrow: "Complete guide",
       h1: "Bread units (BU): what a unit of bread is and how it works",
-      lead: "A clear beginner’s guide to the bread-unit system: why it is called a unit of bread, how it differs from GI and calories, and how to start counting.",
+      lead: "A beginner's guide to the bread-unit system: why it is called a unit of bread, how it differs from GI and calories, and how to start counting.",
       readTime: "5 min read",
-      quickAnswer: "A bread unit (BU, or unit of bread) is a practical measure equal to 12 g of digestible carbohydrates (10 g in simplified systems) — roughly the carbs in one 25 g slice of bread. It helps people with diabetes estimate meal carbohydrates quickly and swap foods with equal carb content.",
+      quickAnswer: "A bread unit (BU, or unit of bread) equals 12 g of digestible carbohydrates (10 g in simplified systems), roughly the amount in one 25 g slice of bread. People with diabetes use it to estimate meal carbohydrates quickly and swap foods with equal carb content.",
       sections: [
         {
           id: "meaning",
           heading: "What is 1 bread unit (unit of bread)?",
           html: `
-            <p>Counting every single gram of carbohydrate at every meal can feel overwhelming at first. European diabetes educators introduced <strong>1 bread unit (1 BU)</strong> — roughly one slice of <a href="/en/foods/white-bread/">white</a> or <a href="/en/foods/rye-bread/">rye bread</a> (25–30 g, ~12 g of carbs) — to make meal estimation faster.</p>
-            <p>As a rough educational figure, 1 uncompensated BU raises blood glucose by around <strong>1.5–2.0 mmol/L (27–36 mg/dL)</strong>, though individual response varies widely. With BU you can easily trade equivalent portions: 1 slice of bread ≈ 1 glass of <a href="/en/foods/milk/">milk</a> ≈ half a <a href="/en/foods/banana/">banana</a>.</p>
+            <p>Counting every gram of carbohydrate at every meal takes effort at first. European diabetes educators introduced 1 bread unit (1 BU), roughly one slice of <a href="/en/foods/white-bread/">white</a> or <a href="/en/foods/rye-bread/">rye bread</a> (25–30 g, ~12 g of carbs), to make meal estimation faster.</p>
+            <p>As a rough estimate, 1 uncompensated BU raises blood glucose by about 1.5–2.0 mmol/L (27–36 mg/dL), though individual responses vary widely. Bread units also make it straightforward to swap equivalent portions: 1 slice of bread ≈ 1 glass of <a href="/en/foods/milk/">milk</a> ≈ half a <a href="/en/foods/banana/">banana</a>.</p>
           `,
         },
         {
           id: "12-vs-10",
           heading: "12 g vs 10 g per bread unit",
           html: `
-            <p>Traditional European systems define <strong>1 BU = 12 g of carbohydrates</strong>, whereas many clinicians prefer <strong>10 g</strong> because dividing by 10 in your head is effortless (35 g carbs = 3.5 BU).</p>
+            <p>Traditional European systems set 1 BU at 12 g of carbohydrates, while many clinicians prefer 10 g because dividing by 10 in your head is simpler (35 g carbs = 3.5 BU).</p>
             <div class="article-callout">
-              <p><strong>Key rule:</strong> neither norm is “better” — what matters is using the same norm your care team used to calculate your ratios, without mixing 10 g and 12 g tables.</p>
+              <p><strong>Main rule:</strong> neither norm is better than the other. Use the norm your care team used to calculate your ratios, and do not mix 10 g and 12 g tables.</p>
             </div>
           `,
         },
         {
           id: "bu-gi-kcal",
-          heading: "Bread units vs Glycemic Index vs Calories",
+          heading: "Bread units, glycemic index, and calories",
           html: `
-            <p>These three metrics answer three distinct questions:</p>
+            <p>These three metrics answer different questions:</p>
             <div class="table-wrap">
               <table class="product-table">
                 <thead>
@@ -814,10 +814,10 @@ module.exports = [
           heading: "First-week beginner checklist",
           html: `
             <ol>
-              <li><strong>Use a simple digital kitchen scale</strong> for 2–3 weeks to calibrate your eye on everyday portions.</li>
-              <li><strong>Bookmark your top 15–20 staple foods</strong> from our <a href="/en/bread-unit-table/">167-food BU table</a>.</li>
-              <li><strong>Practice reading labels</strong> with our guide <a href="/en/how-to-calculate-bread-units/">how to calculate bread units</a>.</li>
-              <li><strong>Discuss your daily target</strong> with your doctor — see typical ranges in <a href="/en/daily-bread-units/">how many bread units per day</a>.</li>
+              <li>Use a simple digital kitchen scale for 2–3 weeks until you can estimate everyday portions by eye.</li>
+              <li>Bookmark your 15–20 staple foods from the <a href="/en/bread-unit-table/">200-food BU table</a>.</li>
+              <li>Practice reading nutrition labels with our guide on <a href="/en/how-to-calculate-bread-units/">how to calculate bread units</a>.</li>
+              <li>Set a daily target with your doctor. Typical ranges are covered in <a href="/en/daily-bread-units/">how many bread units per day</a>.</li>
             </ol>
           `,
         },
@@ -829,7 +829,7 @@ module.exports = [
         },
         {
           q: "Are bread units useful for type 2 diabetes?",
-          a: "Yes. Even without insulin, tracking BU helps prevent carb overload in a single meal and highlights high-carb foods.",
+          a: "Yes. Even without insulin, tracking BU helps prevent carb overload in a single meal and shows which foods carry the most carbs.",
         },
         {
           q: "How much does 1 BU raise blood sugar?",
@@ -837,11 +837,11 @@ module.exports = [
         },
         {
           q: "Where can I find a full bread-unit table?",
-          a: "Our searchable BU table lists 167 everyday foods with carbs per 100 g, grams per 1 BU, and glycemic index.",
+          a: "Our searchable BU table lists 200 everyday foods with carbs per 100 g, grams per 1 BU, and glycemic index.",
         },
       ],
       ctaTitle: "Try the online bread-unit calculator",
-      ctaText: "Free in your browser with no sign-up — supports 12 g and 10 g norms, 167 foods, and manual label input.",
+      ctaText: "Free in your browser with no sign-up. Supports 12 g and 10 g norms, 200 foods, and manual label input.",
     },
 
     es: {
@@ -849,7 +849,7 @@ module.exports = [
       metaDescription: "Guía completa sobre las unidades de pan (UP): qué es 1 UP (12 g o 10 g de carbohidratos), diferencia con calorías e índice glucémico y cómo empezar.",
       eyebrow: "Guía completa",
       h1: "Unidades de pan (UP): qué son y cómo funcionan",
-      lead: "Explicación clara del sistema de unidades de pan: por qué se llaman así, en qué se diferencian del IG y las calorías y cómo empezar a contarlas.",
+      lead: "Guía básica del sistema de unidades de pan: por qué se llaman así, en qué se diferencian del IG y las calorías y cómo empezar a contarlas.",
       readTime: "5 min de lectura",
       quickAnswer: "Una unidad de pan (UP) equivale a 12 g de carbohidratos asimilables (o 10 g en sistemas simplificados), aproximadamente lo que contiene una rebanada de pan de 25 g. Permite estimar los hidratos de una comida de forma rápida y sustituir alimentos equivalentes.",
       sections: [
@@ -857,23 +857,23 @@ module.exports = [
           id: "meaning",
           heading: "Qué es 1 unidad de pan y por qué se llama así",
           html: `
-            <p>Contar cada gramo exacto de hidratos en cada comida puede resultar pesado al principio. Por eso se creó <strong>1 unidad de pan (1 UP)</strong>: una rebanada de <a href="/es/alimentos/pan-blanco/">pan blanco</a> o <a href="/es/alimentos/pan-de-centeno/">pan de centeno</a> (25–30 g ≈ 12 g de carbohidratos).</p>
-            <p>De forma orientativa, 1 UP sin compensar eleva la glucosa en sangre alrededor de <strong>1,5–2,0 mmol/L (27–36 mg/dL)</strong>, aunque varía en cada persona. Con este sistema puedes intercambiar raciones equivalentes: 1 rebanada de pan ≈ 1 vaso de <a href="/es/alimentos/leche/">leche</a> ≈ medio <a href="/es/alimentos/platano/">plátano</a>.</p>
+            <p>Contar cada gramo de hidratos en cada comida resulta pesado al principio. Por eso se creó 1 unidad de pan (1 UP): una rebanada de <a href="/es/alimentos/pan-blanco/">pan blanco</a> o <a href="/es/alimentos/pan-de-centeno/">pan de centeno</a> (25–30 g ≈ 12 g de carbohidratos).</p>
+            <p>De forma orientativa, 1 UP sin compensar eleva la glucosa en sangre alrededor de 1,5–2,0 mmol/L (27–36 mg/dL), aunque la respuesta varía en cada persona. Este sistema permite intercambiar raciones equivalentes: 1 rebanada de pan ≈ 1 vaso de <a href="/es/alimentos/leche/">leche</a> ≈ medio <a href="/es/alimentos/platano/">plátano</a>.</p>
           `,
         },
         {
           id: "12-vs-10",
           heading: "12 g o 10 g de carbohidratos: qué norma usar",
           html: `
-            <p>La tradición europea emplea <strong>1 UP = 12 g de carbohidratos</strong>, mientras que muchos médicos usan <strong>10 g</strong> por la facilidad del cálculo mental (35 g = 3,5 UP).</p>
+            <p>La tradición europea emplea 1 UP = 12 g de carbohidratos, mientras que muchos médicos usan 10 g porque facilita el cálculo mental (35 g = 3,5 UP).</p>
             <div class="article-callout">
-              <p><strong>Regla clave:</strong> utiliza siempre la misma norma que indicó tu médico y no mezcles tablas de 10 g con tablas de 12 g.</p>
+              <p><strong>Regla principal:</strong> utiliza siempre la misma norma que indicó tu médico y no mezcles tablas de 10 g con tablas de 12 g.</p>
             </div>
           `,
         },
         {
           id: "bu-gi-kcal",
-          heading: "Unidades de pan vs Índice glucémico vs Calorías",
+          heading: "Unidades de pan, índice glucémico y calorías",
           html: `
             <p>Estos tres conceptos responden a preguntas distintas:</p>
             <div class="table-wrap">
@@ -896,10 +896,10 @@ module.exports = [
           heading: "Checklist para tu primera semana",
           html: `
             <ol>
-              <li><strong>Usa una báscula de cocina</strong> durante 2–3 semanas para acostumbrar la vista a tus raciones habituales.</li>
-              <li><strong>Identifica tus 15–20 alimentos básicos</strong> en la <a href="/es/tabla-unidades-de-pan/">tabla de 167 alimentos</a>.</li>
-              <li><strong>Practica con etiquetas</strong> siguiendo la guía <a href="/es/como-calcular-unidades-de-pan/">cómo calcular las unidades de pan</a>.</li>
-              <li><strong>Acuerda tu objetivo diario con tu médico</strong> — consulta los rangos en <a href="/es/cuantas-unidades-de-pan-al-dia/">cuántas unidades de pan al día</a>.</li>
+              <li>Usa una báscula de cocina durante 2–3 semanas para acostumbrar la vista a tus raciones habituales.</li>
+              <li>Identifica tus 15–20 alimentos básicos en la <a href="/es/tabla-unidades-de-pan/">tabla de 200 alimentos</a>.</li>
+              <li>Practica con etiquetas siguiendo la guía <a href="/es/como-calcular-unidades-de-pan/">cómo calcular las unidades de pan</a>.</li>
+              <li>Acuerda tu objetivo diario con tu médico. Puedes consultar los rangos orientativos en <a href="/es/cuantas-unidades-de-pan-al-dia/">cuántas unidades de pan al día</a>.</li>
             </ol>
           `,
         },
@@ -919,11 +919,11 @@ module.exports = [
         },
         {
           q: "¿Dónde consultar una tabla completa de UP?",
-          a: "En nuestra tabla de 167 alimentos con búsqueda, filtros por categoría e índice glucémico.",
+          a: "En nuestra tabla de 200 alimentos con búsqueda, filtros por categoría e índice glucémico.",
         },
       ],
       ctaTitle: "Prueba la calculadora de unidades de pan",
-      ctaText: "Gratuita en tu navegador y sin registro: soporta 12 g y 10 g, 167 alimentos y entrada manual desde etiquetas.",
+      ctaText: "Gratuita en tu navegador y sin registro: permite usar normas de 12 g y 10 g, 200 alimentos y entrada manual desde etiquetas.",
     },
   },
   ...require("./articles-data-2"),
