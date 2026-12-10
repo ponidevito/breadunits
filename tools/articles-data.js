@@ -14,10 +14,10 @@ module.exports = [
       es: "como-calcular-unidades-de-pan",
     },
     datePublished: "2026-11-29",
-    dateModified: "2026-11-29",
+    dateModified: "2026-12-10",
     relatedProducts: ["white-bread", "buckwheat-dry", "potato-boiled", "apple", "milk"],
     uk: {
-      metaTitle: "Як рахувати хлібні одиниці: формула, етикетки та приклади | BreadUnits",
+      metaTitle: "Як рахувати хлібні одиниці: формула, етикетки, приклади",
       metaDescription: "Покрокова інструкція, як правильно рахувати хлібні одиниці (ХО): формула 12 г і 10 г, розрахунок за етикеткою, побутові мірки та типові помилки.",
       eyebrow: "Практичний посібник",
       h1: "Як рахувати хлібні одиниці: покрокова інструкція",
@@ -129,7 +129,7 @@ module.exports = [
     },
 
     en: {
-      metaTitle: "How to Calculate Bread Units (BU): Formula, Labels & Examples | BreadUnits",
+      metaTitle: "How to Calculate Bread Units (BU): Formula & Examples",
       metaDescription: "Step-by-step guide on how to calculate bread units (BU): 12 g vs 10 g formula, reading nutrition labels, household measures and 5 common mistakes.",
       eyebrow: "Practical guide",
       h1: "How to calculate bread units: step-by-step guide",
@@ -241,7 +241,7 @@ module.exports = [
     },
 
     es: {
-      metaTitle: "Cómo calcular las unidades de pan (UP): fórmula y ejemplos | BreadUnits",
+      metaTitle: "Cómo calcular unidades de pan (UP): fórmula y ejemplos",
       metaDescription: "Guía paso a paso para calcular unidades de pan (UP): fórmula de 12 g y 10 g, lectura de etiquetas, medidas caseras y 5 errores frecuentes.",
       eyebrow: "Guía práctica",
       h1: "Cómo calcular las unidades de pan paso a paso",
@@ -364,10 +364,10 @@ module.exports = [
       es: "cuantas-unidades-de-pan-al-dia",
     },
     datePublished: "2026-11-29",
-    dateModified: "2026-11-29",
+    dateModified: "2026-12-10",
     relatedProducts: ["oatmeal-dry", "rye-bread", "buckwheat-dry", "apple", "kefir"],
     uk: {
-      metaTitle: "Скільки хлібних одиниць можна їсти в день: норми та розподіл | BreadUnits",
+      metaTitle: "Скільки хлібних одиниць можна їсти в день: норми і меню",
       metaDescription: "Орієнтовна добова норма хлібних одиниць (ХО) для дорослих: 18–25 ХО, таблиця за рівнем активності, розподіл по прийомах їжі та приклад меню на день.",
       eyebrow: "Планування раціону",
       h1: "Скільки хлібних одиниць можна їсти в день",
@@ -467,7 +467,7 @@ module.exports = [
     },
 
     en: {
-      metaTitle: "How Many Bread Units Per Day: Daily Guidelines & Meal Split | BreadUnits",
+      metaTitle: "How Many Bread Units Per Day? Daily Norms & Meal Split",
       metaDescription: "Typical daily bread units (BU) for adults: 18–25 BU benchmark, activity-level table, meal distribution rules and a sample 1-day menu.",
       eyebrow: "Meal planning",
       h1: "How many bread units per day?",
@@ -567,7 +567,7 @@ module.exports = [
     },
 
     es: {
-      metaTitle: "Cuántas unidades de pan se pueden comer al día: guías | BreadUnits",
+      metaTitle: "Cuántas unidades de pan comer al día: normas y reparto",
       metaDescription: "Rango orientativo diario de unidades de pan (UP) para adultos: 18–25 UP, tabla por actividad, reparto por comidas y menú de ejemplo.",
       eyebrow: "Planificación diaria",
       h1: "Cuántas unidades de pan se pueden comer al día",
@@ -678,10 +678,10 @@ module.exports = [
       es: "unidades-de-pan",
     },
     datePublished: "2026-11-29",
-    dateModified: "2026-11-29",
+    dateModified: "2026-12-10",
     relatedProducts: ["white-bread", "rye-bread", "barley-dry", "apple", "banana"],
     uk: {
-      metaTitle: "Хлібні одиниці (ХО): що це, навіщо потрібні та з чого почати | BreadUnits",
+      metaTitle: "Хлібні одиниці (ХО): що це, навіщо і з чого почати",
       metaDescription: "Повний гід про хлібні одиниці (ХО): що таке 1 ХО (12 г або 10 г вуглеводів), чим ХО відрізняються від калорій і глікемічного індексу та як почати підрахунок.",
       eyebrow: "Повний гід",
       h1: "Хлібні одиниці (ХО): що це і як ними користуватися",
@@ -763,7 +763,7 @@ module.exports = [
     },
 
     en: {
-      metaTitle: "Bread Units (Unit of Bread): What They Are & Beginner’s Guide | BreadUnits",
+      metaTitle: "What Is a Bread Unit (BU)? 10, 12, 15 g Beginner’s Guide",
       metaDescription: "Complete beginner’s guide to bread units (BU / unit of bread): 12 g vs 10 g definition, how BU differs from glycemic index and calories, and how to start.",
       eyebrow: "Complete guide",
       h1: "Bread units (BU): what a unit of bread is and how it works",
@@ -845,7 +845,7 @@ module.exports = [
     },
 
     es: {
-      metaTitle: "Unidades de pan (UP): qué son y guía para empezar | BreadUnits",
+      metaTitle: "Unidades de pan (UP): qué son y guía para empezar",
       metaDescription: "Guía completa sobre las unidades de pan (UP): qué es 1 UP (12 g o 10 g de carbohidratos), diferencia con calorías e índice glucémico y cómo empezar.",
       eyebrow: "Guía completa",
       h1: "Unidades de pan (UP): qué son y cómo funcionan",

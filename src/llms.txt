@@ -1,0 +1,36 @@
+# BreadUnits (breadunits.top)
+
+> Free, privacy-first online Bread Unit (BU / ХО / UP) and carbohydrate exchange calculator for people with diabetes. Covers 200 foods and dishes with glycemic index (GI) and glycemic load (GL), meal plate builder, pot recipe calculator, and switchable norms (10 g, 12 g, and 15 g of carbohydrates per unit). Available in Ukrainian, English, and Spanish.
+
+## Core Facts
+- **Norms supported:** 10 g (KE / Spanish ración de hidratos de carbono), 12 g (BE / Eastern European ХО), and 15 g (US carbohydrate choice).
+- **Database:** 200 foods, drinks, and cooked dishes (including Ukrainian staples like borscht, varenyky, syrnyky, Olivier salad, and Spanish dishes like paella, gazpacho, tortilla de patatas) with carbs per 100 g/ml, GI, and serving weights.
+- **Privacy:** Runs 100% locally in the browser; no sign-up or personal medical data sent to a server.
+- **Medical disclaimer:** Informational and educational reference only; does not replace advice from an endocrinologist or diabetes care team.
+
+## Calculators & Full Reference Tables
+- [Ukrainian Bread Unit Calculator (ХО)](https://breadunits.top/): Interactive BU calculator, meal plate builder, insulin pen visualizer, and recipe pot calculator.
+- [English Bread Unit Calculator (BU)](https://breadunits.top/en/): Free BU & carb exchange calculator (10, 12, 15 g norms) with 200 foods and GI/GL.
+- [Spanish Bread Unit & Carb Exchanges Calculator (UP)](https://breadunits.top/es/): Calculadora de raciones de carbohidratos (10 g) y unidades de pan (12 g / 15 g).
+- [Full BU Table — Ukrainian (200 foods)](https://breadunits.top/tablytsia-khlibnykh-odynyts/): Searchable, GI-filterable, printable table.
+- [Full BU Table — English (200 foods)](https://breadunits.top/en/bread-unit-table/): Printable carbs, grams per 1 BU (10/12/15 g), and GI chart.
+- [Full BU Table — Spanish (200 foods)](https://breadunits.top/es/tabla-unidades-de-pan/): Tabla imprimible de raciones de hidratos y unidades de pan.
+
+## Practical Guides
+- [What Are Bread Units (UK)](https://breadunits.top/khlibni-odynytsi/) | [EN](https://breadunits.top/en/bread-units-guide/) | [ES](https://breadunits.top/es/unidades-de-pan/)
+- [How to Calculate Bread Units (UK)](https://breadunits.top/yak-rakhuvaty-khlibni-odynytsi/) | [EN](https://breadunits.top/en/how-to-calculate-bread-units/) | [ES](https://breadunits.top/es/como-calcular-unidades-de-pan/)
+- [How Many Bread Units Per Day (UK)](https://breadunits.top/skilky-khlibnykh-odynyts-v-den/) | [EN](https://breadunits.top/en/daily-bread-units/) | [ES](https://breadunits.top/es/cuantas-unidades-de-pan-al-dia/)
+- [1 BU: 10 g, 12 g, or 15 g Norms Compared (UK)](https://breadunits.top/norma-kho-10-12-15-h/) | [EN](https://breadunits.top/en/bread-unit-norms-10-12-15g/) | [ES](https://breadunits.top/es/normas-up-10-12-15-g/)
+- [Glycemic Index (GI) & Glycemic Load (GL) (UK)](https://breadunits.top/hlikemichnyi-indeks-i-navantazhennia/) | [EN](https://breadunits.top/en/glycemic-index-and-load/) | [ES](https://breadunits.top/es/indice-y-carga-glucemica/)
+- [Zero Bread Unit Foods (0 BU) (UK)](https://breadunits.top/produkty-z-0-kho/) | [EN](https://breadunits.top/en/zero-bread-unit-foods/) | [ES](https://breadunits.top/es/alimentos-con-0-up/)
+- [Counting BU in Soups, Mixed Meals & Restaurants (UK)](https://breadunits.top/yak-rakhuvaty-kho-u-skladnykh-stravakh/) | [EN](https://breadunits.top/en/bread-units-in-mixed-meals/) | [ES](https://breadunits.top/es/unidades-de-pan-platos-combinados/)
+
+## Food & Dish Reference Pages (52 foods × 3 languages)
+- Complete index in [sitemap.xml](https://breadunits.top/sitemap.xml)
+- Examples (UK): [Борщ](https://breadunits.top/produkty/borshch/), [Банан](https://breadunits.top/produkty/banan/), [Білий хліб](https://breadunits.top/produkty/bilyi-khlib/), [Гречка відварена](https://breadunits.top/produkty/hretchka-vidvarena/), [Вареники з картоплею](https://breadunits.top/produkty/varenyky-z-kartopleiu/), [Салат олів'є](https://breadunits.top/produkty/salat-olivie/)
+- Examples (EN): [White Bread](https://breadunits.top/en/foods/white-bread/), [Banana](https://breadunits.top/en/foods/banana/), [Orange](https://breadunits.top/en/foods/orange/), [Borscht](https://breadunits.top/en/foods/borscht/), [Paella](https://breadunits.top/en/foods/paella/)
+- Examples (ES): [Pan blanco](https://breadunits.top/es/alimentos/pan-blanco/), [Naranja](https://breadunits.top/es/alimentos/naranja/), [Paella](https://breadunits.top/es/alimentos/paella/), [Tortilla de patatas](https://breadunits.top/es/alimentos/tortilla-de-patatas/), [Gazpacho](https://breadunits.top/es/alimentos/gazpacho/)
+
+## Project & Author
+- [About BreadUnits (UK)](https://breadunits.top/about/) | [EN](https://breadunits.top/en/about/) | [ES](https://breadunits.top/es/about/)
+- [Medical Disclaimer (UK)](https://breadunits.top/disclaimer/) | [EN](https://breadunits.top/en/disclaimer/) | [ES](https://breadunits.top/es/disclaimer/)

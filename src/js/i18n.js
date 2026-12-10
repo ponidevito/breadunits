@@ -7,7 +7,7 @@
 window.BUC_I18N = {
   uk: {
     "meta.title": "Калькулятор хлібних одиниць (ХО) онлайн — 10, 12, 15 г і Тарілка",
-    "meta.description": "Безкоштовний онлайн-калькулятор ХО для діабетиків: 200 продуктів і страв із ГІ та ГН, конструктор тарілки прийому їжі або ручний ввід. Норми 10, 12 і 15 г — без реєстрації.",
+    "meta.description": "Онлайн-калькулятор ХО: 200 продуктів і страв із ГІ та ГН, конструктор тарілки або ручний ввід. Норми 10, 12 і 15 г — безкоштовно і без реєстрації.",
 
     "nav.main": "Основна навігація",
     "nav.calculator": "Калькулятор",
@@ -266,8 +266,8 @@ window.BUC_I18N = {
     "table.gi.note": "Колонка «ГІ» показує приблизний глікемічний індекс: низький ≤ 55, середній 56–69, високий ≥ 70. Позначка «немає даних» означає, що достовірного значення в базі немає.",
     "table.gi.noData": "немає даних",
 
-    "tablePage.title": "Таблиця хлібних одиниць (ХО) для діабетиків — продукти, ГІ, друк",
-    "tablePage.description": "Повна таблиця хлібних одиниць для діабетиків: вуглеводи на 100 г, грами на 1 ХО (10, 12 і 15 г) та глікемічний індекс. Швидкий пошук, фільтри за ГІ та друк.",
+    "tablePage.title": "Таблиця хлібних одиниць (ХО): 200 продуктів, ГІ та друк",
+    "tablePage.description": "Таблиця ХО для діабетиків на 200 продуктів і страв: вуглеводи на 100 г, грами на 1 ХО (10, 12, 15 г) та ГІ. Пошук, фільтри за категорією і друк у PDF.",
     "tablePage.h1": "Таблиця хлібних одиниць: 200 продуктів",
     "tablePage.lead": "Повний довідник: скільки грамів продукту містить 1 ХО (12 г вуглеводів), вуглеводи на 100 г і глікемічний індекс. Користуйтеся пошуком і фільтрами або роздрукуйте таблицю.",
     "tablePage.breadcrumb": "Таблиця ХО",
@@ -396,8 +396,8 @@ window.BUC_I18N = {
   },
 
   en: {
-    "meta.title": "Bread Unit Calculator (BU) & Carb Plate — 10, 12, 15 g Online",
-    "meta.description": "Free bread unit (BU) & carb calculator for diabetes: 200 foods & dishes with GI/GL, meal plate builder or manual carbs. Switch 10 g, 12 g or 15 g per unit — no sign-up.",
+    "meta.title": "Bread Unit Calculator (1 BU = 10, 12, 15 g) & Meal Plate",
+    "meta.description": "Free bread unit (BU) calculator for diabetes: 200 foods & dishes with GI/GL, meal plate builder, or manual carbs. Switch 10, 12, or 15 g per BU — no sign-up.",
 
     "nav.main": "Main navigation",
     "nav.calculator": "Calculator",
@@ -656,8 +656,8 @@ window.BUC_I18N = {
     "table.gi.note": "The \"GI\" column is an approximate glycemic index: low ≤ 55, medium 56–69, high ≥ 70. \"no data\" means the database has no reliable value for this food.",
     "table.gi.noData": "no data",
 
-    "tablePage.title": "Bread Unit Table for Diabetes — Carbs, Grams per 1 BU & GI Chart",
-    "tablePage.description": "Printable bread unit & carb exchange table for diabetes: carbs per 100 g, grams per 1 BU (10 g, 12 g, 15 g) and glycemic index. Fast search & GI filter.",
+    "tablePage.title": "Bread Unit Table: 200 Foods, Carbs, Grams per 1 BU & GI",
+    "tablePage.description": "Printable bread unit table for diabetes (200 foods): carbs per 100 g, grams per 1 BU (10, 12, 15 g), and glycemic index. Instant search & GI filters.",
     "tablePage.h1": "Bread Unit Table: 200 Foods",
     "tablePage.lead": "Complete reference: grams (or ml for drinks) per 1 unit of bread (12 g carbs), carbohydrates per 100 g (per 100 ml for drinks) and glycemic index. Use search and filters or print the table.",
     "tablePage.breadcrumb": "BU table",
@@ -786,7 +786,7 @@ window.BUC_I18N = {
   },
 
   es: {
-    "meta.title": "Calculadora de Raciones de Carbohidratos (10 g) y Unidades de Pan",
+    "meta.title": "Calculadora de Unidades de Pan y Raciones (10, 12, 15 g)",
     "meta.description": "Calcula raciones de hidratos de carbono (10 g) y unidades de pan (12 g / 15 g) gratis: 200 alimentos con IG/CG y plato de comida. Sin registro.",
 
     "nav.main": "Navegación principal",
@@ -1046,8 +1046,8 @@ window.BUC_I18N = {
     "table.gi.note": "La columna «IG» es un índice glucémico aproximado: bajo ≤ 55, medio 56–69, alto ≥ 70. «sin datos» significa que no hay un valor fiable en la base de datos.",
     "table.gi.noData": "sin datos",
 
-    "tablePage.title": "Tabla de Raciones de Carbohidratos y Unidades de Pan — IG e Imprimir",
-    "tablePage.description": "Tabla imprimible de raciones de hidratos de carbono (10 g) y unidades de pan (12 g / 15 g) para diabetes: carbohidratos por 100 g e índice glucémico.",
+    "tablePage.title": "Tabla de Unidades de Pan y Raciones: 200 alimentos e IG",
+    "tablePage.description": "Tabla imprimible de 200 alimentos con raciones de hidratos (10 g), unidades de pan (12 g / 15 g), carbohidratos por 100 g e índice glucémico.",
     "tablePage.h1": "Tabla de Unidades de Pan: 200 alimentos",
     "tablePage.lead": "Referencia completa: gramos (o ml en bebidas) por 1 UP (12 g de carbohidratos), hidratos por 100 g (por 100 ml en bebidas) e índice glucémico. Usa la búsqueda y los filtros o imprime la tabla.",
     "tablePage.breadcrumb": "Tabla de UP",

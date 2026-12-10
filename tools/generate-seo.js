@@ -85,7 +85,7 @@ const PAGES = {
 };
 
 const PRODUCT_PATHS = { uk: "produkty", en: "foods", es: "alimentos" };
-const PRODUCT_LAST_MOD = "2026-12-01";
+const PRODUCT_LAST_MOD = "2026-12-10";
 const ARTICLE_BY_ID = ARTICLES.reduce((map, article) => {
   map[article.id] = article;
   return map;
@@ -147,9 +147,12 @@ const PRODUCT_UI = {
     relatedMore: "Уся таблиця ХО",
     disclaimer: "Дані на сторінці довідкові й не замінюють консультацію лікаря.",
     disclaimerLink: "Медичне застереження",
-    title: (name) => `${name}: скільки хлібних одиниць (ХО), вуглеводи, ГІ | BreadUnits`,
-    description: (lang, food, unit, bu100, amount, giText) =>
-      `${food.name.uk}: ${fmt(bu100, lang)} ХО на 100 ${unit}, ${fmt(amount, lang)} ${unit} на 1 ХО (12 г вуглеводів), ${food.carbs} г вуглеводів на 100 ${unit}. ГІ: ${giText}.`,
+    title: (name) =>
+      name.length <= 22
+        ? `${name}: скільки ХО, вуглеводи на 100 г і ГІ`
+        : `${name}: скільки ХО, вуглеводи і ГІ`,
+    description: (food, unit, bu100, amount, giText, pieceNote) =>
+      `${food.name.uk}: ${bu100} ХО на 100 ${unit} (${food.carbs} г вуглеводів), ${amount} ${unit} на 1 ХО. ГІ: ${giText}.${pieceNote} Калькулятор порцій на 10, 12 і 15 г.`,
     h1: (loc, prep) => `Скільки хлібних одиниць ${prep} ${loc}`,
     faq: (lang, food, gen, loc, prep, unit, bu100, bu10, amount, giText, giBandLabel) => [
       {
@@ -208,9 +211,12 @@ const PRODUCT_UI = {
     relatedMore: "Full BU table",
     disclaimer: "The figures on this page are for reference only and do not replace medical advice.",
     disclaimerLink: "Medical disclaimer",
-    title: (name) => `${name}: Bread Units (BU), Carbs & GI | BreadUnits`,
-    description: (lang, food, unit, bu100, amount, giText) =>
-      `${food.name.en}: ${fmt(bu100, lang)} BU per 100 ${unit}, ${fmt(amount, lang)} ${unit} per 1 BU (12 g carbs), ${food.carbs} g carbs per 100 ${unit}. GI: ${giText}.`,
+    title: (name) =>
+      name.length <= 24
+        ? `${name}: Bread Units (BU), Carbs & GI`
+        : `${name}: Bread Units, Carbs & GI`,
+    description: (food, unit, bu100, amount, giText, pieceNote) =>
+      `${food.name.en}: ${bu100} BU per 100 ${unit} (${food.carbs} g carbs), ${amount} ${unit} per 1 BU. GI: ${giText}.${pieceNote} 10, 12 & 15 g portion calculator.`,
     h1: (subject) => `How many bread units in ${subject}`,
     faq: (lang, food, phrase, plural, unit, bu100, bu10, amount, giText, giBandLabel) => [
       {
@@ -269,9 +275,12 @@ const PRODUCT_UI = {
     relatedMore: "Tabla completa de UP",
     disclaimer: "Los datos de esta página son orientativos y no sustituyen la consulta médica.",
     disclaimerLink: "Aviso médico",
-    title: (name) => `${name}: unidades de pan (UP), carbohidratos e IG | BreadUnits`,
-    description: (lang, food, unit, bu100, amount, giText) =>
-      `${food.name.es}: ${fmt(bu100, lang)} UP por 100 ${unit}, ${fmt(amount, lang)} ${unit} por 1 UP (12 g de hidratos), ${food.carbs} g de hidratos por 100 ${unit}. IG: ${giText}.`,
+    title: (name) =>
+      name.length <= 20
+        ? `${name}: unidades de pan (UP), hidratos e IG`
+        : `${name}: unidades de pan (UP) e IG`,
+    description: (food, unit, bu100, amount, giText, pieceNote) =>
+      `${food.name.es}: ${bu100} UP por 100 ${unit} (${food.carbs} g de hidratos), ${amount} ${unit} por 1 UP. IG: ${giText}.${pieceNote} Calculadora de 10, 12 y 15 g.`,
     h1: (subject, plural) => `Cuántas unidades de pan ${plural ? "tienen" : "tiene"} ${subject}`,
     faq: (lang, food, form, unit, bu100, bu10, amount, giText, giBandLabel) => {
       const { phrase, plural } = form;
@@ -510,13 +519,35 @@ function jsonLd(value) {
 }
 
 function relatedProducts(food) {
-  const same = PRODUCTS.filter((p) =>
-    p.id !== food.id && FOOD_BY_ID[p.id] && FOOD_BY_ID[p.id].cat === food.cat,
-  );
-  const rest = PRODUCTS.filter((p) =>
-    p.id !== food.id && FOOD_BY_ID[p.id] && FOOD_BY_ID[p.id].cat !== food.cat,
-  );
-  return same.concat(rest).slice(0, 5);
+  const same = PRODUCTS.filter((p) => FOOD_BY_ID[p.id] && FOOD_BY_ID[p.id].cat === food.cat);
+  const sameIdx = same.findIndex((p) => p.id === food.id);
+  const picked = [];
+  const seenIds = new Set([food.id]);
+
+  // Rotate through category siblings so every programmatic page receives incoming contextual links.
+  if (same.length > 1 && sameIdx !== -1) {
+    const maxSame = Math.min(4, same.length - 1);
+    for (let step = 1; step <= maxSame; step++) {
+      const item = same[(sameIdx + step) % same.length];
+      if (!seenIds.has(item.id)) {
+        seenIds.add(item.id);
+        picked.push(item);
+      }
+    }
+  }
+
+  // Fill remaining slots up to 6 by rotating across the full product catalog.
+  const allIdx = PRODUCTS.findIndex((p) => p.id === food.id);
+  const start = allIdx === -1 ? 0 : allIdx;
+  for (let step = 1; step < PRODUCTS.length && picked.length < 6; step++) {
+    const item = PRODUCTS[(start + step) % PRODUCTS.length];
+    if (FOOD_BY_ID[item.id] && !seenIds.has(item.id)) {
+      seenIds.add(item.id);
+      picked.push(item);
+    }
+  }
+
+  return picked;
 }
 
 function productFacts(lang, food, copy) {
@@ -544,27 +575,44 @@ function productFacts(lang, food, copy) {
   const unit = unitFor(lang, liquid);
   const bu100 = fmt(food.carbs / 12, lang);
   const bu10 = fmt(food.carbs / 10, lang);
+  const bu15 = fmt(food.carbs / 15, lang);
   const amount = fmt((100 * 12) / food.carbs, lang);
   const amount10 = fmt((100 * 10) / food.carbs, lang);
   const amount15 = fmt((100 * 15) / food.carbs, lang);
   const giText = band ? `${food.gi} (${bandLabel})` : ui.giNoData;
+  const isServing = Boolean(PRODUCT_BY_ID[food.id] && PRODUCT_BY_ID[food.id].serving);
+  const pieceBu = food.piece ? fmt((food.piece * food.carbs) / 100 / 12, lang) : "";
 
   let h1;
   let articleTitle;
   let baseFaq;
+  let directLead;
+  let pieceDescNote = "";
   if (lang === "uk") {
     const prep = ukPrep(forms.uk.loc);
     h1 = ui.h1(forms.uk.loc, prep);
     articleTitle = (copy.title && copy.title[lang]) || ui.articleTitle(lowerFirst(name));
     baseFaq = ui.faq(lang, food, forms.uk.gen, forms.uk.loc, prep, unit, bu100, bu10, amount, giText, bandLabel);
+    const pieceLabel = isServing ? "порція" : "шт";
+    const pieceClause = food.piece ? ` (1 ${pieceLabel} ≈ ${food.piece} ${unit} = ${pieceBu} ХО)` : "";
+    if (food.piece) pieceDescNote = ` 1 ${pieceLabel} (${food.piece} ${unit}) ≈ ${pieceBu} ХО.`;
+    directLead = `У 100 ${unit} ${forms.uk.gen} — ${food.carbs} г вуглеводів: це ${bu100} ХО за норми 12 г (${bu10} ХО за 10 г або ${bu15} ХО за 15 г). На 1 ХО припадає ${amount} ${unit}${pieceClause}; ГІ — ${giText}.`;
   } else if (lang === "en") {
     h1 = ui.h1(forms.en.subject);
     articleTitle = (copy.title && copy.title[lang]) || ui.articleTitle(forms.en.subject, forms.en.plural);
     baseFaq = ui.faq(lang, food, forms.en.phrase, forms.en.plural, unit, bu100, bu10, amount, giText, bandLabel);
+    const pieceLabel = isServing ? "serving" : "piece";
+    const pieceClause = food.piece ? ` (1 ${pieceLabel} ≈ ${food.piece} ${unit} = ${pieceBu} BU)` : "";
+    if (food.piece) pieceDescNote = ` 1 ${pieceLabel} (${food.piece} ${unit}) ≈ ${pieceBu} BU.`;
+    directLead = `100 ${unit} of ${forms.en.phrase} contains ${food.carbs} g of carbs: ${bu100} BU at the 12 g norm (${bu10} BU at 10 g, ${bu15} BU at 15 g). One bread unit equals ${amount} ${unit}${pieceClause}; glycemic index: ${giText}.`;
   } else {
     h1 = ui.h1(forms.es.subject, forms.es.plural);
     articleTitle = (copy.title && copy.title[lang]) || ui.articleTitle(forms.es.subject, forms.es.plural);
     baseFaq = ui.faq(lang, food, forms.es, unit, bu100, bu10, amount, giText, bandLabel);
+    const pieceLabel = isServing ? "ración" : "pieza";
+    const pieceClause = food.piece ? ` (1 ${pieceLabel} ≈ ${food.piece} ${unit} = ${pieceBu} UP)` : "";
+    if (food.piece) pieceDescNote = ` 1 ${pieceLabel} (${food.piece} ${unit}) ≈ ${pieceBu} UP.`;
+    directLead = `100 ${unit} de ${forms.es.phrase} aportan ${food.carbs} g de hidratos: ${bu100} UP con la norma de 12 g (${bu10} raciones de 10 g o ${bu15} UP de 15 g). 1 UP equivale a ${amount} ${unit}${pieceClause}; IG: ${giText}.`;
   }
   const customFaq = copy.faq && Array.isArray(copy.faq[lang]) ? copy.faq[lang] : [];
   const faq = customFaq.length ? [...customFaq, baseFaq[0]] : baseFaq;
@@ -580,6 +628,7 @@ function productFacts(lang, food, copy) {
     carbGram: lang === "uk" ? "г" : "g",
     bu100,
     bu10,
+    bu15,
     amount,
     amount10,
     amount15,
@@ -587,10 +636,11 @@ function productFacts(lang, food, copy) {
     bandLabel,
     giText,
     h1,
+    directLead,
     articleTitle,
     faq,
     metaTitle: ui.title(name),
-    metaDescription: ui.description(lang, food, unit, bu100, amount, giText),
+    metaDescription: ui.description(food, unit, bu100, amount, giText, pieceDescNote),
     paragraphs: copy[lang],
   };
 }
@@ -742,7 +792,7 @@ function renderProductBody(lang, food, facts) {
     "  </ul>",
     `  <span class="eyebrow">${q(ui.fileLabel)}</span>`,
     `  <h1 id="product-title">${q(facts.h1)}</h1>`,
-    `  <p class="product-hero__lead">${q(ui.lead)}</p>`,
+    `  <p class="product-hero__lead">${q(facts.directLead)}</p>`,
     "</section>",
     "",
     '<section class="container product-answer" id="product-answer" aria-labelledby="product-answer-title">',
@@ -1195,7 +1245,7 @@ function write(file, content) {
 
 function generateSitemap() {
   const groups = [
-    { urls: ["/", "/en/", "/es/"], lastmod: "2026-12-07", changefreq: "monthly", priority: ["1.0", "0.9", "0.9"] },
+    { urls: ["/", "/en/", "/es/"], lastmod: "2026-12-10", changefreq: "monthly", priority: ["1.0", "0.9", "0.9"] },
     { urls: ["/about/", "/en/about/", "/es/about/"], lastmod: "2026-11-22", changefreq: "yearly", priority: ["0.4", "0.4", "0.4"] },
     { urls: ["/contact/", "/en/contact/", "/es/contact/"], lastmod: "2026-11-22", changefreq: "yearly", priority: ["0.3", "0.3", "0.3"] },
     { urls: ["/privacy/", "/en/privacy/", "/es/privacy/"], lastmod: "2026-11-22", changefreq: "yearly", priority: ["0.2", "0.2", "0.2"] },
@@ -1206,7 +1256,7 @@ function generateSitemap() {
         "/en/bread-unit-table/",
         "/es/tabla-unidades-de-pan/",
       ],
-      lastmod: "2026-12-07",
+      lastmod: "2026-12-10",
       changefreq: "monthly",
       priority: ["0.8", "0.8", "0.8"],
     },
@@ -1218,7 +1268,7 @@ function generateSitemap() {
     })),
     ...PRODUCTS.map((product) => ({
       urls: ["uk", "en", "es"].map((lang) => productSitemapPath(lang, product)),
-      lastmod: product.lastmod || PRODUCT_LAST_MOD,
+      lastmod: product.lastmod && product.lastmod > PRODUCT_LAST_MOD ? product.lastmod : PRODUCT_LAST_MOD,
       changefreq: "monthly",
       priority: ["0.7", "0.7", "0.7"],
     })),

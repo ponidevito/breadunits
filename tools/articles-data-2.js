@@ -14,10 +14,10 @@ module.exports = [
       es: "indice-y-carga-glucemica",
     },
     datePublished: "2026-12-01",
-    dateModified: "2026-12-01",
+    dateModified: "2026-12-10",
     relatedProducts: ["watermelon", "white-bread", "potato-boiled", "barley-dry", "orange", "banana"],
     uk: {
-      metaTitle: "Глікемічний індекс (ГІ) і глікемічне навантаження (ГН): як поєднувати з ХО | BreadUnits",
+      metaTitle: "Глікемічний індекс (ГІ) і навантаження (ГН): зв’язок з ХО",
       metaDescription: "Що таке глікемічний індекс (ГІ) і глікемічне навантаження (ГН), формула розрахунку, таблиця прикладів (чому кавун має ГІ 72, але низьке ГН) та практичні поради.",
       eyebrow: "Швидкість підйому цукру",
       h1: "Глікемічний індекс і глікемічне навантаження: як поєднувати їх із ХО",
@@ -130,8 +130,8 @@ module.exports = [
     },
 
     en: {
-      metaTitle: "Glycemic Index (GI) & Glycemic Load (GL): Combining Them With BU | BreadUnits",
-      metaDescription: "What glycemic index (GI) and glycemic load (GL) mean, how to calculate GL, why watermelon has GI 72 yet low GL, and 5 practical ways to flatten post-meal spikes.",
+      metaTitle: "Glycemic Index (GI) & Load (GL): How to Use With BU",
+      metaDescription: "What GI and glycemic load (GL) mean, how to calculate GL, why watermelon has GI 72 yet low GL, and 5 practical ways to smooth post-meal glucose spikes.",
       eyebrow: "Blood sugar speed",
       h1: "Glycemic index and glycemic load: how to use them alongside bread units",
       lead: "Why two 1 BU portions raise blood glucose at different speeds, why GL gives a clearer picture than GI alone on real meals, and five practical ways to flatten post-meal spikes.",
@@ -242,8 +242,8 @@ module.exports = [
     },
 
     es: {
-      metaTitle: "Índice glucémico (IG) y carga glucémica (CG): cómo combinarlos con las UP | BreadUnits",
-      metaDescription: "Qué son el índice glucémico (IG) y la carga glucémica (CG), fórmula de cálculo, el ejemplo de la sandía (IG 72, CG baja) y 5 formas de suavizar los picos de glucosa.",
+      metaTitle: "Índice glucémico (IG) y carga glucémica (CG) con UP",
+      metaDescription: "Qué son el índice glucémico (IG) y la carga glucémica (CG), cómo calcularla, el caso de la sandía (IG 72, CG baja) y 5 formas de suavizar picos.",
       eyebrow: "Velocidad de la glucosa",
       h1: "Índice glucémico y carga glucémica: cómo usarlos junto con las unidades de pan",
       lead: "Por qué dos raciones de 1 UP elevan la glucosa a distinta velocidad, por qué la CG es más precisa que el IG aislado y cinco trucos sencillos para estabilizar tus comidas.",
@@ -365,10 +365,10 @@ module.exports = [
       es: "alimentos-con-0-up",
     },
     datePublished: "2026-12-01",
-    dateModified: "2026-12-01",
+    dateModified: "2026-12-10",
     relatedProducts: ["plain-yogurt", "kefir", "milk", "strawberry", "orange"],
     uk: {
-      metaTitle: "Продукти з 0 ХО: що не рахують у хлібних одиницях | BreadUnits",
+      metaTitle: "Продукти з 0 ХО: повний список, що не рахують при діабеті",
       metaDescription: "Список продуктів із 0 ХО: м’ясо, риба, яйця, сири, некрохмалисті овочі, зелень і напої. Приховані вуглеводи та коли білки й жири все ж впливають на цукор.",
       eyebrow: "Довідник раціону",
       h1: "Продукти з 0 ХО: що можна їсти без підрахунку хлібних одиниць",
@@ -472,8 +472,8 @@ module.exports = [
     },
 
     en: {
-      metaTitle: "Zero Bread Unit Foods (0 BU): What Doesn’t Need Carb Counting | BreadUnits",
-      metaDescription: "Complete list of 0 BU foods — meat, fish, eggs, cheese, non-starchy vegetables and drinks — plus hidden carbs to watch for and when protein/fat still affects glucose.",
+      metaTitle: "Zero Bread Unit Foods (0 BU): Complete List & Hidden Carbs",
+      metaDescription: "List of 0 BU foods — meat, fish, eggs, cheese, non-starchy vegetables, and drinks — plus hidden carbs to watch for and when protein or fat raises glucose.",
       eyebrow: "Everyday nutrition",
       h1: "Zero bread unit foods: what you usually don’t count in BU",
       lead: "Which proteins, fats, and non-starchy vegetables have almost no carbs, where hidden carbohydrates show up on food labels, and when large protein or high-fat meals still nudge blood sugar.",
@@ -573,8 +573,8 @@ module.exports = [
     },
 
     es: {
-      metaTitle: "Alimentos con 0 UP: qué no se cuenta en unidades de pan | BreadUnits",
-      metaDescription: "Lista de alimentos con 0 UP: carnes, pescados, huevos, quesos, verduras sin almidón y bebidas. Hidratos ocultos y cuándo las proteínas y grasas influyen en la glucosa.",
+      metaTitle: "Alimentos con 0 UP: lista completa e hidratos ocultos",
+      metaDescription: "Lista de alimentos con 0 UP: carnes, pescados, huevos, quesos, verduras sin almidón y bebidas. Hidratos ocultos y cuándo proteínas o grasas suben la glucosa.",
       eyebrow: "Guía de alimentación",
       h1: "Alimentos con 0 UP: qué suele quedar libre al contar unidades de pan",
       lead: "Qué alimentos proteicos, grasos y vegetales tienen casi cero hidratos, qué trampas ocultas vigilar en las etiquetas y cuándo una comida sin hidratos puede subir la glucosa.",
@@ -685,10 +685,10 @@ module.exports = [
       es: "unidades-de-pan-platos-combinados",
     },
     datePublished: "2026-12-01",
-    dateModified: "2026-12-01",
+    dateModified: "2026-12-10",
     relatedProducts: ["borscht", "dumplings-potato", "buckwheat-cooked", "plov", "holubtsi", "paella", "tortilla-espanola", "pizza", "pelmeni"],
     uk: {
-      metaTitle: "Як рахувати ХО у складних стравах: борщ, супи, випічка та кафе | BreadUnits",
+      metaTitle: "Як рахувати ХО у складних стравах: борщ, супи, кафе",
       metaDescription: "Покроковий метод підрахунку хлібних одиниць у домашніх стравах (борщ, запіканка, млинці, каші) та як точно оцінити ХО в ресторані чи кафе без ваг.",
       eyebrow: "Домашня кухня та кафе",
       h1: "Як рахувати ХО у складних стравах: супи, випічка, каші та кафе",
@@ -785,7 +785,7 @@ module.exports = [
     },
 
     en: {
-      metaTitle: "How to Count Bread Units in Mixed Meals, Soups & Restaurants | BreadUnits",
+      metaTitle: "How to Count Bread Units in Soups, Mixed Meals & Cafes",
       metaDescription: "Step-by-step pot method for counting bread units (BU) in homemade soups, stews, baking, and cooked grains — plus practical rules for restaurants and fast food.",
       eyebrow: "Home cooking & dining out",
       h1: "How to count bread units in mixed meals, soups, and restaurants",
@@ -880,7 +880,7 @@ module.exports = [
     },
 
     es: {
-      metaTitle: "Cómo contar unidades de pan en platos combinados, sopas y restaurantes | BreadUnits",
+      metaTitle: "Cómo contar unidades de pan en guisos, sopas y restaurantes",
       metaDescription: "Método paso a paso para calcular unidades de pan (UP) en guisos, sopas, repostería y cereales cocidos, más reglas prácticas para comer fuera de casa.",
       eyebrow: "Cocina casera y restaurantes",
       h1: "Cómo contar unidades de pan en platos combinados, sopas y restaurantes",
@@ -986,10 +986,10 @@ module.exports = [
       es: "normas-up-10-12-15-g",
     },
     datePublished: "2026-12-01",
-    dateModified: "2026-12-01",
+    dateModified: "2026-12-10",
     relatedProducts: ["white-bread", "rye-bread", "apple", "banana", "sugar", "milk"],
     uk: {
-      metaTitle: "1 ХО — це 10 г, 12 г чи 15 г вуглеводів? Порівняння норм | BreadUnits",
+      metaTitle: "1 ХО — це 10, 12 чи 15 г вуглеводів? Порівняння норм",
       metaDescription: "Чому в різних таблицях 1 хлібна одиниця дорівнює 10 г, 12 г (BE) або 15 г (США). Таблиця перерахунку, як уникнути похибки 20–50% і яку норму обрати.",
       eyebrow: "Стандарти підрахунку",
       h1: "1 ХО = 10 г, 12 г чи 15 г: чому норми різні й яку обрати",
@@ -1081,8 +1081,8 @@ module.exports = [
     },
 
     en: {
-      metaTitle: "Is 1 Bread Unit 10 g, 12 g, or 15 g of Carbs? Norms Compared | BreadUnits",
-      metaDescription: "Why some charts define 1 bread unit as 10 g (KE), others 12 g (BE), and US guides use 15 g carb choices. Conversion table and how to avoid 20–50% counting errors.",
+      metaTitle: "Is 1 Bread Unit 10, 12, or 15 g of Carbs? Norms Compared",
+      metaDescription: "Why some charts define 1 bread unit as 10 g (KE), others 12 g (BE), and US guides use 15 g carb choices. Conversion table to avoid 20–50% counting errors.",
       eyebrow: "Counting standards",
       h1: "1 BU = 10 g, 12 g, or 15 g: why carb norms differ and which to use",
       lead: "Where the German BE (12 g), European KE (10 g), and US carb choice (15 g) come from, a side-by-side comparison table, and why mixing charts causes 20–50% errors.",
@@ -1172,7 +1172,7 @@ module.exports = [
     },
 
     es: {
-      metaTitle: "¿1 UP equivale a 10 g, 12 g o 15 g de carbohidratos? Comparativa | BreadUnits",
+      metaTitle: "¿1 UP son 10, 12 o 15 g de carbohidratos? Comparativa",
       metaDescription: "Por qué en unas tablas 1 ración son 10 g (España), en otras 12 g (UP/BE) y en EE. UU. 15 g. Tabla de conversión y cómo evitar errores del 20–50%.",
       eyebrow: "Estándares de conteo",
       h1: "1 UP = 10 g, 12 g o 15 g: por qué existen tres normas y cuál elegir",
