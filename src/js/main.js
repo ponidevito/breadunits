@@ -1815,7 +1815,7 @@
     var menu = $("#primary-nav");
     if (!toggle || !menu) return;
     // Same breakpoint as the burger media query in _header.scss.
-    var burgerMq = window.matchMedia("(max-width: 1120px)");
+    var burgerMq = window.matchMedia("(max-width: 1160px)");
 
     function close(restoreFocus) {
       menu.classList.remove("is-open");

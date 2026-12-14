@@ -36,7 +36,7 @@ window.BUC_I18N = {
     "hero.cta2": "Посібники з ХО",
     "hero.badge1": "Без реєстрації",
     "hero.badge2": "Працює у браузері",
-    "hero.badge3": "Додаток для Android",
+    "hero.badge3": "Додаток для Android ↓",
 
     "calc.title": "Калькулятор хлібних одиниць",
     "calc.view.aria": "Розділи калькулятора",
@@ -415,7 +415,7 @@ window.BUC_I18N = {
     "hero.cta2": "Read BU Guides",
     "hero.badge1": "No registration",
     "hero.badge2": "Runs in your browser",
-    "hero.badge3": "Android app",
+    "hero.badge3": "Android app ↓",
 
     "calc.title": "Bread Units Calculator",
     "calc.view.aria": "Calculator sections",
@@ -794,7 +794,7 @@ window.BUC_I18N = {
     "hero.cta2": "Leer guías de UP",
     "hero.badge1": "Sin registro",
     "hero.badge2": "Funciona en tu navegador",
-    "hero.badge3": "App para Android",
+    "hero.badge3": "App para Android ↓",
 
     "calc.title": "Calculadora de Unidades de Pan",
     "calc.view.aria": "Secciones de la calculadora",
