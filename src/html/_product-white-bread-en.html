@@ -26,19 +26,50 @@
 
 <section class="container product-sheet" aria-labelledby="product-sheet-title">
   <div class="section-head">
-    <h2 id="product-sheet-title">Food data</h2>
+    <h2 id="product-sheet-title">Portion chart: carbs, bread units &amp; glycemic load</h2>
+    <p>Ready-made calculations for everyday portion sizes across 12 g, 10 g, and 15 g BU norms.</p>
   </div>
   <div class="table-wrap">
     <table class="product-table">
       <thead>
-        <tr><th scope="col">Metric</th><th scope="col">Value</th></tr>
+        <tr><th scope="col">Portion</th><th scope="col">Carbs</th><th scope="col">BU (12 g)</th><th scope="col">10 g / 15 g</th><th scope="col">Portion GL</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Carbs / 100 g</th><td>49 g</td></tr>
-        <tr><th scope="row">g of food per 1 BU</th><td>24.5 g</td></tr>
-        <tr><th scope="row">1 BU equals 10 g</th><td>20.4 g</td></tr>
-        <tr><th scope="row">1 BU equals 15 g</th><td>30.6 g</td></tr>
-        <tr><th scope="row">Glycemic index</th><td>75 (high)</td></tr>
+        <tr>
+          <th scope="row">50 g</th>
+          <td>24.5 g</td>
+          <td><strong>2.0 BU</strong></td>
+          <td>2.5 / 1.6 BU</td>
+          <td><span class="gi-badge gi-badge--mid">18.4 · medium</span></td>
+        </tr>
+        <tr>
+          <th scope="row">100 g</th>
+          <td>49.0 g</td>
+          <td><strong>4.1 BU</strong></td>
+          <td>4.9 / 3.3 BU</td>
+          <td><span class="gi-badge gi-badge--high">36.8 · high</span></td>
+        </tr>
+        <tr>
+          <th scope="row">150 g</th>
+          <td>73.5 g</td>
+          <td><strong>6.1 BU</strong></td>
+          <td>7.3 / 4.9 BU</td>
+          <td><span class="gi-badge gi-badge--high">55.1 · high</span></td>
+        </tr>
+        <tr>
+          <th scope="row">200 g</th>
+          <td>98.0 g</td>
+          <td><strong>8.2 BU</strong></td>
+          <td>9.8 / 6.5 BU</td>
+          <td><span class="gi-badge gi-badge--high">73.5 · high</span></td>
+        </tr>
+        <tr>
+          <th scope="row">250 g</th>
+          <td>122.5 g</td>
+          <td><strong>10.2 BU</strong></td>
+          <td>12.3 / 8.2 BU</td>
+          <td><span class="gi-badge gi-badge--high">91.9 · high</span></td>
+        </tr>
       </tbody>
     </table>
   </div>
@@ -93,8 +124,8 @@
           <p>No. Toasting removes water, not carbohydrate, so one toasted slice keeps the exact same BU as before toasting (and has slightly more carbs per 100 g).</p>
         </details>
         <details>
-          <summary>How many BU are in 100 g of white bread?</summary>
-          <p>100 g of white bread contains 49 g of carbs. That is 4.1 BU at the 12 g norm or 4.9 BU at the 10 g norm.</p>
+          <summary>What is the glycemic load (GL) of a 100 g portion of white bread?</summary>
+          <p>A 100 g serving provides 49.0 g of carbohydrates. With a GI of 75, the glycemic load is 36.8, which falls in the high (20 or above) range for a meal portion.</p>
         </details>
     </div>
   </div>
@@ -107,18 +138,22 @@
   <ol class="product-related__list">
         <li><a href="https://breadunits.top/en/foods/rye-bread/"><span>Rye bread</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/en/foods/bagel/"><span>Bagel</span><span aria-hidden="true">&#8594;</span></a></li>
-        <li><a href="https://breadunits.top/en/foods/pelmeni/"><span>Pelmeni (meat dumplings)</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/en/foods/pancakes/"><span>Thin pancake</span><span aria-hidden="true">&#8594;</span></a></li>
+        <li><a href="https://breadunits.top/en/foods/churros/"><span>Churros</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/en/foods/buckwheat/"><span>Buckwheat (dry)</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/en/foods/rice/"><span>Rice (dry)</span><span aria-hidden="true">&#8594;</span></a></li>
   </ol>
   <h3 class="product-related__subhead">Related guides for this food</h3>
   <ol class="product-related__list">
+        <li><a href="https://breadunits.top/en/reading-food-labels-diabetes/"><span>How to read nutrition labels with diabetes: fiber, polyols, and sugar-free traps</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/en/glycemic-index-and-load/"><span>Glycemic index and glycemic load: how to use them alongside bread units</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/en/bread-unit-norms-10-12-15g/"><span>1 BU = 10 g, 12 g, or 15 g: why carb norms differ and which to use</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/en/how-to-calculate-bread-units/"><span>How to calculate bread units: step-by-step guide</span><span aria-hidden="true">&#8594;</span></a></li>
   </ol>
-  <a class="btn btn--ghost" href="https://breadunits.top/en/bread-unit-table/">Full BU table</a>
+  <div class="article-cta__actions">
+    <a class="btn btn--ghost" href="https://breadunits.top/en/bread-unit-table/">Full BU table</a>
+    <a class="btn btn--ghost" href="https://breadunits.top/en/guides/">All carb-counting guides</a>
+  </div>
 </section>
 
 <section class="container product-disclaimer">
@@ -129,8 +164,11 @@
 </section>
 
   <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"How many bread units in white bread","description":"White bread: 4.1 BU per 100 g (49 g carbs), 24.5 g per 1 BU. GI: 75 (high). 10, 12 & 15 g portion calculator.","inLanguage":"en","dateModified":"2026-12-14","mainEntityOfPage":{"@type":"WebPage","@id":"https://breadunits.top/en/foods/white-bread/"},"image":"https://breadunits.top/img/breadunits-banner.png","author":{"@type":"Person","name":"Oleg Kravchuk","url":"https://breadunits.top/en/about/","sameAs":["https://diabet-info.top/","https://www.linkedin.com/in/oleh-kravchuk/","https://t.me/Ponidevito"]},"publisher":{"@type":"Organization","name":"BreadUnits","url":"https://breadunits.top/","logo":{"@type":"ImageObject","url":"https://breadunits.top/favicon-512.png"}}}
+  </script>
+  <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://breadunits.top/en/"},{"@type":"ListItem","position":2,"name":"BU table","item":"https://breadunits.top/en/bread-unit-table/"},{"@type":"ListItem","position":3,"name":"White bread","item":"https://breadunits.top/en/foods/white-bread/"}]}
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many bread units are in one slice of white bread?","acceptedAnswer":{"@type":"Answer","text":"A thin 25 g pre-sliced piece is roughly 1 BU. A thick 45–50 g bakery slice works out to about 1.8–2.0 BU."}},{"@type":"Question","name":"Does toasting white bread lower its bread units?","acceptedAnswer":{"@type":"Answer","text":"No. Toasting removes water, not carbohydrate, so one toasted slice keeps the exact same BU as before toasting (and has slightly more carbs per 100 g)."}},{"@type":"Question","name":"How many BU are in 100 g of white bread?","acceptedAnswer":{"@type":"Answer","text":"100 g of white bread contains 49 g of carbs. That is 4.1 BU at the 12 g norm or 4.9 BU at the 10 g norm."}}]}
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many bread units are in one slice of white bread?","acceptedAnswer":{"@type":"Answer","text":"A thin 25 g pre-sliced piece is roughly 1 BU. A thick 45–50 g bakery slice works out to about 1.8–2.0 BU."}},{"@type":"Question","name":"Does toasting white bread lower its bread units?","acceptedAnswer":{"@type":"Answer","text":"No. Toasting removes water, not carbohydrate, so one toasted slice keeps the exact same BU as before toasting (and has slightly more carbs per 100 g)."}},{"@type":"Question","name":"What is the glycemic load (GL) of a 100 g portion of white bread?","acceptedAnswer":{"@type":"Answer","text":"A 100 g serving provides 49.0 g of carbohydrates. With a GI of 75, the glycemic load is 36.8, which falls in the high (20 or above) range for a meal portion."}}]}
   </script>

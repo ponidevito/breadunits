@@ -319,9 +319,9 @@
   }
 }
 
-/* Burger menu: compact ES links + brand + tools need ~1035px; keep a margin.
+/* Burger menu: compact ES links + brand + tools need ~1085px; keep a margin.
    Keep in sync with burgerMq in main.js (initMenu). */
-@media (max-width: 1080px) {
+@media (max-width: 1120px) {
   .site-header__inner {
     grid-template-columns: minmax(0, 1fr) auto;
   }

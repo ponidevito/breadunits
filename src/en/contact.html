@@ -1,9 +1,70 @@
-@@include('../html/_legal-start.html', {"htmlLang":"en","root":"/en","page":"contact","ogLocale":"en_US","title":"Contact — Bread Units Calculator","description":"Contact Bread Units Calculator: questions, corrections to the reference data and feedback.","canonical":"https://breadunits.top/en/contact/"})
-<article class="legal-card" data-reveal>
-  <p class="eyebrow">Contact</p>
-  <h1>Contact us</h1>
-  <p>For questions about the site, corrections to the reference data or bug reports, email us:</p>
-  <p class="legal-contact"><a href="mailto:olegmama@gmail.com">olegmama@gmail.com</a></p>
-  <p>We do not provide personalised medical advice by email. If you have questions about your health, treatment, diet or insulin dosing, contact your doctor.</p>
+@@include('../html/_legal-start.html', {"htmlLang":"en","root":"/en","page":"contact","ogLocale":"en_US","title":"Contact — Bread Units Calculator","description":"Contact BreadUnits founder Oleg Kravchuk: feedback form, corrections to carbohydrate and GI data, new food suggestions, and direct email.","canonical":"https://breadunits.top/en/contact/"})
+<article class="legal-card">
+  <p class="eyebrow">Contact &amp; feedback</p>
+  <h1>Contact BreadUnits</h1>
+  <p>If you spot a discrepancy in our carbohydrate or glycemic index figures, want to request a dish for the 200-food reference table, or need to report a technical issue in the calculator, use the form below or email us directly.</p>
+
+  <div class="contact-grid">
+    <form class="contact-form" name="contact-en" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="contact-en">
+      <p class="visually-hidden"><label>Do not fill this out: <input name="bot-field"></label></p>
+
+      <div class="contact-form__field">
+        <label for="contact-name">Your name</label>
+        <input type="text" id="contact-name" name="name" required maxlength="80" autocomplete="name" placeholder="e.g. Alex">
+      </div>
+
+      <div class="contact-form__field">
+        <label for="contact-email">Reply email</label>
+        <input type="email" id="contact-email" name="email" required maxlength="120" autocomplete="email" placeholder="name@example.com">
+      </div>
+
+      <div class="contact-form__field">
+        <label for="contact-topic">Topic</label>
+        <select id="contact-topic" name="topic">
+          <option value="data-correction">Correction to carbs or GI in the food table</option>
+          <option value="new-food">Suggest a food or dish to add</option>
+          <option value="calculator-bug">Technical issue with the calculator</option>
+          <option value="general">General feedback or partnership</option>
+        </select>
+      </div>
+
+      <div class="contact-form__field">
+        <label for="contact-message">Message</label>
+        <textarea id="contact-message" name="message" required maxlength="2000" placeholder="Include the food name, page URL, or nutrition label figures if reporting a data update..."></textarea>
+      </div>
+
+      <div>
+        <button type="submit" class="btn">Send message</button>
+      </div>
+    </form>
+
+    <div class="contact-details">
+      <dl>
+        <div>
+          <dt>Direct email</dt>
+          <dd class="legal-contact"><a href="mailto:olegmama@gmail.com">olegmama@gmail.com</a></dd>
+        </div>
+        <div>
+          <dt>Founder &amp; editorial contact</dt>
+          <dd>Oleg Kravchuk (<a href="/en/about/">about &amp; methodology</a>)</dd>
+        </div>
+        <div>
+          <dt>Verified profiles</dt>
+          <dd><a href="https://www.linkedin.com/in/oleh-kravchuk/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://t.me/Ponidevito" target="_blank" rel="noopener noreferrer">Telegram (@Ponidevito)</a></dd>
+        </div>
+        <div>
+          <dt>Location &amp; response time</dt>
+          <dd>Ukraine · replies typically within 1–3 business days</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <h2>How data corrections are reviewed</h2>
+  <p>When suggesting an update to a food entry, please mention whether the figure applies to dry or cooked weight, or share the nutrition facts per 100 g. Generic staple entries are verified against <strong>USDA FoodData Central</strong> and the <strong>University of Sydney GI Database</strong> before publication.</p>
+
+  <h2>Medical boundary notice</h2>
+  <p>We cannot answer personal medical questions by email or messaging apps, interpret glucose logs, or recommend insulin doses or treatment changes. For any questions about your health, diabetes therapy, or meal plan, please consult your endocrinologist or diabetes care team.</p>
 </article>
 @@include('../html/_legal-end.html', {"root":"/en"})

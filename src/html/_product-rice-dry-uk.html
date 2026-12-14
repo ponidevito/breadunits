@@ -26,19 +26,50 @@
 
 <section class="container product-sheet" aria-labelledby="product-sheet-title">
   <div class="section-head">
-    <h2 id="product-sheet-title">Дані продукту</h2>
+    <h2 id="product-sheet-title">Таблиця порцій: вуглеводи, ХО та глікемічне навантаження</h2>
+    <p>Готові розрахунки для типових порцій за норм 12 г, 10 г і 15 г вуглеводів на 1 ХО.</p>
   </div>
   <div class="table-wrap">
     <table class="product-table">
       <thead>
-        <tr><th scope="col">Показник</th><th scope="col">Значення</th></tr>
+        <tr><th scope="col">Порція</th><th scope="col">Вуглеводи</th><th scope="col">ХО (12 г)</th><th scope="col">10 г / 15 г</th><th scope="col">ГН порції</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Вуглеводи / 100 г</th><td>74 г</td></tr>
-        <tr><th scope="row">г продукту на 1 ХО</th><td>16,2 г</td></tr>
-        <tr><th scope="row">1 ХО дорівнює 10 г</th><td>13,5 г</td></tr>
-        <tr><th scope="row">1 ХО дорівнює 15 г</th><td>20,3 г</td></tr>
-        <tr><th scope="row">Глікемічний індекс</th><td>70 (високий)</td></tr>
+        <tr>
+          <th scope="row">50 г</th>
+          <td>37,0 г</td>
+          <td><strong>3,1 ХО</strong></td>
+          <td>3,7 / 2,5 ХО</td>
+          <td><span class="gi-badge gi-badge--high">25,9 · високе</span></td>
+        </tr>
+        <tr>
+          <th scope="row">100 г</th>
+          <td>74,0 г</td>
+          <td><strong>6,2 ХО</strong></td>
+          <td>7,4 / 4,9 ХО</td>
+          <td><span class="gi-badge gi-badge--high">51,8 · високе</span></td>
+        </tr>
+        <tr>
+          <th scope="row">150 г</th>
+          <td>111,0 г</td>
+          <td><strong>9,3 ХО</strong></td>
+          <td>11,1 / 7,4 ХО</td>
+          <td><span class="gi-badge gi-badge--high">77,7 · високе</span></td>
+        </tr>
+        <tr>
+          <th scope="row">200 г</th>
+          <td>148,0 г</td>
+          <td><strong>12,3 ХО</strong></td>
+          <td>14,8 / 9,9 ХО</td>
+          <td><span class="gi-badge gi-badge--high">103,6 · високе</span></td>
+        </tr>
+        <tr>
+          <th scope="row">250 г</th>
+          <td>185,0 г</td>
+          <td><strong>15,4 ХО</strong></td>
+          <td>18,5 / 12,3 ХО</td>
+          <td><span class="gi-badge gi-badge--high">129,5 · високе</span></td>
+        </tr>
       </tbody>
     </table>
   </div>
@@ -93,8 +124,8 @@
           <p>Зазвичай м&#39;якше діють довгозернистий басматі, пропарений та бурий (нешліфований) рис порівняно з білим круглозернистим або жасминовим.</p>
         </details>
         <details>
-          <summary>Скільки ХО в 100 г рису?</summary>
-          <p>У 100 г рису — 74 г вуглеводів. Це 6,2 ХО за норми 12 г або 7,4 ХО за норми 10 г.</p>
+          <summary>Яке глікемічне навантаження (ГН) має порція рису (100 г)?</summary>
+          <p>У порції 100 г міститься 74,0 г вуглеводів. За ГІ 70 глікемічне навантаження становить 51,8 — це високе (20 і більше) навантаження на один прийом їжі.</p>
         </details>
     </div>
   </div>
@@ -117,8 +148,12 @@
         <li><a href="https://breadunits.top/hlikemichnyi-indeks-i-navantazhennia/"><span>Глікемічний індекс і глікемічне навантаження: як поєднувати їх із ХО</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/yak-rakhuvaty-kho-u-skladnykh-stravakh/"><span>Як рахувати ХО у складних стравах: супи, випічка, каші та кафе</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/yak-rakhuvaty-khlibni-odynytsi/"><span>Як рахувати хлібні одиниці: покрокова інструкція</span><span aria-hidden="true">&#8594;</span></a></li>
+        <li><a href="https://breadunits.top/skilky-khlibnykh-odynyts-v-den/"><span>Скільки хлібних одиниць можна їсти в день</span><span aria-hidden="true">&#8594;</span></a></li>
   </ol>
-  <a class="btn btn--ghost" href="https://breadunits.top/tablytsia-khlibnykh-odynyts/">Уся таблиця ХО</a>
+  <div class="article-cta__actions">
+    <a class="btn btn--ghost" href="https://breadunits.top/tablytsia-khlibnykh-odynyts/">Уся таблиця ХО</a>
+    <a class="btn btn--ghost" href="https://breadunits.top/posibnyky/">Усі посібники з ХО</a>
+  </div>
 </section>
 
 <section class="container product-disclaimer">
@@ -129,8 +164,11 @@
 </section>
 
   <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"Скільки хлібних одиниць у рисі","description":"Рис (сухою вагою): 6,2 ХО на 100 г (74 г вуглеводів), 16,2 г на 1 ХО. ГІ: 70 (високий). Калькулятор порцій на 10, 12 і 15 г.","inLanguage":"uk","dateModified":"2026-12-14","mainEntityOfPage":{"@type":"WebPage","@id":"https://breadunits.top/produkty/rys/"},"image":"https://breadunits.top/img/breadunits-banner.png","author":{"@type":"Person","name":"Олег Кравчук","url":"https://breadunits.top/about/","sameAs":["https://diabet-info.top/","https://www.linkedin.com/in/oleh-kravchuk/","https://t.me/Ponidevito"]},"publisher":{"@type":"Organization","name":"BreadUnits","url":"https://breadunits.top/","logo":{"@type":"ImageObject","url":"https://breadunits.top/favicon-512.png"}}}
+  </script>
+  <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://breadunits.top/"},{"@type":"ListItem","position":2,"name":"Таблиця ХО","item":"https://breadunits.top/tablytsia-khlibnykh-odynyts/"},{"@type":"ListItem","position":3,"name":"Рис (сухою вагою)","item":"https://breadunits.top/produkty/rys/"}]}
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чим відрізняється розрахунок сухого й вареного рису?","acceptedAnswer":{"@type":"Answer","text":"У сухому рисі 74 г вуглеводів на 100 г (1 ХО = 16,2 г), а у вареному через воду концентрація падає приблизно втричі — до ~25 г на 100 г (1 ХО ≈ 45–50 г готового гарніру)."}},{"@type":"Question","name":"Який сорт рису піднімає цукор повільніше?","acceptedAnswer":{"@type":"Answer","text":"Зазвичай м'якше діють довгозернистий басматі, пропарений та бурий (нешліфований) рис порівняно з білим круглозернистим або жасминовим."}},{"@type":"Question","name":"Скільки ХО в 100 г рису?","acceptedAnswer":{"@type":"Answer","text":"У 100 г рису — 74 г вуглеводів. Це 6,2 ХО за норми 12 г або 7,4 ХО за норми 10 г."}}]}
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чим відрізняється розрахунок сухого й вареного рису?","acceptedAnswer":{"@type":"Answer","text":"У сухому рисі 74 г вуглеводів на 100 г (1 ХО = 16,2 г), а у вареному через воду концентрація падає приблизно втричі — до ~25 г на 100 г (1 ХО ≈ 45–50 г готового гарніру)."}},{"@type":"Question","name":"Який сорт рису піднімає цукор повільніше?","acceptedAnswer":{"@type":"Answer","text":"Зазвичай м'якше діють довгозернистий басматі, пропарений та бурий (нешліфований) рис порівняно з білим круглозернистим або жасминовим."}},{"@type":"Question","name":"Яке глікемічне навантаження (ГН) має порція рису (100 г)?","acceptedAnswer":{"@type":"Answer","text":"У порції 100 г міститься 74,0 г вуглеводів. За ГІ 70 глікемічне навантаження становить 51,8 — це високе (20 і більше) навантаження на один прийом їжі."}}]}
   </script>

@@ -927,4 +927,6 @@ module.exports = [
     },
   },
   ...require("./articles-data-2"),
+  ...require("./articles-data-3"),
+  ...require("./articles-data-4"),
 ];

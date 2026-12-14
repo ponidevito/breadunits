@@ -28,10 +28,7 @@
     recent: [],
     customFoods: [],
     meal: [],
-    savedPlates: [],
-    penK1: 1,
-    lastCalcBU: 0,
-    lastMealBU: 0
+    savedPlates: []
   };
 
   function $(s, c) { return (c || document).querySelector(s); }
@@ -164,8 +161,6 @@
       updateCalcFavBtn();
       updateCalculation(false);
       renderMeal();
-      updatePenK1UI();
-      syncInsulinPen(false);
     }
 
     if ($("#food-tbody")) {
@@ -279,7 +274,25 @@
     "unidades-de-pan-platos-combinados": { uk: "yak-rakhuvaty-kho-u-skladnykh-stravakh", en: "bread-units-in-mixed-meals" },
     "norma-kho-10-12-15-h": { en: "bread-unit-norms-10-12-15g", es: "normas-up-10-12-15-g" },
     "bread-unit-norms-10-12-15g": { uk: "norma-kho-10-12-15-h", es: "normas-up-10-12-15-g" },
-    "normas-up-10-12-15-g": { uk: "norma-kho-10-12-15-h", en: "bread-unit-norms-10-12-15g" }
+    "normas-up-10-12-15-g": { uk: "norma-kho-10-12-15-h", en: "bread-unit-norms-10-12-15g" },
+    "posibnyky": { en: "guides", es: "guias" },
+    "guides": { uk: "posibnyky", es: "guias" },
+    "guias": { uk: "posibnyky", en: "guides" },
+    "yak-chytaty-etyketky-pry-diabeti": { en: "reading-food-labels-diabetes", es: "leer-etiquetas-nutricionales-diabetes" },
+    "reading-food-labels-diabetes": { uk: "yak-chytaty-etyketky-pry-diabeti", es: "leer-etiquetas-nutricionales-diabetes" },
+    "leer-etiquetas-nutricionales-diabetes": { uk: "yak-chytaty-etyketky-pry-diabeti", en: "reading-food-labels-diabetes" },
+    "bilky-ta-zhyry-pry-diabeti": { en: "protein-and-fat-blood-sugar", es: "proteinas-y-grasas-glucosa" },
+    "protein-and-fat-blood-sugar": { uk: "bilky-ta-zhyry-pry-diabeti", es: "proteinas-y-grasas-glucosa" },
+    "proteinas-y-grasas-glucosa": { uk: "bilky-ta-zhyry-pry-diabeti", en: "protein-and-fat-blood-sugar" },
+    "perekusy-do-1-kho": { en: "snacks-under-1-bread-unit", es: "meriendas-menos-de-1-up" },
+    "snacks-under-1-bread-unit": { uk: "perekusy-do-1-kho", es: "meriendas-menos-de-1-up" },
+    "meriendas-menos-de-1-up": { uk: "perekusy-do-1-kho", en: "snacks-under-1-bread-unit" },
+    "khlibni-odynytsi-i-fizychna-aktyvnist": { en: "bread-units-and-exercise", es: "unidades-de-pan-y-ejercicio" },
+    "bread-units-and-exercise": { uk: "khlibni-odynytsi-i-fizychna-aktyvnist", es: "unidades-de-pan-y-ejercicio" },
+    "unidades-de-pan-y-ejercicio": { uk: "khlibni-odynytsi-i-fizychna-aktyvnist", en: "bread-units-and-exercise" },
+    "khlibni-odynytsi-dlia-dytyny-v-shkoli": { en: "carb-counting-for-kids-at-school", es: "contar-raciones-ninos-escuela" },
+    "carb-counting-for-kids-at-school": { uk: "khlibni-odynytsi-dlia-dytyny-v-shkoli", es: "contar-raciones-ninos-escuela" },
+    "contar-raciones-ninos-escuela": { uk: "khlibni-odynytsi-dlia-dytyny-v-shkoli", en: "carb-counting-for-kids-at-school" }
   };
   function urlForLang(lang) {
     var path = window.location.pathname.replace(/index\.html$/, "").replace(/\/+$/, "");
@@ -559,8 +572,6 @@
     var fEl = $("#calc-formula"); if (fEl) fEl.hidden = true;
     var capEl = $("#calc-caption"); if (capEl) capEl.hidden = false;
     var addBtn = $("#calc-add-meal"); if (addBtn) addBtn.disabled = true;
-    state.lastCalcBU = 0;
-    if (state.calcView === "calculator") syncInsulinPen(penReadyForAnim);
   }
 
   function updateCalculation(animate) {
@@ -628,8 +639,6 @@
 
     var addBtn = $("#calc-add-meal");
     if (addBtn) addBtn.disabled = false;
-    state.lastCalcBU = bu;
-    if (state.calcView === "calculator") syncInsulinPen(penReadyForAnim);
   }
 
   function setMode(mode, focus) {
@@ -677,7 +686,6 @@
       if (active && focus) b.focus();
     });
     closeCombobox();
-    syncInsulinPen(penReadyForAnim);
   }
 
   function resetCalc() {
@@ -689,7 +697,6 @@
     updateCalcFavBtn();
     renderPortionChips(null);
     clearResultUI();
-    resetPenSession();
     var focusEl = state.mode === "manual" ? $("#calc-carbs") : $("#calc-food-input");
     if (focusEl) focusEl.focus();
   }
@@ -1010,8 +1017,6 @@
       if (actionsEl) actionsEl.hidden = true;
       if (toolsEl) toolsEl.hidden = true;
       if (hintEl) hintEl.hidden = true;
-      state.lastMealBU = 0;
-      if (state.calcView === "meal") syncInsulinPen(penReadyForAnim);
       return;
     }
 
@@ -1087,397 +1092,6 @@
       }
     }
     $all("#meal-summary small").forEach(function (s) { s.textContent = unitBU; });
-    state.lastMealBU = totalBU;
-    if (state.calcView === "meal") syncInsulinPen(penReadyForAnim);
-  }
-
-  /* ---------------- INSULIN PEN VISUALIZER (Apidra SoloStar-inspired) ---------------- */
-  var PEN_MAX_UNITS = 80;
-  var PEN_K1_OPTIONS = [0.5, 1, 1.5, 2];
-  var penReadyForAnim = false;
-  var penDisplayed = 0;
-  var penTarget = 0;
-  var penSpinPx = 0;
-  var penPlungerPct = 14;
-  var penTimer = null;
-  var penKnobPulseTimer = null;
-  var penMode = "idle"; // "idle" | "ready" | "dialing" | "injecting" | "injected"
-  var penLastInjected = 0;
-  var penSessionInjects = 0;
-  var penSessionUnits = 0;
-  var penPendingRedial = false;
-  var penSoundEnabled = true;
-  var penAudioEl = null;
-
-  function resetPenSession() {
-    penSessionInjects = 0;
-    penSessionUnits = 0;
-    penPendingRedial = false;
-  }
-
-  function openPenHypoModal(fromRedial) {
-    var modal = $("#pen-hypo-modal");
-    if (!modal) return;
-    var toast = $("#app-toast");
-    if (toast) toast.hidden = true;
-    penPendingRedial = !!fromRedial;
-    var statsEl = $("#pen-hypo-stats");
-    if (statsEl) {
-      statsEl.textContent = t("pen.hypo.stats", {
-        count: penSessionInjects,
-        total: penSessionUnits,
-        penUnit: t("pen.unit")
-      });
-    }
-    modal.hidden = false;
-    var resetBtn = $("#pen-hypo-reset");
-    if (resetBtn) resetBtn.focus();
-  }
-
-  function closePenHypoModal() {
-    var modal = $("#pen-hypo-modal");
-    if (!modal || modal.hidden) return false;
-    modal.hidden = true;
-    penPendingRedial = false;
-    return true;
-  }
-
-  function ensurePenAudio() {
-    if (!penAudioEl && typeof Audio !== "undefined") {
-      try {
-        penAudioEl = new Audio("/audio/pen-inject.mp3");
-        penAudioEl.preload = "auto";
-        penAudioEl.volume = 0.85;
-      } catch (e) {
-        penAudioEl = null;
-      }
-    }
-    return penAudioEl;
-  }
-
-  function playPenInjectSound() {
-    if (!penSoundEnabled) return;
-    var audio = ensurePenAudio();
-    if (!audio) return;
-    try {
-      audio.currentTime = 0;
-      var p = audio.play();
-      if (p && p.catch) p.catch(function () {});
-    } catch (e) {}
-  }
-
-  function updatePenSoundUI() {
-    var soundBtn = $("#pen-sound-btn");
-    if (!soundBtn) return;
-    soundBtn.setAttribute("aria-pressed", penSoundEnabled ? "true" : "false");
-    var label = t(penSoundEnabled ? "pen.sound.mute" : "pen.sound.unmute");
-    soundBtn.setAttribute("aria-label", label);
-    soundBtn.setAttribute("title", label);
-  }
-
-  function prefersReducedMotion() {
-    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }
-
-  function penExtendPx(u) {
-    if (u <= 0) return 0;
-    return Math.min(36, Math.round((Math.min(u, 16) * 1.7 + Math.max(0, u - 16) * 0.14) * 10) / 10);
-  }
-
-  function renderPenHardware(units, dir) {
-    var penEl = $("#insulin-pen");
-    if (!penEl) return;
-    var currEl = $("#pen-num-curr");
-    var prevEl = $("#pen-num-prev");
-    var nextEl = $("#pen-num-next");
-    var valEl = $("#pen-units-val");
-    if (currEl) currEl.textContent = String(units);
-    if (prevEl) prevEl.textContent = units > 0 ? String(units - 1) : "";
-    if (nextEl) nextEl.textContent = units < PEN_MAX_UNITS ? String(units + 1) : "";
-    if (valEl) valEl.textContent = String(units);
-
-    penEl.style.setProperty("--pen-extend", penExtendPx(units) + "px");
-    penEl.style.setProperty("--pen-spin", penSpinPx + "px");
-    penEl.style.setProperty("--pen-plunger", penPlungerPct + "%");
-
-    if (dir !== 0 && !prefersReducedMotion()) {
-      var drum = $("#pen-drum");
-      if (drum) {
-        drum.classList.remove("is-tick-up", "is-tick-down");
-        void drum.offsetWidth;
-        drum.classList.add(dir > 0 ? "is-tick-up" : "is-tick-down");
-      }
-      var knob = $(".pen-knob", penEl);
-      if (knob) {
-        knob.classList.add("is-clicking");
-        if (penKnobPulseTimer) clearTimeout(penKnobPulseTimer);
-        penKnobPulseTimer = setTimeout(function () {
-          knob.classList.remove("is-clicking");
-        }, 70);
-      }
-    }
-  }
-
-  function currentPenContext() {
-    var activeBU = state.calcView === "meal" ? state.lastMealBU : state.lastCalcBU;
-    var raw = activeBU > 0 ? activeBU * state.penK1 : 0;
-    var clamped = raw > 0 ? Math.min(PEN_MAX_UNITS, Math.round(raw)) : 0;
-    return { activeBU: activeBU, raw: raw, clamped: clamped };
-  }
-
-  function updatePenLabels() {
-    var dock = $("#insulin-pen-dock");
-    if (!dock) return;
-    var ctx = currentPenContext();
-    var penUnit = t("pen.unit");
-    var buUnit = t("calc.result.unit");
-
-    dock.setAttribute("data-pen-state", penMode);
-
-    var formulaEl = $("#pen-formula");
-    if (formulaEl) {
-      if (penMode === "injected" && penLastInjected > 0) {
-        formulaEl.textContent = t("pen.injected", { units: penLastInjected, penUnit: penUnit });
-      } else if (ctx.activeBU <= 0) {
-        formulaEl.textContent = t(state.calcView === "meal" ? "pen.emptyMeal" : "pen.empty");
-      } else if (ctx.raw > PEN_MAX_UNITS) {
-        formulaEl.textContent = t("pen.maxCap", { max: PEN_MAX_UNITS, penUnit: penUnit });
-      } else {
-        var key = Math.abs(ctx.raw - ctx.clamped) < 0.05 ? "pen.formulaExact" : "pen.formula";
-        formulaEl.textContent = t(key, {
-          bu: fmt(ctx.activeBU),
-          buUnit: buUnit,
-          k1: num1(state.penK1),
-          units: ctx.clamped,
-          penUnit: penUnit
-        });
-      }
-    }
-
-    var btn = $("#pen-inject-btn");
-    var btnLabel = $("#pen-inject-label");
-    if (btn && btnLabel) {
-      if (penMode === "injecting") {
-        btn.disabled = true;
-        btnLabel.textContent = t("pen.injecting");
-      } else if (penMode === "injected" && ctx.clamped > 0) {
-        btn.disabled = false;
-        btnLabel.textContent = t("pen.redial");
-      } else {
-        btn.disabled = ctx.clamped <= 0;
-        btnLabel.textContent = t("pen.inject");
-      }
-    }
-    updatePenSoundUI();
-  }
-
-  function stepPenTo(target, opts) {
-    if (penTimer) { clearTimeout(penTimer); penTimer = null; }
-    var animate = !!(opts && opts.animate) && !prefersReducedMotion();
-    var injecting = !!(opts && opts.injecting);
-    var onDone = opts && opts.onDone;
-
-    if (!animate || penDisplayed === target) {
-      var diff = target - penDisplayed;
-      penDisplayed = target;
-      penSpinPx += diff * 11;
-      if (injecting && diff < 0) {
-        penPlungerPct = Math.min(72, Math.round((penPlungerPct + Math.abs(diff) * 0.6) * 10) / 10);
-      }
-      renderPenHardware(penDisplayed, 0);
-      if (onDone) onDone();
-      return;
-    }
-
-    var totalSteps = Math.abs(target - penDisplayed);
-    var dir = target > penDisplayed ? 1 : -1;
-    var stepMs;
-    if (injecting) {
-      stepMs = Math.max(18, Math.min(62, Math.round(680 / totalSteps)));
-    } else if (totalSteps <= 5) {
-      stepMs = 92;
-    } else if (totalSteps <= 12) {
-      stepMs = 58;
-    } else if (totalSteps <= 25) {
-      stepMs = 34;
-    } else {
-      stepMs = Math.max(16, Math.round(880 / totalSteps));
-    }
-
-    function tick() {
-      penDisplayed += dir;
-      penSpinPx += dir * 11;
-      if (injecting) {
-        penPlungerPct = Math.min(72, Math.round((penPlungerPct + 0.65) * 10) / 10);
-      }
-      renderPenHardware(penDisplayed, dir);
-      if (penDisplayed !== target) {
-        penTimer = setTimeout(tick, stepMs);
-      } else {
-        penTimer = null;
-        if (onDone) onDone();
-      }
-    }
-
-    penTimer = setTimeout(tick, Math.min(stepMs, 55));
-  }
-
-  function syncInsulinPen(animate) {
-    if (!$("#insulin-pen-dock")) return;
-    var ctx = currentPenContext();
-    penTarget = ctx.clamped;
-
-    if (penPlungerPct >= 66 && penTarget > 0) {
-      penPlungerPct = 14;
-    }
-
-    if (penTarget <= 0) {
-      penMode = "idle";
-      updatePenLabels();
-      stepPenTo(0, { animate: !!animate, injecting: false });
-      return;
-    }
-
-    penMode = (animate && penDisplayed !== penTarget) ? "dialing" : "ready";
-    updatePenLabels();
-    stepPenTo(penTarget, {
-      animate: !!animate,
-      injecting: false,
-      onDone: function () {
-        penMode = penTarget > 0 ? "ready" : "idle";
-        updatePenLabels();
-      }
-    });
-  }
-
-  function handlePenInjectClick() {
-    if (!$("#insulin-pen-dock")) return;
-    if (penMode === "injecting") return;
-    var ctx = currentPenContext();
-    if (ctx.clamped <= 0) return;
-
-    if (penMode === "injected") {
-      if (penSessionInjects >= 2) {
-        openPenHypoModal(true);
-        return;
-      }
-      syncInsulinPen(true);
-      return;
-    }
-
-    if (penTimer) { clearTimeout(penTimer); penTimer = null; }
-    if (penDisplayed !== ctx.clamped) {
-      penDisplayed = ctx.clamped;
-      renderPenHardware(penDisplayed, 0);
-    }
-
-    penLastInjected = ctx.clamped;
-    penMode = "injecting";
-    updatePenLabels();
-    playPenInjectSound();
-
-    stepPenTo(0, {
-      animate: true,
-      injecting: true,
-      onDone: function () {
-        var drop = $("#pen-drop");
-        if (drop && !prefersReducedMotion()) {
-          drop.classList.remove("is-falling");
-          void drop.offsetWidth;
-          drop.classList.add("is-falling");
-        }
-        penSessionInjects += 1;
-        penSessionUnits += penLastInjected;
-        penMode = "injected";
-        updatePenLabels();
-        if (penSessionInjects === 2) {
-          showToast(t("pen.warn.toast", {
-            count: penSessionInjects,
-            total: penSessionUnits,
-            penUnit: t("pen.unit")
-          }), true);
-        } else if (penSessionInjects >= 3) {
-          openPenHypoModal(false);
-        }
-      }
-    });
-  }
-
-  function updatePenK1UI() {
-    $all("[data-pen-k1]").forEach(function (btn) {
-      var val = parseFloat(btn.getAttribute("data-pen-k1"));
-      var active = Math.abs(val - state.penK1) < 0.001;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.textContent = num1(val);
-    });
-  }
-
-  function initInsulinPen() {
-    var dock = $("#insulin-pen-dock");
-    if (!dock) return;
-
-    var savedK1 = parseFloat(read("buc-pen-k1"));
-    if (PEN_K1_OPTIONS.indexOf(savedK1) > -1) state.penK1 = savedK1;
-    var savedSound = read("buc-pen-sound");
-    if (savedSound === "0") penSoundEnabled = false;
-    updatePenK1UI();
-    updatePenSoundUI();
-
-    var soundBtn = $("#pen-sound-btn");
-    if (soundBtn) {
-      soundBtn.addEventListener("click", function () {
-        penSoundEnabled = !penSoundEnabled;
-        store("buc-pen-sound", penSoundEnabled ? "1" : "0");
-        updatePenSoundUI();
-      });
-    }
-
-    $all("[data-pen-k1]", dock).forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var val = parseFloat(btn.getAttribute("data-pen-k1"));
-        if (PEN_K1_OPTIONS.indexOf(val) === -1) return;
-        state.penK1 = val;
-        store("buc-pen-k1", String(val));
-        updatePenK1UI();
-        syncInsulinPen(true);
-      });
-    });
-
-    var injectBtn = $("#pen-inject-btn");
-    if (injectBtn) {
-      injectBtn.addEventListener("pointerenter", function () {
-        if (penSoundEnabled) ensurePenAudio();
-      }, { once: true });
-      injectBtn.addEventListener("focus", function () {
-        if (penSoundEnabled) ensurePenAudio();
-      }, { once: true });
-      injectBtn.addEventListener("click", handlePenInjectClick);
-    }
-
-    var hypoModal = $("#pen-hypo-modal");
-    var hypoClose = $("#pen-hypo-close");
-    var hypoReset = $("#pen-hypo-reset");
-    var hypoContinue = $("#pen-hypo-continue");
-    if (hypoClose) hypoClose.addEventListener("click", closePenHypoModal);
-    if (hypoReset) {
-      hypoReset.addEventListener("click", function () {
-        resetPenSession();
-        closePenHypoModal();
-      });
-    }
-    if (hypoContinue) {
-      hypoContinue.addEventListener("click", function () {
-        var shouldRedial = penPendingRedial;
-        closePenHypoModal();
-        if (shouldRedial) syncInsulinPen(true);
-      });
-    }
-    if (hypoModal) {
-      hypoModal.addEventListener("click", function (e) {
-        if (e.target === hypoModal) closePenHypoModal();
-      });
-    }
   }
 
   /* ---------------- SAVED & SHAREABLE MEAL PLATES (v2.2) ---------------- */
@@ -2201,7 +1815,7 @@
     var menu = $("#primary-nav");
     if (!toggle || !menu) return;
     // Same breakpoint as the burger media query in _header.scss.
-    var burgerMq = window.matchMedia("(max-width: 1080px)");
+    var burgerMq = window.matchMedia("(max-width: 1120px)");
 
     function close(restoreFocus) {
       menu.classList.remove("is-open");
@@ -2267,108 +1881,6 @@
       link.classList.toggle("is-visible", !e.isIntersecting && e.boundingClientRect.top < 0);
     }, { threshold: 0 });
     io.observe(calc);
-  }
-
-  /* ---------------- bottom "get the app" bar ---------------- */
-  var APP_BANNER_KEY = "buc-app-banner";
-  var APP_BANNER_DELAY = 3200;
-  var APP_BANNER_SCROLL_MIN = 480;
-
-  function initAppBanner() {
-    var bar = $("#app-banner");
-    if (!bar || read(APP_BANNER_KEY) === "closed") return;
-    // Keep legal pages clean for visitors and AdSense/GDPR compliance.
-    if ($(".legal-page")) return;
-
-    var dismissed = false;
-    var delayPassed = false;
-    var bodyObserver = null;
-    var anchorObserver = null;
-
-    function syncPadding() {
-      document.body.style.paddingBottom = bar.classList.contains("is-open") ? bar.offsetHeight + "px" : "";
-    }
-
-    // Avoid overlapping Google AdSense anchor ads or Google CMP consent dialogs.
-    function hasAdOrConsentOverlay() {
-      return Boolean(
-        document.querySelector('ins.adsbygoogle[data-anchor-status="displayed"]') ||
-        document.querySelector(".fc-consent-root")
-      );
-    }
-
-    function hideTemporarily() {
-      if (!bar.classList.contains("is-open")) return;
-      bar.classList.remove("is-open");
-      bar.hidden = true;
-      syncPadding();
-    }
-
-    function maybeOpen() {
-      if (dismissed || !delayPassed) return;
-      if (hasAdOrConsentOverlay()) {
-        hideTemporarily();
-        return;
-      }
-      if (window.scrollY < APP_BANNER_SCROLL_MIN) return;
-      if (bar.classList.contains("is-open")) return;
-
-      bar.hidden = false;
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          if (dismissed || hasAdOrConsentOverlay()) {
-            bar.hidden = true;
-            return;
-          }
-          bar.classList.add("is-open");
-          syncPadding();
-        });
-      });
-    }
-
-    function close() {
-      dismissed = true;
-      store(APP_BANNER_KEY, "closed");
-      bar.classList.remove("is-open");
-      syncPadding();
-      if (bodyObserver) {
-        bodyObserver.disconnect();
-        bodyObserver = null;
-      }
-      if (anchorObserver) {
-        anchorObserver.disconnect();
-        anchorObserver = null;
-      }
-      window.removeEventListener("scroll", maybeOpen);
-      var done = function () { bar.hidden = true; };
-      bar.addEventListener("transitionend", done, { once: true });
-      setTimeout(done, 700);
-    }
-
-    setTimeout(function () {
-      delayPassed = true;
-      maybeOpen();
-    }, APP_BANNER_DELAY);
-
-    if ("MutationObserver" in window) {
-      var onOverlayMutation = function () {
-        if (hasAdOrConsentOverlay()) hideTemporarily();
-      };
-      bodyObserver = new MutationObserver(onOverlayMutation);
-      bodyObserver.observe(document.body, { childList: true, subtree: false });
-
-      anchorObserver = new MutationObserver(onOverlayMutation);
-      anchorObserver.observe(document.body, {
-        subtree: true,
-        attributes: true,
-        attributeFilter: ["data-anchor-status"]
-      });
-    }
-
-    window.addEventListener("scroll", maybeOpen, { passive: true });
-    $("#app-banner-close").addEventListener("click", close);
-    $("#app-banner-link").addEventListener("click", close);
-    window.addEventListener("resize", syncPadding);
   }
 
   /* ---------------- init ---------------- */
@@ -2833,7 +2345,7 @@
 
     document.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
-      if (closePenHypoModal() || closeSavePlateModal() || closeManualNameModal() || closeMealEditModal() || closeCustomModal()) {
+      if (closeSavePlateModal() || closeManualNameModal() || closeMealEditModal() || closeCustomModal()) {
         e.preventDefault();
       }
     });
@@ -2910,13 +2422,10 @@
     initMenu();
     initReveal();
     initBackToCalc();
-    initAppBanner();
-    initInsulinPen();
     setMode(state.mode);
     setCalcView("calculator");
     applyI18n();
     if (!applyPlateFromUrl(true)) applyFoodFromUrl(true);
-    penReadyForAnim = true;
     window.addEventListener("hashchange", function () {
       if (!applyPlateFromUrl(true)) applyFoodFromUrl(true);
     });

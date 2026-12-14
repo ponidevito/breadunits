@@ -1814,10 +1814,6 @@
   display: none;
 }
 
-body:has(.app-banner.is-open) .calc-toast {
-  bottom: 5.5rem;
-}
-
 @media (max-width: 520px) {
   .calc-view-tabs {
     width: 100%;

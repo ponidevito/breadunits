@@ -174,7 +174,7 @@
     @@include('_header.html', {"legal": false, "root": "@@root"})
 
     <main class="main">
-      @@include('_hero.html')
+      @@include('_hero.html', {"root": "@@root"})
       @@include('_scenarios.html', {"root": "@@root"})
       @@include('_what-is-xe.html')
       @@include('_how-it-works.html')
@@ -200,8 +200,6 @@
 
     @@include('_footer.html', {"root": "@@root"})
   </div>
-
-  @@include('_app-banner.html')
 
   <script src="/js/scripts.min.js?v=__SCRIPTS_HASH__" defer></script>
 </body>

@@ -26,20 +26,50 @@
 
 <section class="container product-sheet" aria-labelledby="product-sheet-title">
   <div class="section-head">
-    <h2 id="product-sheet-title">Datos del alimento</h2>
+    <h2 id="product-sheet-title">Tabla de porciones: hidratos, UP y carga glucémica</h2>
+    <p>Cálculos directos para tamaños habituales de ración con normas de 12 g, 10 g y 15 g.</p>
   </div>
   <div class="table-wrap">
     <table class="product-table">
       <thead>
-        <tr><th scope="col">Dato</th><th scope="col">Valor</th></tr>
+        <tr><th scope="col">Porción</th><th scope="col">Hidratos</th><th scope="col">UP (12 g)</th><th scope="col">10 g / 15 g</th><th scope="col">CG ración</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Hidratos / 100 g</th><td>5 g</td></tr>
-        <tr><th scope="row">g de alimento por 1 UP</th><td>240,0 g</td></tr>
-        <tr><th scope="row">1 UP equivale a 10 g</th><td>200,0 g</td></tr>
-        <tr><th scope="row">1 UP equivale a 15 g</th><td>300,0 g</td></tr>
-        <tr><th scope="row">Índice glucémico</th><td>35 (bajo)</td></tr>
-        <tr><th scope="row">UP por ración</th><td>1,0 UP · 1 ración ≈ 250 g</td></tr>
+        <tr>
+          <th scope="row">50 g</th>
+          <td>2,5 g</td>
+          <td><strong>0,2 UP</strong></td>
+          <td>0,3 / 0,2 UP</td>
+          <td><span class="gi-badge gi-badge--low">0,9 · baja</span></td>
+        </tr>
+        <tr>
+          <th scope="row">100 g</th>
+          <td>5,0 g</td>
+          <td><strong>0,4 UP</strong></td>
+          <td>0,5 / 0,3 UP</td>
+          <td><span class="gi-badge gi-badge--low">1,8 · baja</span></td>
+        </tr>
+        <tr>
+          <th scope="row">150 g</th>
+          <td>7,5 g</td>
+          <td><strong>0,6 UP</strong></td>
+          <td>0,8 / 0,5 UP</td>
+          <td><span class="gi-badge gi-badge--low">2,6 · baja</span></td>
+        </tr>
+        <tr>
+          <th scope="row">200 g</th>
+          <td>10,0 g</td>
+          <td><strong>0,8 UP</strong></td>
+          <td>1,0 / 0,7 UP</td>
+          <td><span class="gi-badge gi-badge--low">3,5 · baja</span></td>
+        </tr>
+        <tr>
+          <th scope="row">250 g (1 ración)</th>
+          <td>12,5 g</td>
+          <td><strong>1,0 UP</strong></td>
+          <td>1,3 / 0,8 UP</td>
+          <td><span class="gi-badge gi-badge--low">4,4 · baja</span></td>
+        </tr>
       </tbody>
     </table>
   </div>
@@ -94,8 +124,8 @@
           <p>El gazpacho lleva agua, pepino y pimiento (5 g de hidratos/100 g), mientras que el salmorejo incorpora mucho más pan blanco para espesar y sube a unos 9 g/100 g.</p>
         </details>
         <details>
-          <summary>¿Cuántas UP hay en 100 g de gazpacho?</summary>
-          <p>100 g de gazpacho aportan 5 g de hidratos. Son 0,4 UP con la norma de 12 g o 0,5 UP con la de 10 g.</p>
+          <summary>¿Cuál es la carga glucémica (CG) de una porción de 250 g de gazpacho?</summary>
+          <p>Una ración de 250 g aporta 12,5 g de hidratos. Con un IG de 35, la carga glucémica es de 4,4, un nivel de carga baja (10 o menos).</p>
         </details>
     </div>
   </div>
@@ -118,8 +148,12 @@
         <li><a href="https://breadunits.top/es/unidades-de-pan-platos-combinados/"><span>Cómo contar unidades de pan en platos combinados, sopas y restaurantes</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/es/indice-y-carga-glucemica/"><span>Índice glucémico y carga glucémica: cómo usarlos junto con las unidades de pan</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/es/como-calcular-unidades-de-pan/"><span>Cómo calcular las unidades de pan paso a paso</span><span aria-hidden="true">&#8594;</span></a></li>
+        <li><a href="https://breadunits.top/es/cuantas-unidades-de-pan-al-dia/"><span>Cuántas unidades de pan se pueden comer al día</span><span aria-hidden="true">&#8594;</span></a></li>
   </ol>
-  <a class="btn btn--ghost" href="https://breadunits.top/es/tabla-unidades-de-pan/">Tabla completa de UP</a>
+  <div class="article-cta__actions">
+    <a class="btn btn--ghost" href="https://breadunits.top/es/tabla-unidades-de-pan/">Tabla completa de UP</a>
+    <a class="btn btn--ghost" href="https://breadunits.top/es/guias/">Todas las guías de UP</a>
+  </div>
 </section>
 
 <section class="container product-disclaimer">
@@ -130,8 +164,11 @@
 </section>
 
   <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"Cuántas unidades de pan tiene el gazpacho","description":"Gazpacho andaluz: 0,4 UP por 100 g (5 g de hidratos), 240,0 g por 1 UP. IG: 35 (bajo). 1 ración (250 g) ≈ 1,0 UP. Calculadora de 10, 12 y 15 g.","inLanguage":"es","dateModified":"2026-12-14","mainEntityOfPage":{"@type":"WebPage","@id":"https://breadunits.top/es/alimentos/gazpacho/"},"image":"https://breadunits.top/img/breadunits-banner.png","author":{"@type":"Person","name":"Oleg Kravchuk","url":"https://breadunits.top/es/about/","sameAs":["https://diabet-info.top/","https://www.linkedin.com/in/oleh-kravchuk/","https://t.me/Ponidevito"]},"publisher":{"@type":"Organization","name":"BreadUnits","url":"https://breadunits.top/","logo":{"@type":"ImageObject","url":"https://breadunits.top/favicon-512.png"}}}
+  </script>
+  <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://breadunits.top/es/"},{"@type":"ListItem","position":2,"name":"Tabla de UP","item":"https://breadunits.top/es/tabla-unidades-de-pan/"},{"@type":"ListItem","position":3,"name":"Gazpacho andaluz","item":"https://breadunits.top/es/alimentos/gazpacho/"}]}
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuántas UP y raciones tiene un vaso de gazpacho (250 g)?","acceptedAnswer":{"@type":"Answer","text":"Un vaso de 250 g aporta 12,5 g de hidratos: 1,0 UP con la norma de 12 g, o 1,25 raciones de carbohidratos con la norma de 10 g."}},{"@type":"Question","name":"¿En qué se diferencia el gazpacho del salmorejo en hidratos?","acceptedAnswer":{"@type":"Answer","text":"El gazpacho lleva agua, pepino y pimiento (5 g de hidratos/100 g), mientras que el salmorejo incorpora mucho más pan blanco para espesar y sube a unos 9 g/100 g."}},{"@type":"Question","name":"¿Cuántas UP hay en 100 g de gazpacho?","acceptedAnswer":{"@type":"Answer","text":"100 g de gazpacho aportan 5 g de hidratos. Son 0,4 UP con la norma de 12 g o 0,5 UP con la de 10 g."}}]}
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuántas UP y raciones tiene un vaso de gazpacho (250 g)?","acceptedAnswer":{"@type":"Answer","text":"Un vaso de 250 g aporta 12,5 g de hidratos: 1,0 UP con la norma de 12 g, o 1,25 raciones de carbohidratos con la norma de 10 g."}},{"@type":"Question","name":"¿En qué se diferencia el gazpacho del salmorejo en hidratos?","acceptedAnswer":{"@type":"Answer","text":"El gazpacho lleva agua, pepino y pimiento (5 g de hidratos/100 g), mientras que el salmorejo incorpora mucho más pan blanco para espesar y sube a unos 9 g/100 g."}},{"@type":"Question","name":"¿Cuál es la carga glucémica (CG) de una porción de 250 g de gazpacho?","acceptedAnswer":{"@type":"Answer","text":"Una ración de 250 g aporta 12,5 g de hidratos. Con un IG de 35, la carga glucémica es de 4,4, un nivel de carga baja (10 o menos)."}}]}
   </script>

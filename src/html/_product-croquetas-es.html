@@ -26,20 +26,57 @@
 
 <section class="container product-sheet" aria-labelledby="product-sheet-title">
   <div class="section-head">
-    <h2 id="product-sheet-title">Datos del alimento</h2>
+    <h2 id="product-sheet-title">Tabla de porciones: hidratos, UP y carga glucémica</h2>
+    <p>Cálculos directos para tamaños habituales de ración con normas de 12 g, 10 g y 15 g.</p>
   </div>
   <div class="table-wrap">
     <table class="product-table">
       <thead>
-        <tr><th scope="col">Dato</th><th scope="col">Valor</th></tr>
+        <tr><th scope="col">Porción</th><th scope="col">Hidratos</th><th scope="col">UP (12 g)</th><th scope="col">10 g / 15 g</th><th scope="col">CG ración</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Hidratos / 100 g</th><td>20 g</td></tr>
-        <tr><th scope="row">g de alimento por 1 UP</th><td>60,0 g</td></tr>
-        <tr><th scope="row">1 UP equivale a 10 g</th><td>50,0 g</td></tr>
-        <tr><th scope="row">1 UP equivale a 15 g</th><td>75,0 g</td></tr>
-        <tr><th scope="row">Índice glucémico</th><td>60 (medio)</td></tr>
-        <tr><th scope="row">UP por pieza</th><td>0,6 UP · 1 pieza ≈ 35 g</td></tr>
+        <tr>
+          <th scope="row">35 g (1 ud.)</th>
+          <td>7,0 g</td>
+          <td><strong>0,6 UP</strong></td>
+          <td>0,7 / 0,5 UP</td>
+          <td><span class="gi-badge gi-badge--low">4,2 · baja</span></td>
+        </tr>
+        <tr>
+          <th scope="row">50 g</th>
+          <td>10,0 g</td>
+          <td><strong>0,8 UP</strong></td>
+          <td>1,0 / 0,7 UP</td>
+          <td><span class="gi-badge gi-badge--low">6,0 · baja</span></td>
+        </tr>
+        <tr>
+          <th scope="row">100 g</th>
+          <td>20,0 g</td>
+          <td><strong>1,7 UP</strong></td>
+          <td>2,0 / 1,3 UP</td>
+          <td><span class="gi-badge gi-badge--mid">12,0 · media</span></td>
+        </tr>
+        <tr>
+          <th scope="row">150 g</th>
+          <td>30,0 g</td>
+          <td><strong>2,5 UP</strong></td>
+          <td>3,0 / 2,0 UP</td>
+          <td><span class="gi-badge gi-badge--mid">18,0 · media</span></td>
+        </tr>
+        <tr>
+          <th scope="row">200 g</th>
+          <td>40,0 g</td>
+          <td><strong>3,3 UP</strong></td>
+          <td>4,0 / 2,7 UP</td>
+          <td><span class="gi-badge gi-badge--high">24,0 · alta</span></td>
+        </tr>
+        <tr>
+          <th scope="row">250 g</th>
+          <td>50,0 g</td>
+          <td><strong>4,2 UP</strong></td>
+          <td>5,0 / 3,3 UP</td>
+          <td><span class="gi-badge gi-badge--high">30,0 · alta</span></td>
+        </tr>
       </tbody>
     </table>
   </div>
@@ -94,8 +131,8 @@
           <p>Principalmente de la harina de trigo y la leche de la bechamel, más el pan rallado del rebozado exterior.</p>
         </details>
         <details>
-          <summary>¿Cuántas UP hay en 100 g de croquetas?</summary>
-          <p>100 g de croquetas aportan 20 g de hidratos. Son 1,7 UP con la norma de 12 g o 2,0 UP con la de 10 g.</p>
+          <summary>¿Cuál es la carga glucémica (CG) de una porción de 35 g de croquetas?</summary>
+          <p>Una ración de 35 g aporta 7,0 g de hidratos. Con un IG de 60, la carga glucémica es de 4,2, un nivel de carga baja (10 o menos).</p>
         </details>
     </div>
   </div>
@@ -115,11 +152,15 @@
   </ol>
   <h3 class="product-related__subhead">Guías relacionadas con este alimento</h3>
   <ol class="product-related__list">
+        <li><a href="https://breadunits.top/es/proteinas-y-grasas-glucosa/"><span>Por qué las proteínas y las grasas suben la glucosa 3–5 horas después (efecto pizza)</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/es/indice-y-carga-glucemica/"><span>Índice glucémico y carga glucémica: cómo usarlos junto con las unidades de pan</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/es/unidades-de-pan-platos-combinados/"><span>Cómo contar unidades de pan en platos combinados, sopas y restaurantes</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/es/como-calcular-unidades-de-pan/"><span>Cómo calcular las unidades de pan paso a paso</span><span aria-hidden="true">&#8594;</span></a></li>
   </ol>
-  <a class="btn btn--ghost" href="https://breadunits.top/es/tabla-unidades-de-pan/">Tabla completa de UP</a>
+  <div class="article-cta__actions">
+    <a class="btn btn--ghost" href="https://breadunits.top/es/tabla-unidades-de-pan/">Tabla completa de UP</a>
+    <a class="btn btn--ghost" href="https://breadunits.top/es/guias/">Todas las guías de UP</a>
+  </div>
 </section>
 
 <section class="container product-disclaimer">
@@ -130,8 +171,11 @@
 </section>
 
   <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"Cuántas unidades de pan tienen las croquetas","description":"Croquetas caseras: 1,7 UP por 100 g (20 g de hidratos), 60,0 g por 1 UP. IG: 60 (medio). 1 pieza (35 g) ≈ 0,6 UP. Calculadora de 10, 12 y 15 g.","inLanguage":"es","dateModified":"2026-12-14","mainEntityOfPage":{"@type":"WebPage","@id":"https://breadunits.top/es/alimentos/croquetas/"},"image":"https://breadunits.top/img/breadunits-banner.png","author":{"@type":"Person","name":"Oleg Kravchuk","url":"https://breadunits.top/es/about/","sameAs":["https://diabet-info.top/","https://www.linkedin.com/in/oleh-kravchuk/","https://t.me/Ponidevito"]},"publisher":{"@type":"Organization","name":"BreadUnits","url":"https://breadunits.top/","logo":{"@type":"ImageObject","url":"https://breadunits.top/favicon-512.png"}}}
+  </script>
+  <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://breadunits.top/es/"},{"@type":"ListItem","position":2,"name":"Tabla de UP","item":"https://breadunits.top/es/tabla-unidades-de-pan/"},{"@type":"ListItem","position":3,"name":"Croquetas caseras","item":"https://breadunits.top/es/alimentos/croquetas/"}]}
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuántas UP y raciones tienen 1 y 6 croquetas medianas?","acceptedAnswer":{"@type":"Answer","text":"Una croqueta de 35 g aporta unas 0,6 UP (0,7 raciones de 10 g). Seis unidades (210 g) suman 42 g de hidratos: 3,5 UP o 4,2 raciones de 10 g."}},{"@type":"Question","name":"¿De dónde salen los 20 g de hidratos por 100 g de las croquetas de jamón?","acceptedAnswer":{"@type":"Answer","text":"Principalmente de la harina de trigo y la leche de la bechamel, más el pan rallado del rebozado exterior."}},{"@type":"Question","name":"¿Cuántas UP hay en 100 g de croquetas?","acceptedAnswer":{"@type":"Answer","text":"100 g de croquetas aportan 20 g de hidratos. Son 1,7 UP con la norma de 12 g o 2,0 UP con la de 10 g."}}]}
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuántas UP y raciones tienen 1 y 6 croquetas medianas?","acceptedAnswer":{"@type":"Answer","text":"Una croqueta de 35 g aporta unas 0,6 UP (0,7 raciones de 10 g). Seis unidades (210 g) suman 42 g de hidratos: 3,5 UP o 4,2 raciones de 10 g."}},{"@type":"Question","name":"¿De dónde salen los 20 g de hidratos por 100 g de las croquetas de jamón?","acceptedAnswer":{"@type":"Answer","text":"Principalmente de la harina de trigo y la leche de la bechamel, más el pan rallado del rebozado exterior."}},{"@type":"Question","name":"¿Cuál es la carga glucémica (CG) de una porción de 35 g de croquetas?","acceptedAnswer":{"@type":"Answer","text":"Una ración de 35 g aporta 7,0 g de hidratos. Con un IG de 60, la carga glucémica es de 4,2, un nivel de carga baja (10 o menos)."}}]}
   </script>

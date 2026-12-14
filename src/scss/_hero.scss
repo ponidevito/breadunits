@@ -11,14 +11,7 @@
 
 @media (min-width: 920px) {
   .hero__grid {
-    grid-template-columns: 1.05fr 0.95fr;
-  }
-}
-
-@media (min-width: 1120px) {
-  .hero__grid {
-    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
-    gap: clamp(1.75rem, 3vw, 3.25rem);
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
   }
 }
 
@@ -50,10 +43,13 @@
 }
 
 .hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-top: 1.75rem;
 }
 
-.hero__cta .btn::after {
+.hero__cta .btn:not(.btn--ghost)::after {
   content: "→";
   font-size: 1.1em;
   font-weight: 400;

@@ -9,14 +9,15 @@
 - **Medical disclaimer:** Informational and educational reference only; does not replace advice from an endocrinologist or diabetes care team.
 
 ## Calculators & Full Reference Tables
-- [Ukrainian Bread Unit Calculator (ХО)](https://breadunits.top/): Interactive BU calculator, meal plate builder, insulin pen visualizer, and recipe pot calculator.
+- [Ukrainian Bread Unit Calculator (ХО)](https://breadunits.top/): Interactive BU calculator, meal plate builder, and recipe pot calculator.
 - [English Bread Unit Calculator (BU)](https://breadunits.top/en/): Free BU & carb exchange calculator (10, 12, 15 g norms) with 200 foods and GI/GL.
 - [Spanish Bread Unit & Carb Exchanges Calculator (UP)](https://breadunits.top/es/): Calculadora de raciones de carbohidratos (10 g) y unidades de pan (12 g / 15 g).
 - [Full BU Table — Ukrainian (200 foods)](https://breadunits.top/tablytsia-khlibnykh-odynyts/): Searchable, GI-filterable, printable table.
 - [Full BU Table — English (200 foods)](https://breadunits.top/en/bread-unit-table/): Printable carbs, grams per 1 BU (10/12/15 g), and GI chart.
 - [Full BU Table — Spanish (200 foods)](https://breadunits.top/es/tabla-unidades-de-pan/): Tabla imprimible de raciones de hidratos y unidades de pan.
 
-## Practical Guides
+## Practical Guides Hub & Articles
+- [All Guides Hub (UK)](https://breadunits.top/posibnyky/) | [EN](https://breadunits.top/en/guides/) | [ES](https://breadunits.top/es/guias/)
 - [What Are Bread Units (UK)](https://breadunits.top/khlibni-odynytsi/) | [EN](https://breadunits.top/en/bread-units-guide/) | [ES](https://breadunits.top/es/unidades-de-pan/)
 - [How to Calculate Bread Units (UK)](https://breadunits.top/yak-rakhuvaty-khlibni-odynytsi/) | [EN](https://breadunits.top/en/how-to-calculate-bread-units/) | [ES](https://breadunits.top/es/como-calcular-unidades-de-pan/)
 - [How Many Bread Units Per Day (UK)](https://breadunits.top/skilky-khlibnykh-odynyts-v-den/) | [EN](https://breadunits.top/en/daily-bread-units/) | [ES](https://breadunits.top/es/cuantas-unidades-de-pan-al-dia/)
@@ -24,6 +25,11 @@
 - [Glycemic Index (GI) & Glycemic Load (GL) (UK)](https://breadunits.top/hlikemichnyi-indeks-i-navantazhennia/) | [EN](https://breadunits.top/en/glycemic-index-and-load/) | [ES](https://breadunits.top/es/indice-y-carga-glucemica/)
 - [Zero Bread Unit Foods (0 BU) (UK)](https://breadunits.top/produkty-z-0-kho/) | [EN](https://breadunits.top/en/zero-bread-unit-foods/) | [ES](https://breadunits.top/es/alimentos-con-0-up/)
 - [Counting BU in Soups, Mixed Meals & Restaurants (UK)](https://breadunits.top/yak-rakhuvaty-kho-u-skladnykh-stravakh/) | [EN](https://breadunits.top/en/bread-units-in-mixed-meals/) | [ES](https://breadunits.top/es/unidades-de-pan-platos-combinados/)
+- [Reading Food Labels With Diabetes (UK)](https://breadunits.top/yak-chytaty-etyketky-pry-diabeti/) | [EN](https://breadunits.top/en/reading-food-labels-diabetes/) | [ES](https://breadunits.top/es/leer-etiquetas-nutricionales-diabetes/)
+- [Protein, Fat & Delayed Blood Sugar Spikes (UK)](https://breadunits.top/bilky-ta-zhyry-pry-diabeti/) | [EN](https://breadunits.top/en/protein-and-fat-blood-sugar/) | [ES](https://breadunits.top/es/proteinas-y-grasas-glucosa/)
+- [25 Everyday Snacks Under 1 Bread Unit (UK)](https://breadunits.top/perekusy-do-1-kho/) | [EN](https://breadunits.top/en/snacks-under-1-bread-unit/) | [ES](https://breadunits.top/es/meriendas-menos-de-1-up/)
+- [Bread Units & Physical Activity (UK)](https://breadunits.top/khlibni-odynytsi-i-fizychna-aktyvnist/) | [EN](https://breadunits.top/en/bread-units-and-exercise/) | [ES](https://breadunits.top/es/unidades-de-pan-y-ejercicio/)
+- [Counting Bread Units for Kids at School (UK)](https://breadunits.top/khlibni-odynytsi-dlia-dytyny-v-shkoli/) | [EN](https://breadunits.top/en/carb-counting-for-kids-at-school/) | [ES](https://breadunits.top/es/contar-raciones-ninos-escuela/)
 
 ## Food & Dish Reference Pages (52 foods × 3 languages)
 - Complete index in [sitemap.xml](https://breadunits.top/sitemap.xml)

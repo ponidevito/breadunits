@@ -26,20 +26,50 @@
 
 <section class="container product-sheet" aria-labelledby="product-sheet-title">
   <div class="section-head">
-    <h2 id="product-sheet-title">Datos del alimento</h2>
+    <h2 id="product-sheet-title">Tabla de porciones: hidratos, UP y carga glucémica</h2>
+    <p>Cálculos directos para tamaños habituales de ración con normas de 12 g, 10 g y 15 g.</p>
   </div>
   <div class="table-wrap">
     <table class="product-table">
       <thead>
-        <tr><th scope="col">Dato</th><th scope="col">Valor</th></tr>
+        <tr><th scope="col">Porción</th><th scope="col">Hidratos</th><th scope="col">UP (12 g)</th><th scope="col">10 g / 15 g</th><th scope="col">CG ración</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Hidratos / 100 g</th><td>9 g</td></tr>
-        <tr><th scope="row">g de alimento por 1 UP</th><td>133,3 g</td></tr>
-        <tr><th scope="row">1 UP equivale a 10 g</th><td>111,1 g</td></tr>
-        <tr><th scope="row">1 UP equivale a 15 g</th><td>166,7 g</td></tr>
-        <tr><th scope="row">Índice glucémico</th><td>45 (bajo)</td></tr>
-        <tr><th scope="row">UP por ración</th><td>1,9 UP · 1 ración ≈ 250 g</td></tr>
+        <tr>
+          <th scope="row">50 g</th>
+          <td>4,5 g</td>
+          <td><strong>0,4 UP</strong></td>
+          <td>0,5 / 0,3 UP</td>
+          <td><span class="gi-badge gi-badge--low">2,0 · baja</span></td>
+        </tr>
+        <tr>
+          <th scope="row">100 g</th>
+          <td>9,0 g</td>
+          <td><strong>0,8 UP</strong></td>
+          <td>0,9 / 0,6 UP</td>
+          <td><span class="gi-badge gi-badge--low">4,0 · baja</span></td>
+        </tr>
+        <tr>
+          <th scope="row">150 g</th>
+          <td>13,5 g</td>
+          <td><strong>1,1 UP</strong></td>
+          <td>1,4 / 0,9 UP</td>
+          <td><span class="gi-badge gi-badge--low">6,1 · baja</span></td>
+        </tr>
+        <tr>
+          <th scope="row">200 g</th>
+          <td>18,0 g</td>
+          <td><strong>1,5 UP</strong></td>
+          <td>1,8 / 1,2 UP</td>
+          <td><span class="gi-badge gi-badge--low">8,1 · baja</span></td>
+        </tr>
+        <tr>
+          <th scope="row">250 g (1 ración)</th>
+          <td>22,5 g</td>
+          <td><strong>1,9 UP</strong></td>
+          <td>2,3 / 1,5 UP</td>
+          <td><span class="gi-badge gi-badge--mid">10,1 · media</span></td>
+        </tr>
       </tbody>
     </table>
   </div>
@@ -94,8 +124,8 @@
           <p>No. Tanto el huevo como el jamón tienen prácticamente 0 g de hidratos y ayudan a frenar la absorción.</p>
         </details>
         <details>
-          <summary>¿Cuántas UP hay en 100 g de salmorejo cordobés?</summary>
-          <p>100 g de salmorejo cordobés aportan 9 g de hidratos. Son 0,8 UP con la norma de 12 g o 0,9 UP con la de 10 g.</p>
+          <summary>¿Cuál es la carga glucémica (CG) de una porción de 250 g de salmorejo cordobés?</summary>
+          <p>Una ración de 250 g aporta 22,5 g de hidratos. Con un IG de 45, la carga glucémica es de 10,1, un nivel de carga media (11–19).</p>
         </details>
     </div>
   </div>
@@ -118,8 +148,12 @@
         <li><a href="https://breadunits.top/es/unidades-de-pan-platos-combinados/"><span>Cómo contar unidades de pan en platos combinados, sopas y restaurantes</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/es/indice-y-carga-glucemica/"><span>Índice glucémico y carga glucémica: cómo usarlos junto con las unidades de pan</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/es/como-calcular-unidades-de-pan/"><span>Cómo calcular las unidades de pan paso a paso</span><span aria-hidden="true">&#8594;</span></a></li>
+        <li><a href="https://breadunits.top/es/cuantas-unidades-de-pan-al-dia/"><span>Cuántas unidades de pan se pueden comer al día</span><span aria-hidden="true">&#8594;</span></a></li>
   </ol>
-  <a class="btn btn--ghost" href="https://breadunits.top/es/tabla-unidades-de-pan/">Tabla completa de UP</a>
+  <div class="article-cta__actions">
+    <a class="btn btn--ghost" href="https://breadunits.top/es/tabla-unidades-de-pan/">Tabla completa de UP</a>
+    <a class="btn btn--ghost" href="https://breadunits.top/es/guias/">Todas las guías de UP</a>
+  </div>
 </section>
 
 <section class="container product-disclaimer">
@@ -130,8 +164,11 @@
 </section>
 
   <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"Cuántas unidades de pan tiene el salmorejo cordobés","description":"Salmorejo cordobés: 0,8 UP por 100 g (9 g de hidratos), 133,3 g por 1 UP. IG: 45 (bajo). 1 ración (250 g) ≈ 1,9 UP. Calculadora de 10, 12 y 15 g.","inLanguage":"es","dateModified":"2026-12-14","mainEntityOfPage":{"@type":"WebPage","@id":"https://breadunits.top/es/alimentos/salmorejo/"},"image":"https://breadunits.top/img/breadunits-banner.png","author":{"@type":"Person","name":"Oleg Kravchuk","url":"https://breadunits.top/es/about/","sameAs":["https://diabet-info.top/","https://www.linkedin.com/in/oleh-kravchuk/","https://t.me/Ponidevito"]},"publisher":{"@type":"Organization","name":"BreadUnits","url":"https://breadunits.top/","logo":{"@type":"ImageObject","url":"https://breadunits.top/favicon-512.png"}}}
+  </script>
+  <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://breadunits.top/es/"},{"@type":"ListItem","position":2,"name":"Tabla de UP","item":"https://breadunits.top/es/tabla-unidades-de-pan/"},{"@type":"ListItem","position":3,"name":"Salmorejo cordobés","item":"https://breadunits.top/es/alimentos/salmorejo/"}]}
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuántas UP y raciones tiene un bol de salmorejo (250 g)?","acceptedAnswer":{"@type":"Answer","text":"Una ración de 250 g aporta unos 22,5 g de hidratos: 1,9 UP con la norma de 12 g, o unas 2,25 raciones con la norma española de 10 g."}},{"@type":"Question","name":"¿El huevo duro y el jamón del salmorejo añaden raciones?","acceptedAnswer":{"@type":"Answer","text":"No. Tanto el huevo como el jamón tienen prácticamente 0 g de hidratos y ayudan a frenar la absorción."}},{"@type":"Question","name":"¿Cuántas UP hay en 100 g de salmorejo cordobés?","acceptedAnswer":{"@type":"Answer","text":"100 g de salmorejo cordobés aportan 9 g de hidratos. Son 0,8 UP con la norma de 12 g o 0,9 UP con la de 10 g."}}]}
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuántas UP y raciones tiene un bol de salmorejo (250 g)?","acceptedAnswer":{"@type":"Answer","text":"Una ración de 250 g aporta unos 22,5 g de hidratos: 1,9 UP con la norma de 12 g, o unas 2,25 raciones con la norma española de 10 g."}},{"@type":"Question","name":"¿El huevo duro y el jamón del salmorejo añaden raciones?","acceptedAnswer":{"@type":"Answer","text":"No. Tanto el huevo como el jamón tienen prácticamente 0 g de hidratos y ayudan a frenar la absorción."}},{"@type":"Question","name":"¿Cuál es la carga glucémica (CG) de una porción de 250 g de salmorejo cordobés?","acceptedAnswer":{"@type":"Answer","text":"Una ración de 250 g aporta 22,5 g de hidratos. Con un IG de 45, la carga glucémica es de 10,1, un nivel de carga media (11–19)."}}]}
   </script>

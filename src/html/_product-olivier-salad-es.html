@@ -26,20 +26,50 @@
 
 <section class="container product-sheet" aria-labelledby="product-sheet-title">
   <div class="section-head">
-    <h2 id="product-sheet-title">Datos del alimento</h2>
+    <h2 id="product-sheet-title">Tabla de porciones: hidratos, UP y carga glucémica</h2>
+    <p>Cálculos directos para tamaños habituales de ración con normas de 12 g, 10 g y 15 g.</p>
   </div>
   <div class="table-wrap">
     <table class="product-table">
       <thead>
-        <tr><th scope="col">Dato</th><th scope="col">Valor</th></tr>
+        <tr><th scope="col">Porción</th><th scope="col">Hidratos</th><th scope="col">UP (12 g)</th><th scope="col">10 g / 15 g</th><th scope="col">CG ración</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Hidratos / 100 g</th><td>8 g</td></tr>
-        <tr><th scope="row">g de alimento por 1 UP</th><td>150,0 g</td></tr>
-        <tr><th scope="row">1 UP equivale a 10 g</th><td>125,0 g</td></tr>
-        <tr><th scope="row">1 UP equivale a 15 g</th><td>187,5 g</td></tr>
-        <tr><th scope="row">Índice glucémico</th><td>55 (bajo)</td></tr>
-        <tr><th scope="row">UP por ración</th><td>1,0 UP · 1 ración ≈ 150 g</td></tr>
+        <tr>
+          <th scope="row">50 g</th>
+          <td>4,0 g</td>
+          <td><strong>0,3 UP</strong></td>
+          <td>0,4 / 0,3 UP</td>
+          <td><span class="gi-badge gi-badge--low">2,2 · baja</span></td>
+        </tr>
+        <tr>
+          <th scope="row">100 g</th>
+          <td>8,0 g</td>
+          <td><strong>0,7 UP</strong></td>
+          <td>0,8 / 0,5 UP</td>
+          <td><span class="gi-badge gi-badge--low">4,4 · baja</span></td>
+        </tr>
+        <tr>
+          <th scope="row">150 g (1 ración)</th>
+          <td>12,0 g</td>
+          <td><strong>1,0 UP</strong></td>
+          <td>1,2 / 0,8 UP</td>
+          <td><span class="gi-badge gi-badge--low">6,6 · baja</span></td>
+        </tr>
+        <tr>
+          <th scope="row">200 g</th>
+          <td>16,0 g</td>
+          <td><strong>1,3 UP</strong></td>
+          <td>1,6 / 1,1 UP</td>
+          <td><span class="gi-badge gi-badge--low">8,8 · baja</span></td>
+        </tr>
+        <tr>
+          <th scope="row">250 g</th>
+          <td>20,0 g</td>
+          <td><strong>1,7 UP</strong></td>
+          <td>2,0 / 1,3 UP</td>
+          <td><span class="gi-badge gi-badge--mid">11,0 · media</span></td>
+        </tr>
       </tbody>
     </table>
   </div>
@@ -94,8 +124,8 @@
           <p>La mayonesa tradicional apenas contiene hidratos (1–3 g por 100 g), aunque su grasa ralentiza la digestión. Revisa las versiones «light», ya que a veces llevan almidón o azúcar añadido.</p>
         </details>
         <details>
-          <summary>¿Cuántas UP hay en 100 g de ensaladilla rusa?</summary>
-          <p>100 g de ensaladilla rusa aportan 8 g de hidratos. Son 0,7 UP con la norma de 12 g o 0,8 UP con la de 10 g.</p>
+          <summary>¿Cuál es la carga glucémica (CG) de una porción de 150 g de ensaladilla rusa?</summary>
+          <p>Una ración de 150 g aporta 12,0 g de hidratos. Con un IG de 55, la carga glucémica es de 6,6, un nivel de carga baja (10 o menos).</p>
         </details>
     </div>
   </div>
@@ -115,11 +145,15 @@
   </ol>
   <h3 class="product-related__subhead">Guías relacionadas con este alimento</h3>
   <ol class="product-related__list">
+        <li><a href="https://breadunits.top/es/proteinas-y-grasas-glucosa/"><span>Por qué las proteínas y las grasas suben la glucosa 3–5 horas después (efecto pizza)</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/es/unidades-de-pan-platos-combinados/"><span>Cómo contar unidades de pan en platos combinados, sopas y restaurantes</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/es/indice-y-carga-glucemica/"><span>Índice glucémico y carga glucémica: cómo usarlos junto con las unidades de pan</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/es/como-calcular-unidades-de-pan/"><span>Cómo calcular las unidades de pan paso a paso</span><span aria-hidden="true">&#8594;</span></a></li>
   </ol>
-  <a class="btn btn--ghost" href="https://breadunits.top/es/tabla-unidades-de-pan/">Tabla completa de UP</a>
+  <div class="article-cta__actions">
+    <a class="btn btn--ghost" href="https://breadunits.top/es/tabla-unidades-de-pan/">Tabla completa de UP</a>
+    <a class="btn btn--ghost" href="https://breadunits.top/es/guias/">Todas las guías de UP</a>
+  </div>
 </section>
 
 <section class="container product-disclaimer">
@@ -130,8 +164,11 @@
 </section>
 
   <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"Cuántas unidades de pan tiene la ensaladilla rusa","description":"Ensaladilla rusa (Olivier): 0,7 UP por 100 g (8 g de hidratos), 150,0 g por 1 UP. IG: 55 (bajo). 1 ración (150 g) ≈ 1,0 UP. Calculadora de 10, 12 y 15 g.","inLanguage":"es","dateModified":"2026-12-14","mainEntityOfPage":{"@type":"WebPage","@id":"https://breadunits.top/es/alimentos/ensaladilla-rusa/"},"image":"https://breadunits.top/img/breadunits-banner.png","author":{"@type":"Person","name":"Oleg Kravchuk","url":"https://breadunits.top/es/about/","sameAs":["https://diabet-info.top/","https://www.linkedin.com/in/oleh-kravchuk/","https://t.me/Ponidevito"]},"publisher":{"@type":"Organization","name":"BreadUnits","url":"https://breadunits.top/","logo":{"@type":"ImageObject","url":"https://breadunits.top/favicon-512.png"}}}
+  </script>
+  <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://breadunits.top/es/"},{"@type":"ListItem","position":2,"name":"Tabla de UP","item":"https://breadunits.top/es/tabla-unidades-de-pan/"},{"@type":"ListItem","position":3,"name":"Ensaladilla rusa (Olivier)","item":"https://breadunits.top/es/alimentos/ensaladilla-rusa/"}]}
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuántas UP hay en una ración de 150 g o 250 g de ensaladilla rusa?","acceptedAnswer":{"@type":"Answer","text":"Una porción estándar de 150 g equivale exactamente a 1,0 UP (12 g de hidratos). Una ración grande de 250 g aporta 20 g de hidratos, unas 1,7 UP con la norma de 12 g."}},{"@type":"Question","name":"¿La mayonesa añade unidades de pan a la ensaladilla?","acceptedAnswer":{"@type":"Answer","text":"La mayonesa tradicional apenas contiene hidratos (1–3 g por 100 g), aunque su grasa ralentiza la digestión. Revisa las versiones «light», ya que a veces llevan almidón o azúcar añadido."}},{"@type":"Question","name":"¿Cuántas UP hay en 100 g de ensaladilla rusa?","acceptedAnswer":{"@type":"Answer","text":"100 g de ensaladilla rusa aportan 8 g de hidratos. Son 0,7 UP con la norma de 12 g o 0,8 UP con la de 10 g."}}]}
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuántas UP hay en una ración de 150 g o 250 g de ensaladilla rusa?","acceptedAnswer":{"@type":"Answer","text":"Una porción estándar de 150 g equivale exactamente a 1,0 UP (12 g de hidratos). Una ración grande de 250 g aporta 20 g de hidratos, unas 1,7 UP con la norma de 12 g."}},{"@type":"Question","name":"¿La mayonesa añade unidades de pan a la ensaladilla?","acceptedAnswer":{"@type":"Answer","text":"La mayonesa tradicional apenas contiene hidratos (1–3 g por 100 g), aunque su grasa ralentiza la digestión. Revisa las versiones «light», ya que a veces llevan almidón o azúcar añadido."}},{"@type":"Question","name":"¿Cuál es la carga glucémica (CG) de una porción de 150 g de ensaladilla rusa?","acceptedAnswer":{"@type":"Answer","text":"Una ración de 150 g aporta 12,0 g de hidratos. Con un IG de 55, la carga glucémica es de 6,6, un nivel de carga baja (10 o menos)."}}]}
   </script>

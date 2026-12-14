@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Сторінку не знайдено | BreadUnits</title>
+  <meta name="description" content="Сторінку не знайдено. Перейдіть до калькулятора хлібних одиниць, повної таблиці продуктів або практичних посібників.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f3f0e7">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/favicon-180.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-cyrillic-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.min.css?v=__CSS_HASH__">
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var t = localStorage.getItem("buc-theme");
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) { }
+    })();
+  </script>
+</head>
+<body>
+  <div class="wrapper">
+    <a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
+    @@include('./html/_header.html', {"legal": true, "root": ""})
+
+    <main class="main legal-page container" id="main-content">
+      <article class="legal-card">
+        <p class="eyebrow">Помилка 404</p>
+        <h1>Сторінку не знайдено</h1>
+        <p>Можливо, адреса змінилася або в посиланні є друкарська помилка. Скористайтеся основними розділами BreadUnits:</p>
+
+        <h2>Українська версія</h2>
+        <ul class="legal-list">
+          <li><a href="/"><strong>Онлайн-калькулятор хлібних одиниць (ХО)</strong></a>: швидкий розрахунок порції, Тарілка та метод каструлі;</li>
+          <li><a href="/tablytsia-khlibnykh-odynyts/"><strong>Повна таблиця ХО на 200 продуктів</strong></a>: пошук, фільтр за ГІ та друк;</li>
+          <li><a href="/posibnyky/"><strong>Практичні посібники з підрахунку ХО</strong></a>: 12 детальних статей із формулами та прикладами.</li>
+        </ul>
+
+        <h2>English &amp; Español</h2>
+        <ul class="legal-list">
+          <li><strong>English:</strong> <a href="/en/">BU Calculator</a> · <a href="/en/bread-unit-table/">200-Food BU Table</a> · <a href="/en/guides/">Carb Counting Guides</a></li>
+          <li><strong>Español:</strong> <a href="/es/">Calculadora de UP y Raciones</a> · <a href="/es/tabla-unidades-de-pan/">Tabla de 200 alimentos</a> · <a href="/es/guias/">Guías prácticas</a></li>
+        </ul>
+      </article>
+    </main>
+
+    @@include('./html/_footer.html', {"root": ""})
+  </div>
+  <script src="/js/lite.min.js?v=__LITE_HASH__" defer></script>
+</body>
+</html>

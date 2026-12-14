@@ -110,5 +110,96 @@
         <p data-i18n="guides.g7.desc">Чому стандарти BE, KE і США відрізняються, таблиця перерахунку та як не помилитись.</p>
       </a>
     </li>
+    <li>
+      @@if (root === '/en') {
+      <a href="/en/reading-food-labels-diabetes/">
+      }
+      @@if (root === '/es') {
+      <a href="/es/leer-etiquetas-nutricionales-diabetes/">
+      }
+      @@if (root !== '/en' && root !== '/es') {
+      <a href="/yak-chytaty-etyketky-pry-diabeti/">
+      }
+        <span class="guides-grid__num" aria-hidden="true">08</span>
+        <h3 data-i18n="guides.g8.title">Як читати етикетки при діабеті</h3>
+        <p data-i18n="guides.g8.desc">Клітковина, поліоли, мальтит проти еритриту та приховані вуглеводи в продуктах «без цукру».</p>
+      </a>
+    </li>
+    <li>
+      @@if (root === '/en') {
+      <a href="/en/protein-and-fat-blood-sugar/">
+      }
+      @@if (root === '/es') {
+      <a href="/es/proteinas-y-grasas-glucosa/">
+      }
+      @@if (root !== '/en' && root !== '/es') {
+      <a href="/bilky-ta-zhyry-pry-diabeti/">
+      }
+        <span class="guides-grid__num" aria-hidden="true">09</span>
+        <h3 data-i18n="guides.g9.title">Білки, жири та відкладений підйом цукру</h3>
+        <p data-i18n="guides.g9.desc">Чому піца, сирники чи шашлик піднімають глюкозу через 3–5 годин і що таке БЖО.</p>
+      </a>
+    </li>
+    <li>
+      @@if (root === '/en') {
+      <a href="/en/snacks-under-1-bread-unit/">
+      }
+      @@if (root === '/es') {
+      <a href="/es/meriendas-menos-de-1-up/">
+      }
+      @@if (root !== '/en' && root !== '/es') {
+      <a href="/perekusy-do-1-kho/">
+      }
+        <span class="guides-grid__num" aria-hidden="true">10</span>
+        <h3 data-i18n="guides.g10.title">Перекуси до 1 ХО: 25 готових ідей</h3>
+        <p data-i18n="guides.g10.desc">Зважені перекуси для роботи, дороги й вечора з точними грамами, вуглеводами та ГН.</p>
+      </a>
+    </li>
+    <li>
+      @@if (root === '/en') {
+      <a href="/en/bread-units-and-exercise/">
+      }
+      @@if (root === '/es') {
+      <a href="/es/unidades-de-pan-y-ejercicio/">
+      }
+      @@if (root !== '/en' && root !== '/es') {
+      <a href="/khlibni-odynytsi-i-fizychna-aktyvnist/">
+      }
+        <span class="guides-grid__num" aria-hidden="true">11</span>
+        <h3 data-i18n="guides.g11.title">Хлібні одиниці та фізична активність</h3>
+        <p data-i18n="guides.g11.desc">Швидкі й повільні вуглеводи до, під час і після прогулянки, бігу чи силового тренування.</p>
+      </a>
+    </li>
+    <li>
+      @@if (root === '/en') {
+      <a href="/en/carb-counting-for-kids-at-school/">
+      }
+      @@if (root === '/es') {
+      <a href="/es/contar-raciones-ninos-escuela/">
+      }
+      @@if (root !== '/en' && root !== '/es') {
+      <a href="/khlibni-odynytsi-dlia-dytyny-v-shkoli/">
+      }
+        <span class="guides-grid__num" aria-hidden="true">12</span>
+        <h3 data-i18n="guides.g12.title">Підрахунок ХО для дитини у школі</h3>
+        <p data-i18n="guides.g12.desc">Ланчбокс із підписаними порціями, шкільна їдальня, дні народження та спільні тарілки для рідних.</p>
+      </a>
+    </li>
   </ol>
+
+  <div class="table-more">
+    @@if (root === '/en') {
+    <a class="table-full-link" href="/en/guides/">
+    }
+    @@if (root === '/es') {
+    <a class="table-full-link" href="/es/guias/">
+    }
+    @@if (root !== '/en' && root !== '/es') {
+    <a class="table-full-link" href="/posibnyky/">
+    }
+      <span data-i18n="guides.viewAll">Усі посібники та статті</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/></svg>
+    </a>
+  </div>
 </section>

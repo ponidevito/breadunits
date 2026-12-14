@@ -37,6 +37,13 @@ const TABLE_URLS = {
   es: "https://breadunits.top/es/tabla-unidades-de-pan/",
 };
 
+const GUIDES_HUB_SLUGS = { uk: "posibnyky", en: "guides", es: "guias" };
+const GUIDES_HUB_URLS = {
+  uk: "https://breadunits.top/posibnyky/",
+  en: "https://breadunits.top/en/guides/",
+  es: "https://breadunits.top/es/guias/",
+};
+
 const PREVIEW_IDS = [
   "white-bread",
   "rye-bread",
@@ -85,7 +92,7 @@ const PAGES = {
 };
 
 const PRODUCT_PATHS = { uk: "produkty", en: "foods", es: "alimentos" };
-const PRODUCT_LAST_MOD = "2026-12-10";
+const PRODUCT_LAST_MOD = "2026-12-14";
 const ARTICLE_BY_ID = ARTICLES.reduce((map, article) => {
   map[article.id] = article;
   return map;
@@ -381,8 +388,21 @@ function buildRows(lang, t, ids, homeUrl) {
   }).join("\n");
 }
 
+function isProductIndexed(product, lang) {
+  if (!product) return false;
+  const langs = Array.isArray(product.indexLangs) ? product.indexLangs : ["uk", "en", "es"];
+  return langs.includes(lang);
+}
+
+function glBand(gl) {
+  if (gl == null || isNaN(gl)) return null;
+  if (gl <= 10) return "low";
+  if (gl <= 19) return "mid";
+  return "high";
+}
+
 function renderTable(lang, t, fullPage, homeUrl) {
-  const popularLinks = PRODUCTS.map((p) => {
+  const popularLinks = PRODUCTS.filter((p) => isProductIndexed(p, lang)).map((p) => {
     const f = FOOD_BY_ID[p.id];
     if (!f) return "";
     return `      <a class="table-popular__link" href="${esc(productUrl(lang, p.id))}">${esc(f.name[lang])}</a>`;
@@ -482,9 +502,16 @@ function renderTablePage(lang, t) {
     `    <h2 id="table-guides-title" data-i18n="guides.h2">${q("guides.h2")}</h2>`,
     `    <p data-i18n="guides.lead">${q("guides.lead")}</p>`,
     "  </div>",
-    '  <ol class="guides-grid" data-reveal>',
+    '  <ol class="guides-grid">',
     guidesItems,
     "  </ol>",
+    '  <div class="table-more">',
+    `    <a class="table-full-link" href="${GUIDES_HUB_URLS[lang]}">`,
+    `      <span data-i18n="guides.viewAll">${q("guides.viewAll")}</span>`,
+    '      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"',
+    '        stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/></svg>',
+    "    </a>",
+    "  </div>",
     "</section>",
     "",
     '<section class="faq-container container" aria-labelledby="table-faq-title">',
@@ -518,17 +545,20 @@ function jsonLd(value) {
   return JSON.stringify(value).replace(/</g, "\\u003c").replace(/>/g, "\\u003e");
 }
 
-function relatedProducts(food) {
-  const same = PRODUCTS.filter((p) => FOOD_BY_ID[p.id] && FOOD_BY_ID[p.id].cat === food.cat);
+function relatedProducts(food, lang) {
+  const indexedPool = PRODUCTS.filter((p) => FOOD_BY_ID[p.id] && isProductIndexed(p, lang));
+  const pool = indexedPool.length >= 7 ? indexedPool : PRODUCTS.filter((p) => FOOD_BY_ID[p.id]);
+  const same = pool.filter((p) => FOOD_BY_ID[p.id].cat === food.cat);
   const sameIdx = same.findIndex((p) => p.id === food.id);
   const picked = [];
   const seenIds = new Set([food.id]);
 
-  // Rotate through category siblings so every programmatic page receives incoming contextual links.
-  if (same.length > 1 && sameIdx !== -1) {
-    const maxSame = Math.min(4, same.length - 1);
-    for (let step = 1; step <= maxSame; step++) {
-      const item = same[(sameIdx + step) % same.length];
+  // Rotate through category siblings so every indexed product page receives incoming contextual links.
+  if (same.length > 1) {
+    const baseSame = sameIdx === -1 ? 0 : sameIdx;
+    const maxSame = Math.min(4, same.length - (sameIdx === -1 ? 0 : 1));
+    for (let step = 1; step <= same.length && picked.length < maxSame; step++) {
+      const item = same[(baseSame + step) % same.length];
       if (!seenIds.has(item.id)) {
         seenIds.add(item.id);
         picked.push(item);
@@ -536,11 +566,11 @@ function relatedProducts(food) {
     }
   }
 
-  // Fill remaining slots up to 6 by rotating across the full product catalog.
-  const allIdx = PRODUCTS.findIndex((p) => p.id === food.id);
+  // Fill remaining slots up to 6 by rotating across the indexed product catalog.
+  const allIdx = pool.findIndex((p) => p.id === food.id);
   const start = allIdx === -1 ? 0 : allIdx;
-  for (let step = 1; step < PRODUCTS.length && picked.length < 6; step++) {
-    const item = PRODUCTS[(start + step) % PRODUCTS.length];
+  for (let step = 1; step <= pool.length && picked.length < 6; step++) {
+    const item = pool[(start + step) % pool.length];
     if (FOOD_BY_ID[item.id] && !seenIds.has(item.id)) {
       seenIds.add(item.id);
       picked.push(item);
@@ -615,7 +645,37 @@ function productFacts(lang, food, copy) {
     directLead = `100 ${unit} de ${forms.es.phrase} aportan ${food.carbs} g de hidratos: ${bu100} UP con la norma de 12 g (${bu10} raciones de 10 g o ${bu15} UP de 15 g). 1 UP equivale a ${amount} ${unit}${pieceClause}; IG: ${giText}.`;
   }
   const customFaq = copy.faq && Array.isArray(copy.faq[lang]) ? copy.faq[lang] : [];
-  const faq = customFaq.length ? [...customFaq, baseFaq[0]] : baseFaq;
+  const sampleW = food.piece || (liquid ? 200 : 100);
+  const sampleCarbs = (food.carbs * sampleW) / 100;
+  const sampleGlVal = band ? (food.gi * sampleCarbs) / 100 : null;
+  const sampleGlBand = glBand(sampleGlVal);
+  let glFaqItem;
+  if (lang === "uk") {
+    const glBandUk = sampleGlBand === "low" ? "низьке (до 10)" : sampleGlBand === "mid" ? "середнє (11–19)" : "високе (20 і більше)";
+    glFaqItem = band
+      ? {
+          q: `Яке глікемічне навантаження (ГН) має порція ${forms.uk.gen} (${sampleW} ${unit})?`,
+          a: `У порції ${sampleW} ${unit} міститься ${fmt(sampleCarbs, lang)} г вуглеводів. За ГІ ${food.gi} глікемічне навантаження становить ${fmt(sampleGlVal, lang)} — це ${glBandUk} навантаження на один прийом їжі.`,
+        }
+      : baseFaq[1];
+  } else if (lang === "en") {
+    const glBandEn = sampleGlBand === "low" ? "low (10 or under)" : sampleGlBand === "mid" ? "medium (11–19)" : "high (20 or above)";
+    glFaqItem = band
+      ? {
+          q: `What is the glycemic load (GL) of a ${sampleW} ${unit} portion of ${forms.en.phrase}?`,
+          a: `A ${sampleW} ${unit} serving provides ${fmt(sampleCarbs, lang)} g of carbohydrates. With a GI of ${food.gi}, the glycemic load is ${fmt(sampleGlVal, lang)}, which falls in the ${glBandEn} range for a meal portion.`,
+        }
+      : baseFaq[1];
+  } else {
+    const glBandEs = sampleGlBand === "low" ? "baja (10 o menos)" : sampleGlBand === "mid" ? "media (11–19)" : "alta (20 o más)";
+    glFaqItem = band
+      ? {
+          q: `¿Cuál es la carga glucémica (CG) de una porción de ${sampleW} ${unit} de ${forms.es.phrase}?`,
+          a: `Una ración de ${sampleW} ${unit} aporta ${fmt(sampleCarbs, lang)} g de hidratos. Con un IG de ${food.gi}, la carga glucémica es de ${fmt(sampleGlVal, lang)}, un nivel de carga ${glBandEs}.`,
+        }
+      : baseFaq[1];
+  }
+  const faq = customFaq.length ? [...customFaq, glFaqItem] : baseFaq;
 
   validateProductCopy(lang, food, copy, faq);
 
@@ -687,6 +747,15 @@ function selectGuidesForFood(food) {
     if (ARTICLE_BY_ID[id] && !ids.includes(id)) ids.push(id);
   };
 
+  if (["pizza", "big-mac", "pelmeni", "dumplings-curd", "syrnik", "plov", "olivier-salad", "tortilla-espanola", "croquetas"].includes(food.id)) {
+    add("protein-fat");
+  }
+  if (["bakery", "juices", "other"].includes(food.cat)) {
+    add("food-labels");
+  }
+  if ((food.cat === "fruits" || food.cat === "dairy") && food.carbs <= 14) {
+    add("snacks-under-1bu");
+  }
   if (typeof food.gi === "number" && food.gi >= 56) {
     add("gi-and-gl");
   }
@@ -707,7 +776,7 @@ function selectGuidesForFood(food) {
   add("daily-norm");
   add("bu-norms");
 
-  return ids.slice(0, 3).map((id) => ARTICLE_BY_ID[id]);
+  return ids.slice(0, 4).map((id) => ARTICLE_BY_ID[id]);
 }
 
 function formatArticleDate(lang, isoDate) {
@@ -725,26 +794,90 @@ function formatArticleDate(lang, isoDate) {
   return `Updated: ${m} ${day}, ${year}`;
 }
 
-function renderProductBody(lang, food, facts) {
+const PORTION_TABLE_UI = {
+  uk: {
+    heading: "Таблиця порцій: вуглеводи, ХО та глікемічне навантаження",
+    intro: "Готові розрахунки для типових порцій за норм 12 г, 10 г і 15 г вуглеводів на 1 ХО.",
+    colPortion: "Порція",
+    colCarbs: "Вуглеводи",
+    colBu12: "ХО (12 г)",
+    colBu1015: "10 г / 15 г",
+    colGl: "ГН порції",
+    pieceTag: "1 шт",
+    servingTag: "1 порція",
+    allGuides: "Усі посібники з ХО",
+  },
+  en: {
+    heading: "Portion chart: carbs, bread units & glycemic load",
+    intro: "Ready-made calculations for everyday portion sizes across 12 g, 10 g, and 15 g BU norms.",
+    colPortion: "Portion",
+    colCarbs: "Carbs",
+    colBu12: "BU (12 g)",
+    colBu1015: "10 g / 15 g",
+    colGl: "Portion GL",
+    pieceTag: "1 pc",
+    servingTag: "1 serving",
+    allGuides: "All carb-counting guides",
+  },
+  es: {
+    heading: "Tabla de porciones: hidratos, UP y carga glucémica",
+    intro: "Cálculos directos para tamaños habituales de ración con normas de 12 g, 10 g y 15 g.",
+    colPortion: "Porción",
+    colCarbs: "Hidratos",
+    colBu12: "UP (12 g)",
+    colBu1015: "10 g / 15 g",
+    colGl: "CG ración",
+    pieceTag: "1 ud.",
+    servingTag: "1 ración",
+    allGuides: "Todas las guías de UP",
+  },
+};
+
+function buildPortionRowsHtml(lang, food, facts) {
+  const pUi = PORTION_TABLE_UI[lang];
   const { ui } = facts;
+  const isServing = Boolean(PRODUCT_BY_ID[food.id] && PRODUCT_BY_ID[food.id].serving);
+  const baseWeights = facts.liquid ? [100, 150, 200, 250, 330] : [50, 100, 150, 200, 250];
+  const weights = baseWeights.slice();
+  if (food.piece && !weights.includes(food.piece)) {
+    weights.push(food.piece);
+    weights.sort((a, b) => a - b);
+  }
+
+  return weights.map((w) => {
+    const carbs = (food.carbs * w) / 100;
+    const bu12 = fmt(carbs / 12, lang);
+    const bu10 = fmt(carbs / 10, lang);
+    const bu15 = fmt(carbs / 15, lang);
+    const isPieceRow = food.piece === w;
+    const tag = isPieceRow ? ` (${isServing ? pUi.servingTag : pUi.pieceTag})` : "";
+    let glCell = `<span class="gi-badge gi-badge--na">${esc(ui.giNoData)}</span>`;
+    if (facts.band) {
+      const glVal = (food.gi * carbs) / 100;
+      const band = glBand(glVal);
+      const bandLabel = I18N[lang][`gl.${band}`] || band;
+      glCell = `<span class="gi-badge gi-badge--${band}">${fmt(glVal, lang)} · ${esc(bandLabel)}</span>`;
+    }
+    return [
+      "        <tr>",
+      `          <th scope="row">${w} ${esc(facts.unit)}${esc(tag)}</th>`,
+      `          <td>${fmt(carbs, lang)} ${esc(facts.carbGram)}</td>`,
+      `          <td><strong>${bu12} ${esc(ui.unit)}</strong></td>`,
+      `          <td>${bu10} / ${bu15} ${esc(ui.unit)}</td>`,
+      `          <td>${glCell}</td>`,
+      "        </tr>",
+    ].join("\n");
+  }).join("\n");
+}
+
+function renderProductBody(lang, food, facts, lastmod) {
+  const { ui } = facts;
+  const pUi = PORTION_TABLE_UI[lang];
+  const aUi = ARTICLE_UI[lang];
   const config = PAGES[lang];
   const q = (value) => esc(value);
-
-  const rows = [
-    `        <tr><th scope="row">${q(ui.colCarbs(facts.liquid))}</th><td>${q(ui.carbs(food))}</td></tr>`,
-    `        <tr><th scope="row">${q(ui.statAmount(facts.liquid))}</th><td>${facts.amount} ${facts.unit}</td></tr>`,
-    `        <tr><th scope="row">${q(ui.normLabel)} 10 ${facts.carbGram}</th><td>${facts.amount10} ${facts.unit}</td></tr>`,
-    `        <tr><th scope="row">${q(ui.normLabel)} 15 ${facts.carbGram}</th><td>${facts.amount15} ${facts.unit}</td></tr>`,
-    `        <tr><th scope="row">${q(ui.colGi)}</th><td>${q(facts.giText)}</td></tr>`,
-  ];
-  if (food.piece) {
-    const isServing = Boolean(PRODUCT_BY_ID[food.id] && PRODUCT_BY_ID[food.id].serving);
-    const pieceLabel = isServing ? ui.statServing : ui.statPiece;
-    const pieceNote = isServing ? ui.servingNote(food.piece) : ui.pieceNote(food.piece);
-    rows.push(
-      `        <tr><th scope="row">${q(pieceLabel)}</th><td>${fmt((food.piece * food.carbs) / 100 / 12, lang)} ${ui.unit} · ${q(pieceNote)}</td></tr>`,
-    );
-  }
+  const canonical = productUrl(lang, food.id);
+  const portionRowsHtml = buildPortionRowsHtml(lang, food, facts);
 
   const faqHtml = facts.faq.map((item) => [
     "        <details>",
@@ -753,7 +886,7 @@ function renderProductBody(lang, food, facts) {
     "        </details>",
   ].join("\n")).join("\n");
 
-  const relatedHtml = relatedProducts(food).map((product) => {
+  const relatedHtml = relatedProducts(food, lang).map((product) => {
     const relatedFood = FOOD_BY_ID[product.id];
     return `        <li><a href="${q(productUrl(lang, product.id))}"><span>${q(relatedFood.name[lang])}</span><span aria-hidden="true">&#8594;</span></a></li>`;
   }).join("\n");
@@ -762,13 +895,39 @@ function renderProductBody(lang, food, facts) {
     `        <li><a href="${q(articleUrl(lang, article))}"><span>${q(article[lang].h1)}</span><span aria-hidden="true">&#8594;</span></a></li>`
   )).join("\n");
 
+  const productArticleLd = jsonLd({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: facts.h1,
+    description: facts.metaDescription,
+    inLanguage: lang,
+    dateModified: lastmod || PRODUCT_LAST_MOD,
+    mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+    image: "https://breadunits.top/img/breadunits-banner.png",
+    author: {
+      "@type": "Person",
+      name: aUi.authorName,
+      url: `https://breadunits.top${config.root}/about/`,
+      sameAs: [
+        "https://diabet-info.top/",
+        "https://www.linkedin.com/in/oleh-kravchuk/",
+        "https://t.me/Ponidevito",
+      ],
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "BreadUnits",
+      url: "https://breadunits.top/",
+      logo: { "@type": "ImageObject", url: "https://breadunits.top/favicon-512.png" },
+    },
+  });
   const breadcrumbLd = jsonLd({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: ui.home, item: config.homeUrl },
       { "@type": "ListItem", position: 2, name: ui.table, item: TABLE_URLS[lang] },
-      { "@type": "ListItem", position: 3, name: facts.name, item: productUrl(lang, food.id) },
+      { "@type": "ListItem", position: 3, name: facts.name, item: canonical },
     ],
   });
   const faqLd = jsonLd({
@@ -810,15 +969,16 @@ function renderProductBody(lang, food, facts) {
     "",
     '<section class="container product-sheet" aria-labelledby="product-sheet-title">',
     '  <div class="section-head">',
-    `    <h2 id="product-sheet-title">${q(ui.dataTitle)}</h2>`,
+    `    <h2 id="product-sheet-title">${q(pUi.heading)}</h2>`,
+    `    <p>${q(pUi.intro)}</p>`,
     "  </div>",
     '  <div class="table-wrap">',
     '    <table class="product-table">',
     "      <thead>",
-    `        <tr><th scope="col">${q(ui.colMetric)}</th><th scope="col">${q(ui.colValue)}</th></tr>`,
+    `        <tr><th scope="col">${q(pUi.colPortion)}</th><th scope="col">${q(pUi.colCarbs)}</th><th scope="col">${q(pUi.colBu12)}</th><th scope="col">${q(pUi.colBu1015)}</th><th scope="col">${q(pUi.colGl)}</th></tr>`,
     "      </thead>",
     "      <tbody>",
-    rows.join("\n"),
+    portionRowsHtml,
     "      </tbody>",
     "    </table>",
     "  </div>",
@@ -878,7 +1038,10 @@ function renderProductBody(lang, food, facts) {
     '  <ol class="product-related__list">',
     relatedGuidesHtml,
     "  </ol>",
-    `  <a class="btn btn--ghost" href="${TABLE_URLS[lang]}">${q(ui.relatedMore)}</a>`,
+    '  <div class="article-cta__actions">',
+    `    <a class="btn btn--ghost" href="${TABLE_URLS[lang]}">${q(ui.relatedMore)}</a>`,
+    `    <a class="btn btn--ghost" href="${GUIDES_HUB_URLS[lang]}">${q(pUi.allGuides)}</a>`,
+    "  </div>",
     "</section>",
     "",
     '<section class="container product-disclaimer">',
@@ -888,6 +1051,9 @@ function renderProductBody(lang, food, facts) {
     "  </div>",
     "</section>",
     "",
+    '  <script type="application/ld+json">',
+    `  ${productArticleLd}`,
+    "  </script>",
     '  <script type="application/ld+json">',
     `  ${breadcrumbLd}`,
     "  </script>",
@@ -917,28 +1083,42 @@ function writeProductPages() {
     const copy = PRODUCT_COPY[product.id];
     if (!copy) throw new Error(`Missing product copy for ${product.id}`);
     slugs[product.id] = product.slug;
+    const indexLangs = Array.isArray(product.indexLangs) ? product.indexLangs : ["uk", "en", "es"];
+    const hasUk = indexLangs.includes("uk");
+    const hasEn = indexLangs.includes("en");
+    const hasEs = indexLangs.includes("es");
+    const hasXDefault = indexLangs.length >= 2;
+    const xDefLang = hasUk ? "uk" : hasEn ? "en" : "es";
+    const lastmod = product.lastmod && product.lastmod > PRODUCT_LAST_MOD ? product.lastmod : PRODUCT_LAST_MOD;
 
     ["uk", "en", "es"].forEach((lang) => {
       const config = PAGES[lang];
       const facts = productFacts(lang, food, copy);
+      const robots = indexLangs.includes(lang) ? "index,follow" : "noindex,follow";
       const includePath = path
         .relative(path.dirname(productPagePath(lang, product.slug[lang])), path.join(htmlDir, "_product-document.html"))
         .split(path.sep)
         .join("/");
 
-      write(path.join(htmlDir, `_product-${product.id}-${lang}.html`), renderProductBody(lang, food, facts) + "\n");
+      write(path.join(htmlDir, `_product-${product.id}-${lang}.html`), renderProductBody(lang, food, facts, lastmod) + "\n");
 
       const params = [
         `"htmlLang":"${config.htmlLang}"`,
         `"ogLocale":"${config.ogLocale}"`,
         `"root":"${config.root}"`,
+        `"robots":"${robots}"`,
         `"canonical":${JSON.stringify(productUrl(lang, product.id))}`,
         `"metaTitle":${JSON.stringify(facts.metaTitle)}`,
         `"metaDescription":${JSON.stringify(facts.metaDescription)}`,
         `"appName":${JSON.stringify(I18N[lang]["hero.h1"])}`,
+        `"hasUk":${hasUk}`,
+        `"hasEn":${hasEn}`,
+        `"hasEs":${hasEs}`,
+        `"hasXDefault":${hasXDefault}`,
         `"altUk":${JSON.stringify(productUrl("uk", product.id))}`,
         `"altEn":${JSON.stringify(productUrl("en", product.id))}`,
         `"altEs":${JSON.stringify(productUrl("es", product.id))}`,
+        `"altXDefault":${JSON.stringify(productUrl(xDefLang, product.id))}`,
         `"homeLabel":${JSON.stringify(I18N[lang]["breadcrumb.home"])}`,
         `"homeUrl":"${config.homeUrl}"`,
         `"breadcrumbLabel":${JSON.stringify(facts.ui.breadcrumbLabel)}`,
@@ -957,15 +1137,17 @@ function writeProductPages() {
 const ARTICLE_UI = {
   uk: {
     home: "Головна",
+    guidesHub: "Посібники",
     breadcrumbLabel: "Навігаційний ланцюжок",
     skipLabel: "До статті",
     quickAnswer: "Коротка відповідь",
     tocTitle: "Зміст статті",
     authorName: "Олег Кравчук",
-    authorMeta: "Автор і редактор медичного контенту · BreadUnits",
-    updatedLabel: "Оновлено: 29 листопада 2026",
+    authorMeta: "Засновник BreadUnits, автор освітніх матеріалів (живе з ЦД 1-го типу)",
+    updatedLabel: "Оновлено: 14 грудня 2026",
     ctaCalc: "Відкрити калькулятор ХО",
     ctaTable: "Повна таблиця ХО",
+    ctaAllGuides: "Усі посібники (12)",
     faqTitle: "Часті запитання",
     moreGuidesTitle: "Інші корисні гайди",
     relatedProductsTitle: "Продукти зі статті",
@@ -975,15 +1157,17 @@ const ARTICLE_UI = {
   },
   en: {
     home: "Home",
+    guidesHub: "Guides",
     breadcrumbLabel: "Breadcrumb",
     skipLabel: "Skip to article",
     quickAnswer: "Quick answer",
     tocTitle: "On this page",
     authorName: "Oleg Kravchuk",
-    authorMeta: "Author and medical content editor · BreadUnits",
-    updatedLabel: "Updated: November 29, 2026",
+    authorMeta: "Founder of BreadUnits & educational author (living with Type 1 diabetes)",
+    updatedLabel: "Updated: December 14, 2026",
     ctaCalc: "Open BU calculator",
     ctaTable: "Full BU table",
+    ctaAllGuides: "All guides (12)",
     faqTitle: "Frequently asked questions",
     moreGuidesTitle: "More practical guides",
     relatedProductsTitle: "Foods mentioned in this guide",
@@ -993,15 +1177,17 @@ const ARTICLE_UI = {
   },
   es: {
     home: "Inicio",
+    guidesHub: "Guías",
     breadcrumbLabel: "Ruta de navegación",
     skipLabel: "Ir al artículo",
     quickAnswer: "Respuesta rápida",
     tocTitle: "Contenido del artículo",
     authorName: "Oleg Kravchuk",
-    authorMeta: "Autor y editor de contenido médico · BreadUnits",
-    updatedLabel: "Actualizado: 29 de noviembre de 2026",
+    authorMeta: "Fundador de BreadUnits y autor divulgativo (vive con diabetes tipo 1)",
+    updatedLabel: "Actualizado: 14 de diciembre de 2026",
     ctaCalc: "Abrir calculadora de UP",
     ctaTable: "Tabla completa de UP",
+    ctaAllGuides: "Todas las guías (12)",
     faqTitle: "Preguntas frecuentes",
     moreGuidesTitle: "Otras guías prácticas",
     relatedProductsTitle: "Alimentos citados en esta guía",
@@ -1101,7 +1287,8 @@ function renderArticleBody(lang, article) {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: ui.home, item: config.homeUrl },
-      { "@type": "ListItem", position: 2, name: data.h1, item: canonical },
+      { "@type": "ListItem", position: 2, name: ui.guidesHub, item: GUIDES_HUB_URLS[lang] },
+      { "@type": "ListItem", position: 3, name: data.h1, item: canonical },
     ],
   });
 
@@ -1119,6 +1306,8 @@ function renderArticleBody(lang, article) {
     '<section class="container article-hero" aria-labelledby="article-title">',
     `  <ul class="breadcrumbs breadcrumbs__print-hide" aria-label="${q(ui.breadcrumbLabel)}">`,
     `    <li><a href="${config.homeUrl}">${q(ui.home)}</a></li>`,
+    '    <li class="breadcrumbs__sep" aria-hidden="true">/</li>',
+    `    <li><a href="${GUIDES_HUB_URLS[lang]}">${q(ui.guidesHub)}</a></li>`,
     '    <li class="breadcrumbs__sep" aria-hidden="true">/</li>',
     `    <li aria-current="page">${q(data.h1)}</li>`,
     "  </ul>",
@@ -1183,6 +1372,7 @@ function renderArticleBody(lang, article) {
     '  <ol class="product-related__list">',
     relatedProductsHtml,
     "  </ol>",
+    `  <a class="btn btn--ghost" href="${GUIDES_HUB_URLS[lang]}">${q(ui.ctaAllGuides)}</a>`,
     "</section>",
     "",
     '<section class="container product-disclaimer">',
@@ -1202,6 +1392,263 @@ function renderArticleBody(lang, article) {
     `  ${faqLd}`,
     "  </script>",
   ].join("\n");
+}
+
+const GUIDES_HUB_UI = {
+  uk: {
+    metaTitle: "Посібники про хлібні одиниці та діабет: формули, етикетки, меню",
+    metaDescription: "12 практичних посібників із підрахунку хлібних одиниць (ХО): формула 10/12/15 г, читання етикеток, ГІ та ГН, БЖО, перекуси до 1 ХО, спорт і школа.",
+    eyebrow: "Бібліотека практичних матеріалів",
+    h1: "Посібники з підрахунку хлібних одиниць та вуглеводів",
+    lead: "Усі авторські статті BreadUnits в одному місці: від базової формули й норм 10/12/15 г до читання етикеток без цукру, складних домашніх страв, фізичної активності та шкільних ланчбоксів.",
+    introP1: "Матеріали написані на основі щоденної практики життя з цукровим діабетом 1-го типу та звірені з відкритими довідниками USDA FoodData Central, бази ГІ Університету Сіднея та Центру громадського здоров’я МОЗ України.",
+    introP2: "Якщо ви щойно почали рахувати вуглеводи, рухайтеся зверху вниз: спершу базовий гід і формула розрахунку, далі глікемічне навантаження та етикетки, а потім прикладні сценарії для кафе, тренувань і дитячого меню.",
+    chapters: [
+      {
+        id: "foundations",
+        title: "Основи системи ХО та добові норми",
+        lead: "З чого почати підрахунок, як працюють стандарти 10 г, 12 г і 15 г та як розподілити вуглеводи протягом дня.",
+        ids: ["what-are-bu", "how-to-count", "bu-norms", "daily-norm"],
+      },
+      {
+        id: "glycemic-and-meals",
+        title: "Швидкість підйому цукру, етикетки та складні страви",
+        lead: "Чому однакові ХО діють по-різному, як рахувати супи методом каструлі, на що дивитися у складі продуктів «без цукру» і чому білки й жири дають пізній пік.",
+        ids: ["gi-and-gl", "food-labels", "protein-fat", "complex-dishes"],
+      },
+      {
+        id: "everyday-life",
+        title: "Щоденні ситуації: перекуси, спорт і школа",
+        lead: "Продукти з 0 ХО, 25 зважених перекусів до 1 ХО, підготовка до прогулянок і тренувань та зручний облік їжі для дитини.",
+        ids: ["zero-bu-foods", "snacks-under-1bu", "exercise-bu", "kids-school-bu"],
+      },
+    ],
+    ctaTitle: "Відкрийте калькулятор або повну таблицю продуктів",
+    ctaText: "Перевіряйте будь-яку порцію за секунду: 200 продуктів із ГІ та ГН, конструктор тарілки й розрахунок власних рецептів.",
+  },
+  en: {
+    metaTitle: "Bread Unit & Carb Counting Guides: Formulas, Labels & Meals",
+    metaDescription: "12 practical guides on counting bread units (BU) and carbohydrates: 10/12/15 g norms, food labels, GI & GL, protein/fat spikes, <1 BU snacks, exercise & school.",
+    eyebrow: "Practical diabetes nutrition library",
+    h1: "Bread-unit and carbohydrate counting guides",
+    lead: "All BreadUnits educational articles organized by topic: from the core 10/12/15 g formula and daily meal splits to sugar-free nutrition labels, homemade pot recipes, exercise, and school lunchboxes.",
+    introP1: "Every guide is written from daily lived experience with Type 1 diabetes and cross-checked against USDA FoodData Central, the University of Sydney GI Database, and American Diabetes Association educational references.",
+    introP2: "If you are new to bread units or carb choices, start with the Foundations chapter below, then move into glycemic load, nutrition labels, and real-world routines.",
+    chapters: [
+      {
+        id: "foundations",
+        title: "Foundations & carbohydrate norms",
+        lead: "What one bread unit represents, step-by-step label math, 10 g vs 12 g vs 15 g systems, and typical daily ranges.",
+        ids: ["what-are-bu", "how-to-count", "bu-norms", "daily-norm"],
+      },
+      {
+        id: "glycemic-and-meals",
+        title: "Glycemic response, food labels & mixed meals",
+        lead: "Combining GI and GL with bread units, decoding polyols on sugar-free labels, delayed protein/fat rises, and the whole-pot recipe method.",
+        ids: ["gi-and-gl", "food-labels", "protein-fat", "complex-dishes"],
+      },
+      {
+        id: "everyday-life",
+        title: "Daily routines: snacks, exercise & school",
+        lead: "Zero-BU staples, 25 weighed snacks under 1 BU, fueling walks and workouts, and coordinating school meals for kids.",
+        ids: ["zero-bu-foods", "snacks-under-1bu", "exercise-bu", "kids-school-bu"],
+      },
+    ],
+    ctaTitle: "Put these guides to work in the calculator",
+    ctaText: "Look up 200 foods with GI and GL, assemble full meal plates, or calculate homemade recipes with no sign-up.",
+  },
+  es: {
+    metaTitle: "Guías de Unidades de Pan y Raciones de Hidratos: Fórmulas y Menús",
+    metaDescription: "12 guías prácticas sobre unidades de pan (UP) y raciones de carbohidratos: normas de 10/12/15 g, etiquetas sin azúcar, IG y CG, grasas, deporte y escuela.",
+    eyebrow: "Biblioteca práctica de conteo de hidratos",
+    h1: "Guías prácticas sobre unidades de pan y raciones",
+    lead: "Todos los artículos divulgativos de BreadUnits ordenados paso a paso: desde la fórmula de 10, 12 y 15 g hasta la lectura de etiquetas «sin azúcar», recetas caseras, ejercicio físico y comedor escolar.",
+    introP1: "Cada guía parte de la experiencia cotidiana con diabetes tipo 1 y contrasta sus cifras con USDA FoodData Central, la base de IG de la Universidad de Sídney y documentación educativa pública.",
+    introP2: "Si estás empezando a contar raciones o unidades de pan, comienza por el bloque de fundamentos y continúa después con carga glucémica, etiquetado y situaciones diarias.",
+    chapters: [
+      {
+        id: "foundations",
+        title: "Fundamentos y normas de raciones",
+        lead: "Qué significa 1 UP o ración, fórmula paso a paso, diferencias entre 10 g, 12 g y 15 g y reparto orientativo diario.",
+        ids: ["what-are-bu", "how-to-count", "bu-norms", "daily-norm"],
+      },
+      {
+        id: "glycemic-and-meals",
+        title: "Respuesta glucémica, etiquetas y platos combinados",
+        lead: "Cómo unir IG y CG a las raciones, polialcoholes en productos «sin azúcar», subidas tardías por proteínas y grasas y método de la olla.",
+        ids: ["gi-and-gl", "food-labels", "protein-fat", "complex-dishes"],
+      },
+      {
+        id: "everyday-life",
+        title: "Rutinas diarias: meriendas, deporte y escuela",
+        lead: "Alimentos con 0 UP, 25 tentempiés pesados de menos de 1 UP, manejo de hidratos en el ejercicio y organización escolar para niños.",
+        ids: ["zero-bu-foods", "snacks-under-1bu", "exercise-bu", "kids-school-bu"],
+      },
+    ],
+    ctaTitle: "Calcula tus porciones o consulta la tabla completa",
+    ctaText: "Accede gratis a 200 alimentos con IG y CG, constructor de plato completo y cálculo de recetas en tu navegador.",
+  },
+};
+
+function guidesHubPagePath(lang) {
+  if (lang === "uk") return path.join(srcDir, GUIDES_HUB_SLUGS.uk, "index.html");
+  return path.join(srcDir, lang, GUIDES_HUB_SLUGS[lang], "index.html");
+}
+
+function renderGuidesHubBody(lang) {
+  const hub = GUIDES_HUB_UI[lang];
+  const ui = ARTICLE_UI[lang];
+  const config = PAGES[lang];
+  const q = (v) => esc(v);
+  const canonical = GUIDES_HUB_URLS[lang];
+
+  let counter = 0;
+  const chaptersHtml = hub.chapters.map((ch) => {
+    const cards = ch.ids
+      .map((id) => ARTICLE_BY_ID[id])
+      .filter(Boolean)
+      .map((article) => {
+        counter += 1;
+        const d = article[lang];
+        return [
+          "    <li>",
+          `      <a href="${q(articleUrl(lang, article))}">`,
+          `        <span class="guides-grid__num" aria-hidden="true">${String(counter).padStart(2, "0")} · ${q(d.eyebrow)}</span>`,
+          `        <h3>${q(d.h1)}</h3>`,
+          `        <p>${q(d.lead)}</p>`,
+          `        <span class="guides-hub-meta"><span>${q(d.readTime)}</span><span>·</span><span>${q(formatArticleDate(lang, article.dateModified))}</span></span>`,
+          "      </a>",
+          "    </li>",
+        ].join("\n");
+      })
+      .join("\n");
+
+    return [
+      `<section class="container guides-section" id="${q(ch.id)}" aria-labelledby="hub-${q(ch.id)}">`,
+      '  <div class="section-head">',
+      `    <h2 id="hub-${q(ch.id)}">${q(ch.title)}</h2>`,
+      `    <p>${q(ch.lead)}</p>`,
+      "  </div>",
+      '  <ol class="guides-grid guides-grid--2up">',
+      cards,
+      "  </ol>",
+      "</section>",
+    ].join("\n");
+  }).join("\n\n");
+
+  const collectionLd = jsonLd({
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: hub.h1,
+    description: hub.metaDescription,
+    url: canonical,
+    inLanguage: lang,
+    dateModified: "2026-12-14",
+    author: {
+      "@type": "Person",
+      name: ui.authorName,
+      url: `https://breadunits.top${config.root}/about/`,
+    },
+    hasPart: ARTICLES.map((article) => ({
+      "@type": "Article",
+      headline: article[lang].h1,
+      url: articleUrl(lang, article),
+    })),
+  });
+
+  const breadcrumbLd = jsonLd({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: ui.home, item: config.homeUrl },
+      { "@type": "ListItem", position: 2, name: ui.guidesHub, item: canonical },
+    ],
+  });
+
+  return [
+    '<section class="container article-hero" aria-labelledby="guides-hub-title">',
+    `  <ul class="breadcrumbs breadcrumbs__print-hide" aria-label="${q(ui.breadcrumbLabel)}">`,
+    `    <li><a href="${config.homeUrl}">${q(ui.home)}</a></li>`,
+    '    <li class="breadcrumbs__sep" aria-hidden="true">/</li>',
+    `    <li aria-current="page">${q(ui.guidesHub)}</li>`,
+    "  </ul>",
+    `  <span class="eyebrow">${q(hub.eyebrow)}</span>`,
+    `  <h1 id="guides-hub-title">${q(hub.h1)}</h1>`,
+    `  <p class="article-hero__lead">${q(hub.lead)}</p>`,
+    '  <div class="article-byline">',
+    `    <a class="article-byline__author" href="${config.root}/about/"><img src="/img/avatar.jpg" alt="${q(ui.authorName)}" width="32" height="32"><span>${q(ui.authorName)}</span></a>`,
+    `    <span>${q(ui.authorMeta)}</span>`,
+    `    <span>${q(ui.updatedLabel)}</span>`,
+    "  </div>",
+    "</section>",
+    "",
+    '<section class="container">',
+    '  <div class="prose prose--split">',
+    `    <p class="prose__lead">${q(hub.introP1)}</p>`,
+    `    <div><p>${q(hub.introP2)}</p></div>`,
+    "  </div>",
+    "</section>",
+    "",
+    chaptersHtml,
+    "",
+    '<section class="container">',
+    '  <div class="article-cta">',
+    '    <div class="article-cta__text">',
+    `      <h2>${q(hub.ctaTitle)}</h2>`,
+    `      <p>${q(hub.ctaText)}</p>`,
+    "    </div>",
+    '    <div class="article-cta__actions">',
+    `      <a class="btn" href="${config.homeUrl}#calculator">${q(ui.ctaCalc)}</a>`,
+    `      <a class="btn btn--ghost" href="${TABLE_URLS[lang]}">${q(ui.ctaTable)}</a>`,
+    "    </div>",
+    "  </div>",
+    "</section>",
+    "",
+    '<section class="container product-disclaimer">',
+    '  <div class="disclaimer">',
+    `    <h2>${q(ui.disclaimerTitle)}</h2>`,
+    `    <p>${q(ui.disclaimerText)} <a href="${config.root}/disclaimer/">${q(ui.disclaimerLink)}</a></p>`,
+    "  </div>",
+    "</section>",
+    "",
+    '  <script type="application/ld+json">',
+    `  ${collectionLd}`,
+    "  </script>",
+    '  <script type="application/ld+json">',
+    `  ${breadcrumbLd}`,
+    "  </script>",
+  ].join("\n");
+}
+
+function writeGuidesHubPages() {
+  ["uk", "en", "es"].forEach((lang) => {
+    const config = PAGES[lang];
+    const hub = GUIDES_HUB_UI[lang];
+    const ui = ARTICLE_UI[lang];
+    const pagePath = guidesHubPagePath(lang);
+    const includePath = path
+      .relative(path.dirname(pagePath), path.join(htmlDir, "_guides-document.html"))
+      .split(path.sep)
+      .join("/");
+
+    write(path.join(htmlDir, `_guides-hub-${lang}.html`), renderGuidesHubBody(lang) + "\n");
+
+    const params = [
+      `"htmlLang":"${config.htmlLang}"`,
+      `"ogLocale":"${config.ogLocale}"`,
+      `"root":"${config.root}"`,
+      `"canonical":${JSON.stringify(GUIDES_HUB_URLS[lang])}`,
+      `"metaTitle":${JSON.stringify(hub.metaTitle)}`,
+      `"metaDescription":${JSON.stringify(hub.metaDescription)}`,
+      `"altUk":${JSON.stringify(GUIDES_HUB_URLS.uk)}`,
+      `"altEn":${JSON.stringify(GUIDES_HUB_URLS.en)}`,
+      `"altEs":${JSON.stringify(GUIDES_HUB_URLS.es)}`,
+      `"skipLabel":${JSON.stringify(ui.skipLabel)}`,
+      `"bodyPartial":${JSON.stringify(`_guides-hub-${lang}.html`)}`,
+    ].join(",");
+
+    write(pagePath, `@@include('${includePath}',{${params}})\n`);
+  });
 }
 
 function writeArticlePages() {
@@ -1245,33 +1692,37 @@ function write(file, content) {
 
 function generateSitemap() {
   const groups = [
-    { urls: ["/", "/en/", "/es/"], lastmod: "2026-12-10", changefreq: "monthly", priority: ["1.0", "0.9", "0.9"] },
-    { urls: ["/about/", "/en/about/", "/es/about/"], lastmod: "2026-11-22", changefreq: "yearly", priority: ["0.4", "0.4", "0.4"] },
-    { urls: ["/contact/", "/en/contact/", "/es/contact/"], lastmod: "2026-11-22", changefreq: "yearly", priority: ["0.3", "0.3", "0.3"] },
-    { urls: ["/privacy/", "/en/privacy/", "/es/privacy/"], lastmod: "2026-11-22", changefreq: "yearly", priority: ["0.2", "0.2", "0.2"] },
-    { urls: ["/disclaimer/", "/en/disclaimer/", "/es/disclaimer/"], lastmod: "2026-11-22", changefreq: "yearly", priority: ["0.3", "0.3", "0.3"] },
+    { entries: [{ lang: "uk", url: "/" }, { lang: "en", url: "/en/" }, { lang: "es", url: "/es/" }], lastmod: "2026-12-14", changefreq: "monthly", priority: ["1.0", "0.9", "0.9"] },
+    { entries: [{ lang: "uk", url: "/posibnyky/" }, { lang: "en", url: "/en/guides/" }, { lang: "es", url: "/es/guias/" }], lastmod: "2026-12-14", changefreq: "weekly", priority: ["0.9", "0.9", "0.9"] },
     {
-      urls: [
-        "/tablytsia-khlibnykh-odynyts/",
-        "/en/bread-unit-table/",
-        "/es/tabla-unidades-de-pan/",
+      entries: [
+        { lang: "uk", url: "/tablytsia-khlibnykh-odynyts/" },
+        { lang: "en", url: "/en/bread-unit-table/" },
+        { lang: "es", url: "/es/tabla-unidades-de-pan/" },
       ],
-      lastmod: "2026-12-10",
+      lastmod: "2026-12-14",
       changefreq: "monthly",
       priority: ["0.8", "0.8", "0.8"],
     },
+    { entries: [{ lang: "uk", url: "/about/" }, { lang: "en", url: "/en/about/" }, { lang: "es", url: "/es/about/" }], lastmod: "2026-12-14", changefreq: "monthly", priority: ["0.5", "0.5", "0.5"] },
+    { entries: [{ lang: "uk", url: "/contact/" }, { lang: "en", url: "/en/contact/" }, { lang: "es", url: "/es/contact/" }], lastmod: "2026-12-14", changefreq: "yearly", priority: ["0.3", "0.3", "0.3"] },
+    { entries: [{ lang: "uk", url: "/privacy/" }, { lang: "en", url: "/en/privacy/" }, { lang: "es", url: "/es/privacy/" }], lastmod: "2026-12-14", changefreq: "yearly", priority: ["0.2", "0.2", "0.2"] },
+    { entries: [{ lang: "uk", url: "/disclaimer/" }, { lang: "en", url: "/en/disclaimer/" }, { lang: "es", url: "/es/disclaimer/" }], lastmod: "2026-12-14", changefreq: "yearly", priority: ["0.3", "0.3", "0.3"] },
     ...ARTICLES.map((article) => ({
-      urls: ["uk", "en", "es"].map((lang) => articleSitemapPath(lang, article)),
+      entries: ["uk", "en", "es"].map((lang) => ({ lang, url: articleSitemapPath(lang, article) })),
       lastmod: article.dateModified,
       changefreq: "monthly",
       priority: ["0.8", "0.8", "0.8"],
     })),
-    ...PRODUCTS.map((product) => ({
-      urls: ["uk", "en", "es"].map((lang) => productSitemapPath(lang, product)),
-      lastmod: product.lastmod && product.lastmod > PRODUCT_LAST_MOD ? product.lastmod : PRODUCT_LAST_MOD,
-      changefreq: "monthly",
-      priority: ["0.7", "0.7", "0.7"],
-    })),
+    ...PRODUCTS.map((product) => {
+      const langs = Array.isArray(product.indexLangs) ? product.indexLangs : ["uk", "en", "es"];
+      return {
+        entries: langs.map((lang) => ({ lang, url: productSitemapPath(lang, product) })),
+        lastmod: product.lastmod && product.lastmod > PRODUCT_LAST_MOD ? product.lastmod : PRODUCT_LAST_MOD,
+        changefreq: "monthly",
+        priority: langs.map(() => "0.7"),
+      };
+    }).filter((g) => g.entries.length > 0),
   ];
 
   const lines = [
@@ -1280,14 +1731,21 @@ function generateSitemap() {
   ];
 
   groups.forEach((group) => {
-    const alternates = group.urls.map((url) => "https://breadunits.top" + url);
-    group.urls.forEach((url, index) => {
-      lines.push("<url>", `  <loc>https://breadunits.top${url}</loc>`, `  <lastmod>${group.lastmod}</lastmod>`, `  <changefreq>${group.changefreq}</changefreq>`, `  <priority>${group.priority[index]}</priority>`);
-      alternates.forEach((alternate, altIndex) => {
-        const hreflang = ["uk", "en", "es"][altIndex];
-        lines.push(`  <xhtml:link rel="alternate" hreflang="${hreflang}" href="${alternate}"/>`);
-      });
-      lines.push(`  <xhtml:link rel="alternate" hreflang="x-default" href="${alternates[0]}"/>`, "</url>");
+    group.entries.forEach((entry, index) => {
+      lines.push(
+        "<url>",
+        `  <loc>https://breadunits.top${entry.url}</loc>`,
+        `  <lastmod>${group.lastmod}</lastmod>`,
+        `  <changefreq>${group.changefreq}</changefreq>`,
+        `  <priority>${group.priority[index]}</priority>`,
+      );
+      if (group.entries.length >= 2) {
+        group.entries.forEach((alt) => {
+          lines.push(`  <xhtml:link rel="alternate" hreflang="${alt.lang}" href="https://breadunits.top${alt.url}"/>`);
+        });
+        lines.push(`  <xhtml:link rel="alternate" hreflang="x-default" href="https://breadunits.top${group.entries[0].url}"/>`);
+      }
+      lines.push("</url>");
     });
   });
 
@@ -1324,20 +1782,6 @@ const RUNTIME_I18N_KEYS = [
   "calc.fav.remove",
   "calc.view.calc",
   "calc.view.meal",
-  "pen.unit",
-  "pen.empty",
-  "pen.emptyMeal",
-  "pen.formula",
-  "pen.formulaExact",
-  "pen.maxCap",
-  "pen.inject",
-  "pen.injecting",
-  "pen.redial",
-  "pen.injected",
-  "pen.sound.mute",
-  "pen.sound.unmute",
-  "pen.warn.toast",
-  "pen.hypo.stats",
   "gi.low",
   "gi.mid",
   "gi.high",
@@ -1447,8 +1891,9 @@ function main() {
 
   writeProductPages();
   writeArticlePages();
+  writeGuidesHubPages();
   generateSitemap();
-  process.stdout.write(`[seo] generated 3 table pages, ${PRODUCTS.length * 3} product pages, ${ARTICLES.length * 3} article pages and sitemap.xml (${FOODS.length} foods)\n`);
+  process.stdout.write(`[seo] generated 3 table pages, 3 guides hubs, ${PRODUCTS.length * 3} product pages, ${ARTICLES.length * 3} article pages and sitemap.xml (${FOODS.length} foods)\n`);
 }
 
 main();

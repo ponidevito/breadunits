@@ -26,20 +26,57 @@
 
 <section class="container product-sheet" aria-labelledby="product-sheet-title">
   <div class="section-head">
-    <h2 id="product-sheet-title">Food data</h2>
+    <h2 id="product-sheet-title">Portion chart: carbs, bread units &amp; glycemic load</h2>
+    <p>Ready-made calculations for everyday portion sizes across 12 g, 10 g, and 15 g BU norms.</p>
   </div>
   <div class="table-wrap">
     <table class="product-table">
       <thead>
-        <tr><th scope="col">Metric</th><th scope="col">Value</th></tr>
+        <tr><th scope="col">Portion</th><th scope="col">Carbs</th><th scope="col">BU (12 g)</th><th scope="col">10 g / 15 g</th><th scope="col">Portion GL</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Carbs / 100 g</th><td>28 g</td></tr>
-        <tr><th scope="row">g of food per 1 BU</th><td>42.9 g</td></tr>
-        <tr><th scope="row">1 BU equals 10 g</th><td>35.7 g</td></tr>
-        <tr><th scope="row">1 BU equals 15 g</th><td>53.6 g</td></tr>
-        <tr><th scope="row">Glycemic index</th><td>66 (medium)</td></tr>
-        <tr><th scope="row">BU per piece</th><td>0.9 BU · 1 piece ≈ 40 g</td></tr>
+        <tr>
+          <th scope="row">40 g (1 pc)</th>
+          <td>11.2 g</td>
+          <td><strong>0.9 BU</strong></td>
+          <td>1.1 / 0.7 BU</td>
+          <td><span class="gi-badge gi-badge--low">7.4 · low</span></td>
+        </tr>
+        <tr>
+          <th scope="row">50 g</th>
+          <td>14.0 g</td>
+          <td><strong>1.2 BU</strong></td>
+          <td>1.4 / 0.9 BU</td>
+          <td><span class="gi-badge gi-badge--low">9.2 · low</span></td>
+        </tr>
+        <tr>
+          <th scope="row">100 g</th>
+          <td>28.0 g</td>
+          <td><strong>2.3 BU</strong></td>
+          <td>2.8 / 1.9 BU</td>
+          <td><span class="gi-badge gi-badge--mid">18.5 · medium</span></td>
+        </tr>
+        <tr>
+          <th scope="row">150 g</th>
+          <td>42.0 g</td>
+          <td><strong>3.5 BU</strong></td>
+          <td>4.2 / 2.8 BU</td>
+          <td><span class="gi-badge gi-badge--high">27.7 · high</span></td>
+        </tr>
+        <tr>
+          <th scope="row">200 g</th>
+          <td>56.0 g</td>
+          <td><strong>4.7 BU</strong></td>
+          <td>5.6 / 3.7 BU</td>
+          <td><span class="gi-badge gi-badge--high">37.0 · high</span></td>
+        </tr>
+        <tr>
+          <th scope="row">250 g</th>
+          <td>70.0 g</td>
+          <td><strong>5.8 BU</strong></td>
+          <td>7.0 / 4.7 BU</td>
+          <td><span class="gi-badge gi-badge--high">46.2 · high</span></td>
+        </tr>
       </tbody>
     </table>
   </div>
@@ -94,8 +131,8 @@
           <p>Plain meat or unsweetened cottage cheese adds almost no extra carbs, so the wrapper count holds. If sugar, jam or raisins are mixed into the filling, add those separately.</p>
         </details>
         <details>
-          <summary>How many BU are in 100 g of thin pancakes?</summary>
-          <p>100 g of thin pancakes contains 28 g of carbs. That is 2.3 BU at the 12 g norm or 2.8 BU at the 10 g norm.</p>
+          <summary>What is the glycemic load (GL) of a 40 g portion of thin pancakes?</summary>
+          <p>A 40 g serving provides 11.2 g of carbohydrates. With a GI of 66, the glycemic load is 7.4, which falls in the low (10 or under) range for a meal portion.</p>
         </details>
     </div>
   </div>
@@ -106,20 +143,24 @@
     <h2 id="product-related-title">Related foods</h2>
   </div>
   <ol class="product-related__list">
-        <li><a href="https://breadunits.top/en/foods/potato-dumplings/"><span>Potato dumplings (varenyky)</span><span aria-hidden="true">&#8594;</span></a></li>
-        <li><a href="https://breadunits.top/en/foods/curd-dumplings/"><span>Curd dumplings</span><span aria-hidden="true">&#8594;</span></a></li>
-        <li><a href="https://breadunits.top/en/foods/spanish-empanada/"><span>Spanish empanada</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/en/foods/churros/"><span>Churros</span><span aria-hidden="true">&#8594;</span></a></li>
+        <li><a href="https://breadunits.top/en/foods/white-bread/"><span>White bread</span><span aria-hidden="true">&#8594;</span></a></li>
+        <li><a href="https://breadunits.top/en/foods/rye-bread/"><span>Rye bread</span><span aria-hidden="true">&#8594;</span></a></li>
+        <li><a href="https://breadunits.top/en/foods/bagel/"><span>Bagel</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/en/foods/borscht/"><span>Borscht</span><span aria-hidden="true">&#8594;</span></a></li>
-        <li><a href="https://breadunits.top/en/foods/cooked-buckwheat/"><span>Buckwheat (cooked)</span><span aria-hidden="true">&#8594;</span></a></li>
+        <li><a href="https://breadunits.top/en/foods/paella/"><span>Paella</span><span aria-hidden="true">&#8594;</span></a></li>
   </ol>
   <h3 class="product-related__subhead">Related guides for this food</h3>
   <ol class="product-related__list">
+        <li><a href="https://breadunits.top/en/reading-food-labels-diabetes/"><span>How to read nutrition labels with diabetes: fiber, polyols, and sugar-free traps</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/en/glycemic-index-and-load/"><span>Glycemic index and glycemic load: how to use them alongside bread units</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/en/bread-units-in-mixed-meals/"><span>How to count bread units in mixed meals, soups, and restaurants</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/en/how-to-calculate-bread-units/"><span>How to calculate bread units: step-by-step guide</span><span aria-hidden="true">&#8594;</span></a></li>
   </ol>
-  <a class="btn btn--ghost" href="https://breadunits.top/en/bread-unit-table/">Full BU table</a>
+  <div class="article-cta__actions">
+    <a class="btn btn--ghost" href="https://breadunits.top/en/bread-unit-table/">Full BU table</a>
+    <a class="btn btn--ghost" href="https://breadunits.top/en/guides/">All carb-counting guides</a>
+  </div>
 </section>
 
 <section class="container product-disclaimer">
@@ -130,8 +171,11 @@
 </section>
 
   <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"How many bread units in thin pancakes","description":"Thin pancake: 2.3 BU per 100 g (28 g carbs), 42.9 g per 1 BU. GI: 66 (medium). 1 piece (40 g) ≈ 0.9 BU. 10, 12 & 15 g portion calculator.","inLanguage":"en","dateModified":"2026-12-14","mainEntityOfPage":{"@type":"WebPage","@id":"https://breadunits.top/en/foods/pancakes/"},"image":"https://breadunits.top/img/breadunits-banner.png","author":{"@type":"Person","name":"Oleg Kravchuk","url":"https://breadunits.top/en/about/","sameAs":["https://diabet-info.top/","https://www.linkedin.com/in/oleh-kravchuk/","https://t.me/Ponidevito"]},"publisher":{"@type":"Organization","name":"BreadUnits","url":"https://breadunits.top/","logo":{"@type":"ImageObject","url":"https://breadunits.top/favicon-512.png"}}}
+  </script>
+  <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://breadunits.top/en/"},{"@type":"ListItem","position":2,"name":"BU table","item":"https://breadunits.top/en/bread-unit-table/"},{"@type":"ListItem","position":3,"name":"Thin pancake","item":"https://breadunits.top/en/foods/pancakes/"}]}
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many bread units are in one plain thin pancake?","acceptedAnswer":{"@type":"Answer","text":"One 40 g thin pancake has 11.2 g of carbs — about 0.9 BU at the 12 g norm (or 1.1 BU at the 10 g norm)."}},{"@type":"Question","name":"How do I count pancakes filled with meat or cottage cheese?","acceptedAnswer":{"@type":"Answer","text":"Plain meat or unsweetened cottage cheese adds almost no extra carbs, so the wrapper count holds. If sugar, jam or raisins are mixed into the filling, add those separately."}},{"@type":"Question","name":"How many BU are in 100 g of thin pancakes?","acceptedAnswer":{"@type":"Answer","text":"100 g of thin pancakes contains 28 g of carbs. That is 2.3 BU at the 12 g norm or 2.8 BU at the 10 g norm."}}]}
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many bread units are in one plain thin pancake?","acceptedAnswer":{"@type":"Answer","text":"One 40 g thin pancake has 11.2 g of carbs — about 0.9 BU at the 12 g norm (or 1.1 BU at the 10 g norm)."}},{"@type":"Question","name":"How do I count pancakes filled with meat or cottage cheese?","acceptedAnswer":{"@type":"Answer","text":"Plain meat or unsweetened cottage cheese adds almost no extra carbs, so the wrapper count holds. If sugar, jam or raisins are mixed into the filling, add those separately."}},{"@type":"Question","name":"What is the glycemic load (GL) of a 40 g portion of thin pancakes?","acceptedAnswer":{"@type":"Answer","text":"A 40 g serving provides 11.2 g of carbohydrates. With a GI of 66, the glycemic load is 7.4, which falls in the low (10 or under) range for a meal portion."}}]}
   </script>

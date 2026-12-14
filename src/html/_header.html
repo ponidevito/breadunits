@@ -8,33 +8,38 @@
     <nav class="nav" id="primary-nav" data-i18n-attr="aria-label:nav.main" aria-label="Основна навігація">
       @@if (legal) {
       <a href="@@root/" data-i18n="nav.calculator">Калькулятор</a>
-      <a href="@@root/about/" data-i18n="footer.about">Про сайт</a>
-      <a href="@@root/#glycemic-index" class="nav__abbr" data-i18n-attr="title:nav.gi" title="Глікемічний індекс"><span class="nav__label-full" data-i18n="nav.gi">Глікемічний індекс</span><span class="nav__label-short" aria-hidden="true" data-i18n="nav.giShort">ГІ</span></a>
       @@if (root === '/en') {
       <a href="/en/bread-unit-table/" data-i18n="nav.tableFull">Повна таблиця ХО</a>
+      <a href="/en/guides/" data-i18n="nav.guides">Гайди</a>
       }
       @@if (root === '/es') {
       <a href="/es/tabla-unidades-de-pan/" data-i18n="nav.tableFull">Повна таблиця ХО</a>
+      <a href="/es/guias/" data-i18n="nav.guides">Гайди</a>
       }
       @@if (root !== '/en' && root !== '/es') {
       <a href="/tablytsia-khlibnykh-odynyts/" data-i18n="nav.tableFull">Повна таблиця ХО</a>
+      <a href="/posibnyky/" data-i18n="nav.guides">Гайди</a>
       }
+      <a href="@@root/about/" data-i18n="footer.about">Про сайт</a>
       <a href="@@root/contact/" data-i18n="footer.contact">Контакти</a>
       }
       @@if (!legal) {
       <a href="@@root/#calculator" data-i18n="nav.calculator">Калькулятор</a>
       <a href="@@root/#how-it-works" data-i18n="nav.how">Як це працює</a>
       <a href="@@root/#glycemic-index" class="nav__abbr" data-i18n-attr="title:nav.gi" title="Глікемічний індекс"><span class="nav__label-full" data-i18n="nav.gi">Глікемічний індекс</span><span class="nav__label-short" aria-hidden="true" data-i18n="nav.giShort">ГІ</span></a>
-      <a href="@@root/#food-table" data-i18n="nav.table">Таблиця продуктів</a>
       @@if (root === '/en') {
       <a href="/en/bread-unit-table/" data-i18n="nav.tableFull">Повна таблиця ХО</a>
+      <a href="/en/guides/" data-i18n="nav.guides">Гайди</a>
       }
       @@if (root === '/es') {
       <a href="/es/tabla-unidades-de-pan/" data-i18n="nav.tableFull">Повна таблиця ХО</a>
+      <a href="/es/guias/" data-i18n="nav.guides">Гайди</a>
       }
       @@if (root !== '/en' && root !== '/es') {
       <a href="/tablytsia-khlibnykh-odynyts/" data-i18n="nav.tableFull">Повна таблиця ХО</a>
+      <a href="/posibnyky/" data-i18n="nav.guides">Гайди</a>
       }
+      <a href="@@root/about/" data-i18n="footer.about">Про сайт</a>
       <a href="@@root/#faq" data-i18n="nav.faq">Питання</a>
       }
     </nav>

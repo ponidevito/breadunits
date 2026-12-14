@@ -7,19 +7,25 @@
       <p class="hero__text" data-i18n="hero.text">Оберіть продукт або введіть вуглеводи вручну, складіть цілу тарілку прийому їжі та перемикайте норму 10, 12 або 15 г на 1 ХО.</p>
       <div class="hero__cta">
         <a class="btn btn--lg" href="#food-table" data-i18n="hero.cta1">Переглянути таблицю</a>
+        @@if (root === '/en') {
+        <a class="btn btn--lg btn--ghost" href="/en/guides/" data-i18n="hero.cta2">Посібники з ХО</a>
+        }
+        @@if (root === '/es') {
+        <a class="btn btn--lg btn--ghost" href="/es/guias/" data-i18n="hero.cta2">Посібники з ХО</a>
+        }
+        @@if (root !== '/en' && root !== '/es') {
+        <a class="btn btn--lg btn--ghost" href="/posibnyky/" data-i18n="hero.cta2">Посібники з ХО</a>
+        }
       </div>
       <ul class="hero__badges">
         <li data-i18n="hero.badge1">Без реєстрації</li>
         <li data-i18n="hero.badge2">Працює у браузері</li>
-        <li><a href="#android-app" data-i18n="hero.badge3">Додаток для Android</a></li>
+        <li><a href="@@root/about/" data-i18n="trust.aboutLink">Про сайт і методологію</a></li>
       </ul>
     </div>
 
     <div class="hero__instrument">
-      <div class="hero__instrument-wrap">
-        @@include('_calculator.html')
-        @@include('_insulin-pen.html')
-      </div>
+      @@include('_calculator.html')
     </div>
   </div>
 </section>

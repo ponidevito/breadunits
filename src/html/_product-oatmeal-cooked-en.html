@@ -26,19 +26,50 @@
 
 <section class="container product-sheet" aria-labelledby="product-sheet-title">
   <div class="section-head">
-    <h2 id="product-sheet-title">Food data</h2>
+    <h2 id="product-sheet-title">Portion chart: carbs, bread units &amp; glycemic load</h2>
+    <p>Ready-made calculations for everyday portion sizes across 12 g, 10 g, and 15 g BU norms.</p>
   </div>
   <div class="table-wrap">
     <table class="product-table">
       <thead>
-        <tr><th scope="col">Metric</th><th scope="col">Value</th></tr>
+        <tr><th scope="col">Portion</th><th scope="col">Carbs</th><th scope="col">BU (12 g)</th><th scope="col">10 g / 15 g</th><th scope="col">Portion GL</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Carbs / 100 g</th><td>14 g</td></tr>
-        <tr><th scope="row">g of food per 1 BU</th><td>85.7 g</td></tr>
-        <tr><th scope="row">1 BU equals 10 g</th><td>71.4 g</td></tr>
-        <tr><th scope="row">1 BU equals 15 g</th><td>107.1 g</td></tr>
-        <tr><th scope="row">Glycemic index</th><td>55 (low)</td></tr>
+        <tr>
+          <th scope="row">50 g</th>
+          <td>7.0 g</td>
+          <td><strong>0.6 BU</strong></td>
+          <td>0.7 / 0.5 BU</td>
+          <td><span class="gi-badge gi-badge--low">3.9 · low</span></td>
+        </tr>
+        <tr>
+          <th scope="row">100 g</th>
+          <td>14.0 g</td>
+          <td><strong>1.2 BU</strong></td>
+          <td>1.4 / 0.9 BU</td>
+          <td><span class="gi-badge gi-badge--low">7.7 · low</span></td>
+        </tr>
+        <tr>
+          <th scope="row">150 g</th>
+          <td>21.0 g</td>
+          <td><strong>1.8 BU</strong></td>
+          <td>2.1 / 1.4 BU</td>
+          <td><span class="gi-badge gi-badge--mid">11.6 · medium</span></td>
+        </tr>
+        <tr>
+          <th scope="row">200 g</th>
+          <td>28.0 g</td>
+          <td><strong>2.3 BU</strong></td>
+          <td>2.8 / 1.9 BU</td>
+          <td><span class="gi-badge gi-badge--mid">15.4 · medium</span></td>
+        </tr>
+        <tr>
+          <th scope="row">250 g</th>
+          <td>35.0 g</td>
+          <td><strong>2.9 BU</strong></td>
+          <td>3.5 / 2.3 BU</td>
+          <td><span class="gi-badge gi-badge--high">19.3 · high</span></td>
+        </tr>
       </tbody>
     </table>
   </div>
@@ -93,8 +124,8 @@
           <p>Morning insulin resistance is common, and quick-cook or instant oats break down rapidly. Switch to traditional rolled or steel-cut oats and pair with protein or nuts.</p>
         </details>
         <details>
-          <summary>How many BU are in 100 g of cooked oatmeal?</summary>
-          <p>100 g of cooked oatmeal contains 14 g of carbs. That is 1.2 BU at the 12 g norm or 1.4 BU at the 10 g norm.</p>
+          <summary>What is the glycemic load (GL) of a 100 g portion of cooked oatmeal?</summary>
+          <p>A 100 g serving provides 14.0 g of carbohydrates. With a GI of 55, the glycemic load is 7.7, which falls in the low (10 or under) range for a meal portion.</p>
         </details>
     </div>
   </div>
@@ -105,20 +136,24 @@
     <h2 id="product-related-title">Related foods</h2>
   </div>
   <ol class="product-related__list">
-        <li><a href="https://breadunits.top/en/foods/cooked-rice/"><span>Rice (cooked)</span><span aria-hidden="true">&#8594;</span></a></li>
-        <li><a href="https://breadunits.top/en/foods/buckwheat/"><span>Buckwheat (dry)</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/en/foods/rice/"><span>Rice (dry)</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/en/foods/oatmeal/"><span>Oatmeal (dry)</span><span aria-hidden="true">&#8594;</span></a></li>
-        <li><a href="https://breadunits.top/en/foods/cooked-pasta/"><span>Pasta (cooked)</span><span aria-hidden="true">&#8594;</span></a></li>
-        <li><a href="https://breadunits.top/en/foods/mashed-potato/"><span>Mashed potato</span><span aria-hidden="true">&#8594;</span></a></li>
+        <li><a href="https://breadunits.top/en/foods/corn/"><span>Corn (boiled)</span><span aria-hidden="true">&#8594;</span></a></li>
+        <li><a href="https://breadunits.top/en/foods/buckwheat/"><span>Buckwheat (dry)</span><span aria-hidden="true">&#8594;</span></a></li>
+        <li><a href="https://breadunits.top/en/foods/rye-bread/"><span>Rye bread</span><span aria-hidden="true">&#8594;</span></a></li>
+        <li><a href="https://breadunits.top/en/foods/bagel/"><span>Bagel</span><span aria-hidden="true">&#8594;</span></a></li>
   </ol>
   <h3 class="product-related__subhead">Related guides for this food</h3>
   <ol class="product-related__list">
         <li><a href="https://breadunits.top/en/bread-units-in-mixed-meals/"><span>How to count bread units in mixed meals, soups, and restaurants</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/en/glycemic-index-and-load/"><span>Glycemic index and glycemic load: how to use them alongside bread units</span><span aria-hidden="true">&#8594;</span></a></li>
         <li><a href="https://breadunits.top/en/how-to-calculate-bread-units/"><span>How to calculate bread units: step-by-step guide</span><span aria-hidden="true">&#8594;</span></a></li>
+        <li><a href="https://breadunits.top/en/daily-bread-units/"><span>How many bread units per day?</span><span aria-hidden="true">&#8594;</span></a></li>
   </ol>
-  <a class="btn btn--ghost" href="https://breadunits.top/en/bread-unit-table/">Full BU table</a>
+  <div class="article-cta__actions">
+    <a class="btn btn--ghost" href="https://breadunits.top/en/bread-unit-table/">Full BU table</a>
+    <a class="btn btn--ghost" href="https://breadunits.top/en/guides/">All carb-counting guides</a>
+  </div>
 </section>
 
 <section class="container product-disclaimer">
@@ -129,8 +164,11 @@
 </section>
 
   <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"How many bread units in cooked oatmeal","description":"Oatmeal (cooked): 1.2 BU per 100 g (14 g carbs), 85.7 g per 1 BU. GI: 55 (low). 10, 12 & 15 g portion calculator.","inLanguage":"en","dateModified":"2026-12-14","mainEntityOfPage":{"@type":"WebPage","@id":"https://breadunits.top/en/foods/cooked-oatmeal/"},"image":"https://breadunits.top/img/breadunits-banner.png","author":{"@type":"Person","name":"Oleg Kravchuk","url":"https://breadunits.top/en/about/","sameAs":["https://diabet-info.top/","https://www.linkedin.com/in/oleh-kravchuk/","https://t.me/Ponidevito"]},"publisher":{"@type":"Organization","name":"BreadUnits","url":"https://breadunits.top/","logo":{"@type":"ImageObject","url":"https://breadunits.top/favicon-512.png"}}}
+  </script>
+  <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://breadunits.top/en/"},{"@type":"ListItem","position":2,"name":"BU table","item":"https://breadunits.top/en/bread-unit-table/"},{"@type":"ListItem","position":3,"name":"Oatmeal (cooked)","item":"https://breadunits.top/en/foods/cooked-oatmeal/"}]}
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many bread units are in a 200 g bowl of oatmeal with water vs milk?","acceptedAnswer":{"@type":"Answer","text":"200 g of water-cooked oatmeal is about 2.3 BU (28 g carbs). Cooking it with 200 ml of milk adds roughly 0.8 BU, bringing the bowl to about 3.1 BU."}},{"@type":"Question","name":"Why does oatmeal sometimes spike morning blood sugar more than buckwheat?","acceptedAnswer":{"@type":"Answer","text":"Morning insulin resistance is common, and quick-cook or instant oats break down rapidly. Switch to traditional rolled or steel-cut oats and pair with protein or nuts."}},{"@type":"Question","name":"How many BU are in 100 g of cooked oatmeal?","acceptedAnswer":{"@type":"Answer","text":"100 g of cooked oatmeal contains 14 g of carbs. That is 1.2 BU at the 12 g norm or 1.4 BU at the 10 g norm."}}]}
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many bread units are in a 200 g bowl of oatmeal with water vs milk?","acceptedAnswer":{"@type":"Answer","text":"200 g of water-cooked oatmeal is about 2.3 BU (28 g carbs). Cooking it with 200 ml of milk adds roughly 0.8 BU, bringing the bowl to about 3.1 BU."}},{"@type":"Question","name":"Why does oatmeal sometimes spike morning blood sugar more than buckwheat?","acceptedAnswer":{"@type":"Answer","text":"Morning insulin resistance is common, and quick-cook or instant oats break down rapidly. Switch to traditional rolled or steel-cut oats and pair with protein or nuts."}},{"@type":"Question","name":"What is the glycemic load (GL) of a 100 g portion of cooked oatmeal?","acceptedAnswer":{"@type":"Answer","text":"A 100 g serving provides 14.0 g of carbohydrates. With a GI of 55, the glycemic load is 7.7, which falls in the low (10 or under) range for a meal portion."}}]}
   </script>

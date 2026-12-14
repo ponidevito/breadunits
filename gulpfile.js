@@ -135,7 +135,7 @@ function html() {
     .pipe(createLocalizeStream())
     .pipe(
       rename((file) => {
-        if (file.basename !== "index" && file.extname === ".html") {
+        if (file.basename !== "index" && file.basename !== "404" && file.extname === ".html") {
           file.dirname = file.dirname === "." ? file.basename : `${file.dirname}/${file.basename}`;
           file.basename = "index";
         }
@@ -260,6 +260,8 @@ function watchFiles() {
     "tools/generate-seo.js",
     "tools/articles-data.js",
     "tools/articles-data-2.js",
+    "tools/articles-data-3.js",
+    "tools/articles-data-4.js",
     "tools/product-config.js",
     "tools/product-copy-*.js",
   ], series(generateSeo, js, html));
@@ -267,7 +269,7 @@ function watchFiles() {
 
 // ─── Експорт задач ───────────────────────────────────────────────────────────
 const build = series(clean, generateSeo, parallel(css, js), parallel(html, images, fonts, audio, misc));
-const buildProd = series(clean, generateSeo, parallel(css, js), parallel(html, imgOptimize, fonts, audio, misc));
+const buildProd = series(clean, generateSeo, parallel(css, js), parallel(html, series(images, imgOptimize), fonts, audio, misc));
 const dev = parallel(build, watchFiles, browserSync);
 
 exports.generateSeo = generateSeo;
